@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" id="htmlRoot">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MapSuite — Offline GIS, Georeferencing (GeoTIFF) &amp; Terrain Analysis</title>
+    <meta name="description" content="MapSuite is an all-in-one offline Android GIS and GPS navigation app: georeference paper maps to GeoTIFF with GCPs, compare over OpenStreetMap, and run DEM terrain analysis (contours, slope, aspect, hillshade, viewshed, watersheds) with KML &amp; GeoJSON export.">
+    <meta name="keywords" content="MapSuite, Offline GIS Android, Georeferencing GeoTIFF, MBTiles, DEM Terrain Analysis, Contour Lines, Viewshed, Hillshade, Watershed KML GeoJSON, GPS Voice Navigation, نظم المعلومات الجغرافية, SIG hors ligne">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#059669">
+    <link rel="canonical" href="https://techvault-dz.github.io/map-suite/">
+    <link rel="icon" href="https://techvault-dz.github.io/TechVault-DZ/map.png">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="MapSuite by TechVault DZ">
+    <meta property="og:title" content="MapSuite — Offline GIS, Georeferencing &amp; Terrain Analysis">
+    <meta property="og:description" content="No account • No ads • 100% offline-first. Georeference maps to GeoTIFF, navigate with voice guidance, and analyze DEM terrain on Android.">
+    <meta property="og:url" content="https://techvault-dz.github.io/map-suite/">
+    <meta property="og:image" content="https://techvault-dz.github.io/TechVault-DZ/map.png">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Structured Data (SoftwareApplication) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "MapSuite",
+      "operatingSystem": "Android",
+      "applicationCategory": "NavigationApplication",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "description": "Free tier with a 5-day full-feature Pro trial"
+      },
+      "installUrl": "https://play.google.com/store/apps/details?id=org.elint",
+      "author": {
+        "@type": "Organization",
+        "name": "TechVault DZ",
+        "url": "https://techvault-dz.github.io/TechVault-DZ/"
+      },
+      "inLanguage": ["en", "ar", "fr"]
+    }
+    </script>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>tailwind.config = { darkMode: 'class' };</script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body { font-family: 'Inter', 'Cairo', sans-serif; }
+        html[lang="ar"] body { font-family: 'Cairo', 'Inter', sans-serif; }
+        .gradient-text {
+            background: linear-gradient(135deg, #059669 0%, #0d9488 50%, #0284c7 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .hero-glow::before, .hero-glow::after {
+            content: "";
+            position: fixed;
+            z-index: -1;
+            border-radius: 9999px;
+            filter: blur(100px);
+            opacity: 0.28;
+            pointer-events: none;
+        }
+        .hero-glow::before { width: 420px; height: 420px; top: -140px; inset-inline-start: -120px; background: #10b981; }
+        .hero-glow::after { width: 360px; height: 360px; bottom: -140px; inset-inline-end: -100px; background: #0ea5e9; }
+        .dark .hero-glow::before, .dark .hero-glow::after { opacity: 0.12; }
+        ::-webkit-scrollbar { height: 6px; width: 8px; }
+        ::-webkit-scrollbar-thumb { background: #10b98166; border-radius: 9999px; }
+    </style>
+</head>
+<body class="hero-glow bg-gray-50 dark:bg-gray-950 text-gray-800 dark:text-gray-100 min-h-screen transition-colors duration-300 antialiased">
+
+    <noscript>
+        <div style="background:#fef3c7;color:#92400e;padding:12px 16px;text-align:center;font-weight:bold;font-size:14px;">
+            يرجى فتح الصفحة في متصفح Chrome أو عبر رابط GitHub Pages لتفعيل تبديل اللغات ومعرض الصور.
+        </div>
+    </noscript>
+
+    <!-- ================= Sticky Navbar ================= -->
+    <header class="sticky top-0 z-50 backdrop-blur-xl bg-white/80 dark:bg-gray-950/80 border-b border-gray-200/70 dark:border-gray-800">
+        <div class="max-w-6xl mx-auto px-3 sm:px-4 h-16 sm:h-20 flex items-center justify-between gap-2">
+            <a href="#" class="flex items-center gap-2.5 sm:gap-3 min-w-0 group">
+                <img src="https://techvault-dz.github.io/TechVault-DZ/map.png" alt="MapSuite Icon" class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl object-cover shadow-md flex-shrink-0 group-hover:scale-105 transition">
+                <div class="min-w-0">
+                    <div class="flex items-center gap-2">
+                        <span class="font-extrabold text-base sm:text-xl tracking-tight text-gray-900 dark:text-white truncate">MapSuite</span>
+                        <span class="hidden sm:inline-flex whitespace-nowrap text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300">GIS &amp; GPS</span>
+                    </div>
+                    <p class="hidden md:block text-[11px] text-gray-500 dark:text-gray-400 truncate" data-i18n="navSub">Offline Field Mapping &amp; Terrain Analysis</p>
+                </div>
+            </a>
+
+            <div class="flex items-center gap-1.5 sm:gap-3 flex-shrink-0">
+                <!-- Language Switcher Buttons -->
+                <div class="inline-flex rounded-xl bg-gray-100 dark:bg-gray-800 p-0.5 sm:p-1 border border-gray-200 dark:border-gray-700" role="group" aria-label="Language">
+                    <button type="button" id="btn-en" onclick="setLanguage('en')" class="px-2 sm:px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-bold transition bg-emerald-600 text-white">EN</button>
+                    <button type="button" id="btn-ar" onclick="setLanguage('ar')" class="px-2 sm:px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-bold transition text-gray-700 dark:text-gray-300">عربي</button>
+                    <button type="button" id="btn-fr" onclick="setLanguage('fr')" class="px-2 sm:px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-bold transition text-gray-700 dark:text-gray-300">FR</button>
+                </div>
+
+                <button type="button" onclick="toggleTheme()" aria-label="Toggle theme" class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 flex items-center justify-center hover:bg-gray-100 dark:hover:bg-gray-700 transition flex-shrink-0">
+                    <i id="themeIcon" class="fa-solid fa-moon text-xs sm:text-sm text-gray-600 dark:text-gray-300"></i>
+                </button>
+
+                <a href="https://play.google.com/store/apps/details?id=org.elint&utm_source=landing_page&utm_medium=web&utm_campaign=mapsuite_nav" onclick="trackPlayClick()" target="_blank" rel="noopener" class="hidden md:inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm px-4 py-2.5 rounded-xl shadow-md shadow-emerald-600/25 transition">
+                    <i class="fa-brands fa-google-play"></i>
+                    <span data-i18n="installShort">Install</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- ================= Hero Section ================= -->
+        <section class="max-w-6xl mx-auto px-4 pt-10 pb-14 sm:pt-16 sm:pb-20">
+            <div class="grid lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-7 text-center lg:text-start space-y-6">
+                    <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/70 border border-emerald-200/80 dark:border-emerald-800/70 text-emerald-800 dark:text-emerald-300 text-xs font-bold">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <span data-i18n="trustBadge">No Account • No Ads • 100% Offline-First</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight tracking-tight text-gray-900 dark:text-white">
+                        <span data-i18n="heroTitle1">Professional Offline GIS,</span>
+                        <span class="gradient-text block mt-1" data-i18n="heroTitle2">Georeferencing &amp; Terrain Analysis</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-gray-600 dark:text-gray-300 leading-relaxed max-w-2xl mx-auto lg:mx-0" data-i18n="heroDesc">
+                        Turn your Android device into a complete field surveying and cartography workstation. Georeference paper maps to GeoTIFF, navigate offline with voice guidance, and generate contours, viewsheds, and watersheds directly from DEM elevation data.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
+                        <a href="https://play.google.com/store/apps/details?id=org.elint&utm_source=landing_page&utm_medium=web&utm_campaign=mapsuite_hero" onclick="trackPlayClick()" target="_blank" rel="noopener" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-gray-900 hover:bg-black dark:bg-emerald-600 dark:hover:bg-emerald-500 text-white font-bold px-7 py-4 rounded-2xl shadow-xl shadow-emerald-900/15 hover:-translate-y-0.5 transition text-base">
+                            <i class="fa-brands fa-google-play text-2xl text-emerald-400 dark:text-white"></i>
+                            <div class="text-start leading-tight">
+                                <div class="text-[10px] uppercase tracking-wider opacity-80" data-i18n="getItOn">GET IT ON</div>
+                                <div class="text-base font-extrabold">Google Play</div>
+                            </div>
+                        </a>
+
+                        <a href="guide.html" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-white dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-700 text-gray-800 dark:text-gray-100 font-bold px-6 py-4 rounded-2xl shadow-sm transition text-sm">
+                            <i class="fa-solid fa-book-open text-emerald-600"></i>
+                            <span data-i18n="userGuide">User Guide (PDF)</span>
+                        </a>
+                    </div>
+
+                    <p class="text-xs sm:text-sm font-semibold text-emerald-700 dark:text-emerald-400 flex items-center justify-center lg:justify-start gap-2">
+                        <i class="fa-solid fa-gift"></i>
+                        <span data-i18n="trialNote">Includes a 5-day free full-feature Pro trial — all files stay locally on your phone.</span>
+                    </p>
+                </div>
+
+                <!-- Language-Synced Demo Video -->
+                <div class="lg:col-span-5 flex flex-col items-center">
+                    <div class="w-full max-w-[310px] rounded-[2rem] p-2.5 bg-gray-900 shadow-2xl ring-1 ring-gray-800">
+                        <div class="relative aspect-[9/16] w-full rounded-[1.5rem] overflow-hidden bg-black">
+                            <iframe id="promoVideo" class="w-full h-full" src="https://www.youtube-nocookie.com/embed/Eqo1-qY0tVg?rel=0" title="MapSuite Demo Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        </div>
+                    </div>
+                    <div class="mt-3 flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400">
+                        <i class="fa-brands fa-youtube text-red-600 text-sm"></i>
+                        <span data-i18n="videoCaption">Video automatically switches to your selected language</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= Supported Formats Bar ================= -->
+        <section class="border-y border-gray-200/80 dark:border-gray-800 bg-white/70 dark:bg-gray-900/50 backdrop-blur">
+            <div class="max-w-6xl mx-auto px-4 py-6">
+                <p class="text-center text-xs font-bold uppercase tracking-wider text-gray-400 mb-4" data-i18n="formatsTitle">Supported Geospatial Formats &amp; Coordinate Systems</p>
+                <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+                    <span class="px-3.5 py-1.5 rounded-xl bg-gray-100 dark:bg-gray-800 font-mono text-xs sm:text-sm font-bold text-emerald-700 dark:text-emerald-400">GeoTIFF</span>
+                    <span class="px-3.5 py-1.5 rounded-xl bg-gray-100 dark:bg-gray-800 font-mono text-xs sm:text-sm font-bold text-teal-700 dark:text-teal-400">MBTiles</span>
+                    <span class="px-3.5 py-1.5 rounded-xl bg-gray-100 dark:bg-gray-800 font-mono text-xs sm:text-sm font-bold text-sky-700 dark:text-sky-400">KML</span>
+                    <span class="px-3.5 py-1.5 rounded-xl bg-gray-100 dark:bg-gray-800 font-mono text-xs sm:text-sm font-bold text-indigo-700 dark:text-indigo-400">GeoJSON</span>
+                    <span class="px-3.5 py-1.5 rounded-xl bg-gray-100 dark:bg-gray-800 font-mono text-xs sm:text-sm font-bold text-amber-700 dark:text-amber-400">DEM (.hgt / .zip)</span>
+                    <span class="px-3.5 py-1.5 rounded-xl bg-gray-100 dark:bg-gray-800 font-mono text-xs sm:text-sm font-bold text-gray-700 dark:text-gray-300">WGS 84 / UTM</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= Three Core Modules ================= -->
+        <section class="max-w-6xl mx-auto px-4 py-16 sm:py-20">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-gray-900 dark:text-white mb-3" data-i18n="modulesHeading">Three Powerful Toolkits in One App</h2>
+                <p class="text-sm sm:text-base text-gray-600 dark:text-gray-400" data-i18n="modulesSub">Designed for surveyors, GIS engineers, geologists, researchers, and outdoor professionals working without internet connectivity.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Module 1 -->
+                <div class="bg-white dark:bg-gray-800/90 border border-gray-200/80 dark:border-gray-700 rounded-3xl p-7 shadow-sm hover:shadow-xl transition">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xl mb-5">
+                        <i class="fa-solid fa-compass"></i>
+                    </div>
+                    <h3 class="text-xl font-extrabold mb-3" data-i18n="mod1Title">Offline Maps &amp; GPS Navigation</h3>
+                    <ul class="space-y-2.5 text-sm text-gray-600 dark:text-gray-300" id="mod1List">
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-emerald-500 mt-1 flex-shrink-0"></i><span>Download satellite &amp; map tiles for offline areas</span></li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-emerald-500 mt-1 flex-shrink-0"></i><span>Export saved regions to MBTiles &amp; GeoTIFF</span></li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-emerald-500 mt-1 flex-shrink-0"></i><span>Turn-by-turn voice navigation in 9 languages</span></li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-emerald-500 mt-1 flex-shrink-0"></i><span>GPS track recording with elevation, speed &amp; slope profiles</span></li>
+                    </ul>
+                </div>
+
+                <!-- Module 2 -->
+                <div class="bg-white dark:bg-gray-800/90 border border-gray-200/80 dark:border-gray-700 rounded-3xl p-7 shadow-sm hover:shadow-xl transition">
+                    <div class="w-12 h-12 rounded-2xl bg-sky-100 dark:bg-sky-900/40 text-sky-600 dark:text-sky-400 flex items-center justify-center text-xl mb-5">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+                    <h3 class="text-xl font-extrabold mb-3" data-i18n="mod2Title">Paper Map Georeferencing</h3>
+                    <ul class="space-y-2.5 text-sm text-gray-600 dark:text-gray-300" id="mod2List">
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-emerald-500 mt-1 flex-shrink-0"></i><span>Georeference scanned maps using Ground Control Points (GCPs)</span></li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-emerald-500 mt-1 flex-shrink-0"></i><span>Full support for WGS 84 and UTM projections</span></li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-emerald-500 mt-1 flex-shrink-0"></i><span>Real-time RMSE accuracy error calculation &amp; map cropping</span></li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-emerald-500 mt-1 flex-shrink-0"></i><span>Interactive swipe comparison directly over OpenStreetMap</span></li>
+                    </ul>
+                </div>
+
+                <!-- Module 3 -->
+                <div class="bg-white dark:bg-gray-800/90 border border-gray-200/80 dark:border-gray-700 rounded-3xl p-7 shadow-sm hover:shadow-xl transition">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-100 dark:bg-amber-900/40 text-amber-600 dark:text-amber-400 flex items-center justify-center text-xl mb-5">
+                        <i class="fa-solid fa-mountain-sun"></i>
+                    </div>
+                    <h3 class="text-xl font-extrabold mb-3" data-i18n="mod3Title">Pro DEM Terrain &amp; Hydrology</h3>
+                    <ul class="space-y-2.5 text-sm text-gray-600 dark:text-gray-300" id="mod3List">
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-emerald-500 mt-1 flex-shrink-0"></i><span>Import .hgt and .zip elevation models directly</span></li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-emerald-500 mt-1 flex-shrink-0"></i><span>Auto-generate contour lines, slope, aspect &amp; 3D hillshade</span></li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-emerald-500 mt-1 flex-shrink-0"></i><span>Calculate line-of-sight &amp; visibility zones (Viewshed)</span></li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-emerald-500 mt-1 flex-shrink-0"></i><span>Extract drainage basins &amp; streams to KML &amp; GeoJSON</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= Screenshots Showcase (Language-Aware) ================= -->
+        <section class="max-w-6xl mx-auto px-4 pb-16 sm:pb-20">
+            <div class="mb-6">
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white" data-i18n="shotsHeading">Inside MapSuite</h2>
+                <p class="text-sm text-gray-500 dark:text-gray-400 mt-1" data-i18n="shotsSub">Tap any screenshot to inspect full-resolution field interfaces</p>
+            </div>
+
+            <div id="shotsStrip" class="flex gap-3.5 overflow-x-auto pb-4 snap-x snap-mandatory">
+                <button type="button" onclick="openGallery(0)" class="flex-shrink-0 snap-start h-72 sm:h-80 rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-700 shadow-md hover:shadow-xl hover:-translate-y-1 transition bg-gray-900">
+                    <img data-slide="1" src="slide_01.jpg" alt="MapSuite Slide 1" class="h-full w-auto max-w-none object-contain">
+                </button>
+                <button type="button" onclick="openGallery(1)" class="flex-shrink-0 snap-start h-72 sm:h-80 rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-700 shadow-md hover:shadow-xl hover:-translate-y-1 transition bg-gray-900">
+                    <img data-slide="2" src="slide_02.jpg" alt="MapSuite Slide 2" class="h-full w-auto max-w-none object-contain">
+                </button>
+                <button type="button" onclick="openGallery(2)" class="flex-shrink-0 snap-start h-72 sm:h-80 rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-700 shadow-md hover:shadow-xl hover:-translate-y-1 transition bg-gray-900">
+                    <img data-slide="3" src="slide_03.jpg" alt="MapSuite Slide 3" class="h-full w-auto max-w-none object-contain">
+                </button>
+                <button type="button" onclick="openGallery(3)" class="flex-shrink-0 snap-start h-72 sm:h-80 rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-700 shadow-md hover:shadow-xl hover:-translate-y-1 transition bg-gray-900">
+                    <img data-slide="4" src="slide_04.jpg" alt="MapSuite Slide 4" class="h-full w-auto max-w-none object-contain">
+                </button>
+                <button type="button" onclick="openGallery(4)" class="flex-shrink-0 snap-start h-72 sm:h-80 rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-700 shadow-md hover:shadow-xl hover:-translate-y-1 transition bg-gray-900">
+                    <img data-slide="5" src="slide_05.jpg" alt="MapSuite Slide 5" class="h-full w-auto max-w-none object-contain">
+                </button>
+                <button type="button" onclick="openGallery(5)" class="flex-shrink-0 snap-start h-72 sm:h-80 rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-700 shadow-md hover:shadow-xl hover:-translate-y-1 transition bg-gray-900">
+                    <img data-slide="6" src="slide_06.jpg" alt="MapSuite Slide 6" class="h-full w-auto max-w-none object-contain">
+                </button>
+                <button type="button" onclick="openGallery(6)" class="flex-shrink-0 snap-start h-72 sm:h-80 rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-700 shadow-md hover:shadow-xl hover:-translate-y-1 transition bg-gray-900">
+                    <img data-slide="7" src="slide_07.jpg" alt="MapSuite Slide 7" class="h-full w-auto max-w-none object-contain">
+                </button>
+                <button type="button" onclick="openGallery(7)" class="flex-shrink-0 snap-start h-72 sm:h-80 rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-700 shadow-md hover:shadow-xl hover:-translate-y-1 transition bg-gray-900">
+                    <img data-slide="8" src="slide_08.jpg" alt="MapSuite Slide 8" class="h-full w-auto max-w-none object-contain">
+                </button>
+                <button type="button" onclick="openGallery(8)" class="flex-shrink-0 snap-start h-72 sm:h-80 rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-700 shadow-md hover:shadow-xl hover:-translate-y-1 transition bg-gray-900">
+                    <img data-slide="9" src="slide_09.jpg" alt="MapSuite Slide 9" class="h-full w-auto max-w-none object-contain">
+                </button>
+                <button type="button" onclick="openGallery(9)" class="flex-shrink-0 snap-start h-72 sm:h-80 rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-700 shadow-md hover:shadow-xl hover:-translate-y-1 transition bg-gray-900">
+                    <img data-slide="10" src="slide_10.jpg" alt="MapSuite Slide 10" class="h-full w-auto max-w-none object-contain">
+                </button>
+                <button type="button" onclick="openGallery(10)" class="flex-shrink-0 snap-start h-72 sm:h-80 rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-700 shadow-md hover:shadow-xl hover:-translate-y-1 transition bg-gray-900">
+                    <img data-slide="11" src="slide_11.jpg" alt="MapSuite Slide 11" class="h-full w-auto max-w-none object-contain">
+                </button>
+                <button type="button" onclick="openGallery(11)" class="flex-shrink-0 snap-start h-72 sm:h-80 rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-700 shadow-md hover:shadow-xl hover:-translate-y-1 transition bg-gray-900">
+                    <img data-slide="12" src="slide_12.jpg" alt="MapSuite Slide 12" class="h-full w-auto max-w-none object-contain">
+                </button>
+            </div>
+        </section>
+
+        <!-- ================= Bottom CTA Banner ================= -->
+        <section class="max-w-5xl mx-auto px-4 pb-16">
+            <div class="rounded-3xl bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-700 p-8 sm:p-12 text-white text-center shadow-2xl shadow-emerald-900/20">
+                <h2 class="text-2xl sm:text-4xl font-extrabold mb-3" data-i18n="ctaTitle">Ready for Offline Field Work?</h2>
+                <p class="text-emerald-50 max-w-xl mx-auto text-sm sm:text-base mb-7" data-i18n="ctaSub">
+                    Download MapSuite on Google Play today and test all Pro terrain and georeferencing tools free for 5 days — no account required.
+                </p>
+                <a href="https://play.google.com/store/apps/details?id=org.elint&utm_source=landing_page&utm_medium=web&utm_campaign=mapsuite_bottom" onclick="trackPlayClick()" target="_blank" rel="noopener" class="inline-flex items-center gap-3 bg-white text-gray-900 hover:bg-gray-100 font-extrabold px-8 py-4 rounded-2xl shadow-lg transition text-base">
+                    <i class="fa-brands fa-google-play text-xl text-emerald-600"></i>
+                    <span data-i18n="ctaBtn">Download on Google Play</span>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- ================= Footer & Live Counters ================= -->
+    <footer class="border-t border-gray-200 dark:border-gray-800 bg-white/70 dark:bg-gray-900/70 backdrop-blur">
+        <div class="max-w-6xl mx-auto px-4 py-10 space-y-6 text-sm text-gray-500 dark:text-gray-400">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <img src="https://techvault-dz.github.io/TechVault-DZ/logo.png" alt="TechVault DZ" class="h-8 w-auto rounded-lg" onerror="this.style.display='none'">
+                    <span>Developed by <a href="https://techvault-dz.github.io/TechVault-DZ/" target="_blank" rel="noopener" class="font-bold text-emerald-700 dark:text-emerald-400 hover:underline">TechVault DZ</a></span>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center gap-5">
+                    <a href="guide.html" class="hover:text-emerald-600 transition font-semibold" data-i18n="userGuideShort">User Guide</a>
+                    <button type="button" onclick="openPrivacy()" class="hover:text-emerald-600 transition font-semibold" data-i18n="privacyPolicy">Privacy Policy</button>
+                    <a href="mailto:k9.samir76@gmail.com" class="hover:text-emerald-600 transition" dir="ltr">k9.samir76@gmail.com</a>
+                    <a href="https://wa.me/213553762791" target="_blank" rel="noopener" aria-label="WhatsApp" class="text-lg hover:text-emerald-600 transition"><i class="fa-brands fa-whatsapp"></i></a>
+                    <a href="https://youtube.com/@techvault-dz" target="_blank" rel="noopener" aria-label="YouTube" class="text-lg hover:text-red-600 transition"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <div class="pt-5 border-t border-gray-200/80 dark:border-gray-800 flex flex-wrap items-center justify-center sm:justify-between gap-4 text-xs sm:text-sm">
+                <div class="flex items-center gap-5">
+                    <span>
+                        <i class="fa-solid fa-eye text-emerald-600 me-1"></i>
+                        <span data-i18n="visitors">Visitors</span>:
+                        <strong id="visitorCount" class="text-gray-800 dark:text-gray-200">0</strong>
+                    </span>
+                    <span>
+                        <i class="fa-brands fa-google-play text-emerald-600 me-1"></i>
+                        <span data-i18n="playClicks">Play Store redirects</span>:
+                        <strong id="playClickCount" class="text-gray-800 dark:text-gray-200">0</strong>
+                    </span>
+                </div>
+                <p>&copy; 2026 TechVault DZ</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= Screenshots Lightbox Modal ================= -->
+    <div id="galleryModal" class="fixed inset-0 z-[100] hidden bg-black/90 backdrop-blur-sm items-center justify-center p-4" onclick="closeGallery(event)">
+        <div class="relative max-w-4xl w-full" onclick="event.stopPropagation()">
+            <button type="button" onclick="closeGallery()" aria-label="Close" class="absolute -top-12 end-0 w-10 h-10 rounded-full bg-white/15 hover:bg-red-500 text-white flex items-center justify-center transition">
+                <i class="fa-solid fa-times"></i>
+            </button>
+            <div class="relative flex items-center justify-center bg-black rounded-3xl overflow-hidden min-h-[320px]">
+                <button type="button" onclick="stepShot(-1)" aria-label="Previous" class="absolute start-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-black/60 hover:bg-emerald-600 text-white flex items-center justify-center transition">
+                    <i class="fa-solid fa-chevron-left rtl:fa-chevron-right"></i>
+                </button>
+                <img id="galleryImg" src="" alt="MapSuite Screenshot" class="max-h-[80vh] w-auto object-contain">
+                <button type="button" onclick="stepShot(1)" aria-label="Next" class="absolute end-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-black/60 hover:bg-emerald-600 text-white flex items-center justify-center transition">
+                    <i class="fa-solid fa-chevron-right rtl:fa-chevron-left"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= Privacy Policy Modal ================= -->
+    <div id="privacyModal" class="fixed inset-0 z-[100] hidden bg-black/75 backdrop-blur-sm items-center justify-center p-4" onclick="closePrivacy(event)">
+        <div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl space-y-4" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between">
+                <h3 class="text-xl font-extrabold" data-i18n="privacyPolicy">Privacy Policy</h3>
+                <button type="button" onclick="closePrivacy()" class="w-8 h-8 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center"><i class="fa-solid fa-times"></i></button>
+            </div>
+            <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed" data-i18n="privacyText">
+                MapSuite is built on a strict offline-first, privacy-by-design architecture. The app requires no user registration or account, contains zero third-party advertising SDKs, and never uploads your GPS tracks, custom maps, ground control points, or DEM elevation files to external servers. All spatial data remains stored locally on your device.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        const VIDEO_IDS = {
+            ar: "R1H1Ast3688",
+            en: "Eqo1-qY0tVg",
+            fr: "qXU98bFjtcs"
+        };
+
+        const DEFAULT_SLIDES = Array.from({ length: 12 }, (_, i) => `slide_${String(i + 1).padStart(2, "0")}.jpg`);
+        const SCREENSHOTS_BY_LANG = {
+            en: DEFAULT_SLIDES,
+            ar: Array.from({ length: 12 }, (_, i) => `ar/slide_${String(i + 1).padStart(2, "0")}.jpg`),
+            fr: Array.from({ length: 12 }, (_, i) => `fr/slide_${String(i + 1).padStart(2, "0")}.jpg`)
+        };
+
+        const I18N = {
+            en: {
+                navSub: "Offline Field Mapping & Terrain Analysis",
+                installShort: "Install",
+                trustBadge: "No Account • No Ads • 100% Offline-First",
+                heroTitle1: "Professional Offline GIS,",
+                heroTitle2: "Georeferencing & Terrain Analysis",
+                heroDesc: "Turn your Android device into a complete field surveying and cartography workstation. Georeference paper maps to GeoTIFF, navigate offline with voice guidance, and generate contours, viewsheds, and watersheds directly from DEM elevation data.",
+                getItOn: "GET IT ON",
+                userGuide: "User Guide (PDF)",
+                userGuideShort: "User Guide",
+                trialNote: "Includes a 5-day free full-feature Pro trial — all files stay locally on your phone.",
+                videoCaption: "Video automatically switches to your selected language",
+                formatsTitle: "Supported Geospatial Formats & Coordinate Systems",
+                modulesHeading: "Three Powerful Toolkits in One App",
+                modulesSub: "Designed for surveyors, GIS engineers, geologists, researchers, and outdoor professionals working without internet connectivity.",
+                mod1Title: "Offline Maps & GPS Navigation",
+                mod1Items: [
+                    "Download satellite & map tiles for offline areas",
+                    "Export saved regions to MBTiles & GeoTIFF",
+                    "Turn-by-turn voice navigation in 9 languages",
+                    "GPS track recording with elevation, speed & slope profiles"
+                ],
+                mod2Title: "Paper Map Georeferencing",
+                mod2Items: [
+                    "Georeference scanned maps using Ground Control Points (GCPs)",
+                    "Full support for WGS 84 and UTM projections",
+                    "Real-time RMSE accuracy error calculation & map cropping",
+                    "Interactive swipe comparison directly over OpenStreetMap"
+                ],
+                mod3Title: "Pro DEM Terrain & Hydrology",
+                mod3Items: [
+                    "Import .hgt and .zip elevation models directly",
+                    "Auto-generate contour lines, slope, aspect & 3D hillshade",
+                    "Calculate line-of-sight & visibility zones (Viewshed)",
+                    "Extract drainage basins & streams to KML & GeoJSON"
+                ],
+                shotsHeading: "Inside MapSuite",
+                shotsSub: "Tap any screenshot to inspect full-resolution field interfaces",
+                ctaTitle: "Ready for Offline Field Work?",
+                ctaSub: "Download MapSuite on Google Play today and test all Pro terrain and georeferencing tools free for 5 days — no account required.",
+                ctaBtn: "Download on Google Play",
+                privacyPolicy: "Privacy Policy",
+                privacyText: "MapSuite is built on a strict offline-first, privacy-by-design architecture. The app requires no user registration or account, contains zero third-party advertising SDKs, and never uploads your GPS tracks, custom maps, ground control points, or DEM elevation files to external servers. All spatial data remains stored locally on your device.",
+                visitors: "Visitors",
+                playClicks: "Play Store redirects"
+            },
+            ar: {
+                navSub: "نظم المعلومات الجغرافية وتحليل التضاريس دون إنترنت",
+                installShort: "تثبيت",
+                trustBadge: "بدون حساب • بدون إعلانات • يعمل 100% دون إنترنت",
+                heroTitle1: "أدوات GIS احترافية دون إنترنت،",
+                heroTitle2: "الإرجاع الجغرافي وتحليل التضاريس",
+                heroDesc: "حوّل هاتفك الأندرويد إلى محطة متكاملة للمساحة والخرائط الميدانية. اربط الخرائط الورقية والممسوحة ضوئياً بصيغة GeoTIFF، وتنقل بإرشاد صوتي دون إنترنت، واستخرج خطوط الكنتور ومجال الرؤية وأحواض التصريف من نماذج الارتفاعات DEM.",
+                getItOn: "احصل عليه من",
+                userGuide: "دليل الاستخدام (PDF)",
+                userGuideShort: "دليل الاستخدام",
+                trialNote: "يشمل تجربة Pro مجانية كاملة لمدة 5 أيام — جميع ملفاتك تبقى محفوظة على هاتفك.",
+                videoCaption: "يتبدّل الفيديو التوضيحي تلقائياً حسب اللغة المختارة",
+                formatsTitle: "الصيغ الجغرافية وأنظمة الإحداثيات المدعومة",
+                modulesHeading: "ثلاث حقائب أدوات متكاملة في تطبيق واحد",
+                modulesSub: "مصمم لمهندسي المساحة ونظم المعلومات الجغرافية والجيولوجيين والباحثين للعمل في الميدان دون اتصال بالإنترنت.",
+                mod1Title: "الخرائط والملاحة الصوتية دون إنترنت",
+                mod1Items: [
+                    "تنزيل وحفظ خرائط الأقمار الصناعية والطوبوغرافيا للعمل دون إنترنت",
+                    "تصدير المناطق المحفوظة بصيغتي MBTiles وGeoTIFF",
+                    "ملاحة صوتية متكاملة بـ 9 لغات مختلفة",
+                    "تسجيل مسارات GPS وتحليل مخططات الارتفاع والسرعة والانحدار"
+                ],
+                mod2Title: "الإرجاع الجغرافي للخرائط (Georeferencer)",
+                mod2Items: [
+                    "ربط الخرائط الورقية والممسوحة ضوئياً عبر نقاط التحكم الأرضية (GCPs)",
+                    "دعم كامل لأنظمة الإحداثيات WGS 84 وUTM",
+                    "حساب خطأ الدقة (RMSE) لحظياً وقص الخرائط",
+                    "مقارنة الخريطة بالسحب المباشر فوق OpenStreetMap"
+                ],
+                mod3Title: "تحليل التضاريس والهيدرولوجيا (Pro DEM)",
+                mod3Items: [
+                    "استيراد ملفات الارتفاعات الرقمية بصيغتي .hgt و.zip",
+                    "توليد خطوط الكنتور وخرائط الميل والاتجاه والتظليل ثلاثي الأبعاد",
+                    "حساب المناطق المرئية والمحجوبة بدقة (Viewshed)",
+                    "استخراج أحواض التصريف والمجاري المائية وتصديرها بصيغتي KML وGeoJSON"
+                ],
+                shotsHeading: "واجهات من داخل التطبيق",
+                shotsSub: "اضغط على أي لقطة شاشة لعرضها بالحجم الكامل",
+                ctaTitle: "جاهز للعمل الميداني دون إنترنت؟",
+                ctaSub: "حمّل MapSuite الآن من Google Play وجرّب جميع أدوات تحليل التضاريس والإرجاع الجغرافي مجاناً لمدة 5 أيام دون تسجيل حساب.",
+                ctaBtn: "التحميل من Google Play",
+                privacyPolicy: "سياسة الخصوصية",
+                privacyText: "تم تصميم تطبيق MapSuite وفق مبدأ الخصوصية والعمل دون إنترنت أولاً. لا يتطلب التطبيق إنشاء حساب أو تسجيل دخول، ولا يحتوي على أي إعلانات، ولا يقوم برفع مساراتك أو خرائطك أو نقاط التحكم أو ملفات الارتفاعات إلى أي خادم خارجي؛ تبقى جميع بياناتك محفوظة محلياً على جهازك فقط.",
+                visitors: "عدد الزوار",
+                playClicks: "التحويلات إلى Google Play"
+            },
+            fr: {
+                navSub: "SIG Hors Ligne, Géoréférencement & Analyse de Terrain",
+                installShort: "Installer",
+                trustBadge: "Sans compte • Sans publicité • 100% Hors ligne",
+                heroTitle1: "SIG Hors Ligne Professionnel,",
+                heroTitle2: "Géoréférencement & Analyse de Terrain",
+                heroDesc: "Transformez votre smartphone Android en station complète de cartographie et topographie. Géoréférencez vos cartes scannées en GeoTIFF, naviguez hors ligne avec guidage vocal et générez courbes de niveau, champs de vision et bassins versants à partir des MNT.",
+                getItOn: "DISPONIBLE SUR",
+                userGuide: "Guide d'utilisation (PDF)",
+                userGuideShort: "Guide d'utilisation",
+                trialNote: "Essai Pro complet gratuit pendant 5 jours — tous vos fichiers restent sur votre appareil.",
+                videoCaption: "La vidéo s'adapte automatiquement à la langue choisie",
+                formatsTitle: "Formats Géospatiaux & Systèmes de Coordonnées Supportés",
+                modulesHeading: "Trois Boîtes à Outils Complètes en Une Application",
+                modulesSub: "Conçu pour les géomètres, ingénieurs SIG, géologues, chercheurs et professionnels de terrain sans connexion Internet.",
+                mod1Title: "Cartes Hors Ligne & Navigation GPS",
+                mod1Items: [
+                    "Téléchargement de tuiles satellites et cartes pour usage hors ligne",
+                    "Exportation des zones enregistrées en MBTiles et GeoTIFF",
+                    "Navigation avec guidage vocal en 9 langues",
+                    "Enregistrement de traces GPS avec profils d'altitude, vitesse et pente"
+                ],
+                mod2Title: "Géoréférencement de Cartes (Georeferencer)",
+                mod2Items: [
+                    "Calage de cartes scannées via des points de contrôle (GCPs)",
+                    "Prise en charge complète des projections WGS 84 et UTM",
+                    "Calcul en temps réel de l'erreur RMSE et recadrage",
+                    "Comparaison interactive par balayage sur OpenStreetMap"
+                ],
+                mod3Title: "Analyse de Terrain & Hydrologie (Pro MNT)",
+                mod3Items: [
+                    "Importation directe des modèles d'élévation .hgt et .zip",
+                    "Génération automatique de courbes de niveau, pente, exposition et ombrage 3D",
+                    "Calcul des zones visibles et masquées (Viewshed)",
+                    "Extraction des bassins versants et cours d'eau vers KML et GeoJSON"
+                ],
+                shotsHeading: "Aperçu de MapSuite",
+                shotsSub: "Touchez une capture d'écran pour l'afficher en haute résolution",
+                ctaTitle: "Prêt pour le Terrain Hors Ligne ?",
+                ctaSub: "Téléchargez MapSuite sur Google Play et testez gratuitement tous les outils Pro pendant 5 jours — sans créer de compte.",
+                ctaBtn: "Télécharger sur Google Play",
+                privacyPolicy: "Politique de confidentialité",
+                privacyText: "MapSuite repose sur une architecture strictement hors ligne et respectueuse de la vie privée. L'application ne nécessite aucun compte, ne contient aucune publicité et ne transfère jamais vos traces GPS, cartes personnalisées, points de contrôle ou fichiers MNT vers des serveurs externes. Toutes vos données restent stockées localement sur votre téléphone.",
+                visitors: "Visiteurs",
+                playClicks: "Redirections Google Play"
+            }
+        };
+
+        let currentLang = "en";
+        let currentShot = 0;
+
+        function detectLang() {
+            try {
+                const saved = localStorage.getItem("mapsuite_lang");
+                if (saved && I18N[saved]) return saved;
+            } catch (e) {}
+            const nav = String(navigator.language || "en").toLowerCase().slice(0, 2);
+            return I18N[nav] ? nav : "en";
+        }
+
+        function renderList(elId, items) {
+            const ul = document.getElementById(elId);
+            if (!ul) return;
+            ul.innerHTML = items.map(txt => `
+                <li class="flex items-start gap-2.5">
+                    <i class="fa-solid fa-circle-check text-emerald-500 mt-1 flex-shrink-0"></i>
+                    <span>${txt}</span>
+                </li>`).join("");
+        }
+
+        function updateScreenshots(lang) {
+            const slides = SCREENSHOTS_BY_LANG[lang] || DEFAULT_SLIDES;
+            document.querySelectorAll("img[data-slide]").forEach(img => {
+                const idx = parseInt(img.getAttribute("data-slide"), 10) - 1;
+                if (idx >= 0 && idx < slides.length) {
+                    const fallback = DEFAULT_SLIDES[idx];
+                    img.onerror = function() {
+                        this.onerror = null;
+                        this.src = fallback;
+                    };
+                    img.src = slides[idx];
+                }
+            });
+        }
+
+        function setLanguage(lang) {
+            if (!I18N[lang]) lang = "en";
+            currentLang = lang;
+            try { localStorage.setItem("mapsuite_lang", lang); } catch (e) {}
+
+            const html = document.getElementById("htmlRoot");
+            html.lang = lang;
+            html.dir = lang === "ar" ? "rtl" : "ltr";
+
+            ["en", "ar", "fr"].forEach(code => {
+                const btn = document.getElementById("btn-" + code);
+                if (btn) {
+                    btn.className = code === lang
+                        ? "px-2 sm:px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-bold transition bg-emerald-600 text-white"
+                        : "px-2 sm:px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-bold transition text-gray-700 dark:text-gray-300";
+                }
+            });
+
+            const dict = I18N[lang];
+            document.querySelectorAll("[data-i18n]").forEach(el => {
+                const key = el.getAttribute("data-i18n");
+                if (dict[key]) el.textContent = dict[key];
+            });
+
+            renderList("mod1List", dict.mod1Items);
+            renderList("mod2List", dict.mod2Items);
+            renderList("mod3List", dict.mod3Items);
+
+            const vid = VIDEO_IDS[lang] || VIDEO_IDS.en;
+            const iframe = document.getElementById("promoVideo");
+            if (iframe) iframe.src = `https://www.youtube-nocookie.com/embed/${vid}?rel=0`;
+
+            updateScreenshots(lang);
+        }
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            const icon = document.getElementById("themeIcon");
+            const isDark = html.classList.toggle("dark");
+            if (icon) icon.className = isDark ? "fa-solid fa-sun text-xs sm:text-sm text-yellow-400" : "fa-solid fa-moon text-xs sm:text-sm text-gray-600";
+            try { localStorage.setItem("mapsuite_theme", isDark ? "dark" : "light"); } catch (e) {}
+        }
+
+        (function initTheme() {
+            let saved = null;
+            try { saved = localStorage.getItem("mapsuite_theme"); } catch (e) {}
+            if (saved === "dark" || (!saved && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+                document.documentElement.classList.add("dark");
+                const icon = document.getElementById("themeIcon");
+                if (icon) icon.className = "fa-solid fa-sun text-xs sm:text-sm text-yellow-400";
+            }
+        })();
+
+        function openGallery(idx) {
+            const slides = SCREENSHOTS_BY_LANG[currentLang] || DEFAULT_SLIDES;
+            currentShot = (idx + slides.length) % slides.length;
+            const img = document.getElementById("galleryImg");
+            img.onerror = function() {
+                this.onerror = null;
+                this.src = DEFAULT_SLIDES[currentShot];
+            };
+            img.src = slides[currentShot];
+            const modal = document.getElementById("galleryModal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function stepShot(delta) { openGallery(currentShot + delta); }
+
+        function closeGallery(e) {
+            if (e && e.target.id !== "galleryModal") return;
+            const modal = document.getElementById("galleryModal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function openPrivacy() {
+            const m = document.getElementById("privacyModal");
+            m.classList.remove("hidden");
+            m.classList.add("flex");
+        }
+
+        function closePrivacy(e) {
+            if (e && e.target.id !== "privacyModal") return;
+            const m = document.getElementById("privacyModal");
+            m.classList.add("hidden");
+            m.classList.remove("flex");
+        }
+
+        document.addEventListener("keydown", e => {
+            if (e.key === "Escape") { closeGallery(); closePrivacy(); }
+            if (e.key === "ArrowLeft") stepShot(document.documentElement.dir === "rtl" ? 1 : -1);
+            if (e.key === "ArrowRight") stepShot(document.documentElement.dir === "rtl" ? -1 : 1);
+        });
+
+        // ============ Analytics (GoatCounter + Abacus) ============
+        const GC_CODE = "techvault";
+        const GC_BASE = `https://${GC_CODE}.goatcounter.com`;
+        const AB_BASE = "https://abacus.jasoncameron.dev";
+        const AB_NS = "techvault-dz-github-io";
+
+        (function initGoatCounter() {
+            const gc = document.createElement("script");
+            gc.async = true;
+            gc.src = "//gc.zgo.at/count.js";
+            gc.setAttribute("data-goatcounter", GC_BASE + "/count");
+            document.head.appendChild(gc);
+        })();
+
+        function loadAnalyticsCounts() {
+            let seen = false;
+            try { seen = !!localStorage.getItem("ms-visited"); } catch (e) { seen = true; }
+
+            fetch(`${AB_BASE}/${seen ? "get" : "hit"}/${AB_NS}/mapsuite-visitors`)
+                .then(r => r.ok ? r.json() : { value: 0 })
+                .then(d => {
+                    const el = document.getElementById("visitorCount");
+                    if (el) el.textContent = d.value;
+                    if (!seen) { try { localStorage.setItem("ms-visited", "1"); } catch (e) {} }
+                })
+                .catch(() => {});
+
+            fetch(`${AB_BASE}/get/${AB_NS}/mapsuite-playstore`)
+                .then(r => r.ok ? r.json() : { value: 0 })
+                .then(d => {
+                    const el = document.getElementById("playClickCount");
+                    if (el) el.textContent = d.value;
+                })
+                .catch(() => {});
+        }
+
+        function trackPlayClick() {
+            if (window.goatcounter && window.goatcounter.count) {
+                window.goatcounter.count({
+                    path: "mapsuite-playstore",
+                    title: "MapSuite Play Store Click",
+                    event: true
+                });
+            }
+
+            const key = "ms-play-counted";
+            try { if (localStorage.getItem(key)) return; } catch (e) {}
+
+            fetch(`${AB_BASE}/hit/${AB_NS}/mapsuite-playstore`)
+                .then(r => r.json())
+                .then(d => {
+                    const el = document.getElementById("playClickCount");
+                    if (el) el.textContent = d.value;
+                    try { localStorage.setItem(key, "1"); } catch (e) {}
+                })
+                .catch(() => {});
+        }
+
+        setLanguage(detectLang());
+        loadAnalyticsCounts();
+    </script>
+</body>
+</html>
+
