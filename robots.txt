@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://techvault-dz.github.io/map-suite/sitemap.xml
+Sitemap: https://mapsuite.github.io/map-suite/sitemap.xml
