@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MapSuite User Guide — Offline GIS, Georeferencing &amp; Terrain Analysis</title>
-    <meta name="description" content="Complete multilingual user guide for MapSuite (Android): offline map downloading (MBTiles/GeoTIFF), GPS voice navigation, paper map georeferencing with GCPs, and Pro DEM terrain analysis (contours, slope, aspect, hillshade, viewshed, watersheds).">
+    <meta name="description" content="Complete multilingual user guide for MapSuite (Android): paper map georeferencing to GeoTIFF with GCPs, swipe comparison over OpenStreetMap, voice navigation in 9 languages, GPS track profiling, and Pro DEM terrain & hydrology analysis.">
     <meta name="robots" content="index, follow">
     <meta name="theme-color" content="#059669">
     <link rel="canonical" href="https://techvault-dz.github.io/map-suite/guide.html">
@@ -54,16 +54,16 @@
     <!-- ================= Top Navigation Bar ================= -->
     <header class="no-print sticky top-0 z-50 backdrop-blur-xl bg-white/85 dark:bg-gray-950/85 border-b border-gray-200/80 dark:border-gray-800">
         <div class="max-w-6xl mx-auto px-3 sm:px-4 h-16 sm:h-20 flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
-                <a href="index.html" class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold px-2.5 py-2 rounded-xl bg-gray-100 dark:bg-gray-800 hover:bg-emerald-50 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-200 transition flex-shrink-0" title="Back to Home">
+            <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+                <a href="index.html" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold px-2.5 py-2 rounded-xl bg-gray-100 dark:bg-gray-800 hover:bg-emerald-50 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-200 transition flex-shrink-0" title="Back to Home">
                     <i class="fa-solid fa-arrow-left rtl:fa-arrow-right text-emerald-600"></i>
                     <span class="hidden sm:inline" data-i18n="backHome">Home</span>
                 </a>
-                <div class="flex items-center gap-2.5 min-w-0">
-                    <img src="https://techvault-dz.github.io/TechVault-DZ/map.png" alt="MapSuite" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl object-cover shadow-sm flex-shrink-0">
+                <div class="flex items-center gap-2 min-w-0">
+                    <img src="https://techvault-dz.github.io/TechVault-DZ/map.png" alt="MapSuite" class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl object-cover shadow-sm flex-shrink-0">
                     <div class="min-w-0">
-                        <h1 class="font-extrabold text-sm sm:text-lg text-gray-900 dark:text-white truncate" data-i18n="docTitle">MapSuite User Guide</h1>
-                        <p class="hidden md:block text-[11px] text-gray-500 dark:text-gray-400 truncate" data-i18n="docSub">Official Field Manual — Offline GIS, Georeferencing &amp; Terrain</p>
+                        <span class="block font-extrabold text-sm sm:text-lg text-gray-900 dark:text-white whitespace-nowrap">MapSuite</span>
+                        <p class="hidden md:block text-[11px] text-gray-500 dark:text-gray-400 truncate" data-i18n="docTitle">MapSuite User Guide</p>
                     </div>
                 </div>
             </div>
@@ -77,7 +77,7 @@
                 </div>
 
                 <!-- Save as PDF / Print Button -->
-                <button type="button" onclick="saveAsPdf()" class="inline-flex items-center gap-1.5 sm:gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm px-3 sm:px-4 py-2 rounded-xl shadow-md shadow-emerald-600/20 transition flex-shrink-0">
+                <button type="button" onclick="saveAsPdf()" class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm px-2.5 sm:px-4 py-2 rounded-xl shadow-md shadow-emerald-600/20 transition flex-shrink-0">
                     <i class="fa-solid fa-file-pdf"></i>
                     <span data-i18n="savePdf">Save as PDF</span>
                 </button>
@@ -111,14 +111,14 @@
                 <div class="space-y-3 max-w-3xl">
                     <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/70 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-xs font-bold">
                         <i class="fa-solid fa-compass-drafting"></i>
-                        <span data-i18n="versionBadge">Updated for MapSuite (Google Play Edition)</span>
+                        <span data-i18n="versionBadge">Official Google Play Edition Guide</span>
                     </div>
                     <h2 class="text-2xl sm:text-4xl font-extrabold text-gray-900 dark:text-white leading-tight">
-                        <span data-i18n="heroHeading">Complete Field Guide to</span>
+                        <span data-i18n="heroHeading">Complete Field Guide to </span>
                         <span class="gradient-text" data-i18n="heroHighlight">MapSuite</span>
                     </h2>
                     <p class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed" data-i18n="heroIntro">
-                        Learn how to download offline maps, record and analyze GPS tracks, georeference scanned paper maps to GeoTIFF, and run advanced DEM terrain &amp; hydrological analyses directly on your Android phone without internet access.
+                        Learn how to georeference scanned paper maps to GeoTIFF, compare layers over OpenStreetMap, navigate with voice guidance in 9 languages, analyze GPS track profiles, and run advanced DEM terrain &amp; hydrological analyses offline on Android.
                     </p>
                 </div>
 
@@ -139,11 +139,11 @@
                 <p class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-3" data-i18n="tocTitle">Quick Navigation</p>
                 <div class="flex flex-wrap gap-2">
                     <a href="#sec-overview" class="px-3.5 py-2 rounded-xl bg-gray-100 dark:bg-gray-800 hover:bg-emerald-600 hover:text-white text-xs sm:text-sm font-semibold transition" data-i18n="toc1">1. Interface &amp; Pro Trial</a>
-                    <a href="#sec-offline" class="px-3.5 py-2 rounded-xl bg-gray-100 dark:bg-gray-800 hover:bg-emerald-600 hover:text-white text-xs sm:text-sm font-semibold transition" data-i18n="toc2">2. Offline Maps &amp; Export</a>
+                    <a href="#sec-georef" class="px-3.5 py-2 rounded-xl bg-gray-100 dark:bg-gray-800 hover:bg-emerald-600 hover:text-white text-xs sm:text-sm font-semibold transition" data-i18n="toc2">2. Georeferencing &amp; OSM Swipe</a>
                     <a href="#sec-gps" class="px-3.5 py-2 rounded-xl bg-gray-100 dark:bg-gray-800 hover:bg-emerald-600 hover:text-white text-xs sm:text-sm font-semibold transition" data-i18n="toc3">3. Voice Navigation &amp; GPS</a>
-                    <a href="#sec-georef" class="px-3.5 py-2 rounded-xl bg-gray-100 dark:bg-gray-800 hover:bg-emerald-600 hover:text-white text-xs sm:text-sm font-semibold transition" data-i18n="toc4">4. Georeferencer (GeoTIFF)</a>
-                    <a href="#sec-terrain" class="px-3.5 py-2 rounded-xl bg-gray-100 dark:bg-gray-800 hover:bg-emerald-600 hover:text-white text-xs sm:text-sm font-semibold transition" data-i18n="toc5">5. Pro DEM Terrain &amp; Hydrology</a>
-                    <a href="#sec-formats" class="px-3.5 py-2 rounded-xl bg-gray-100 dark:bg-gray-800 hover:bg-emerald-600 hover:text-white text-xs sm:text-sm font-semibold transition" data-i18n="toc6">6. Formats &amp; Tips</a>
+                    <a href="#sec-terrain" class="px-3.5 py-2 rounded-xl bg-gray-100 dark:bg-gray-800 hover:bg-emerald-600 hover:text-white text-xs sm:text-sm font-semibold transition" data-i18n="toc4">4. DEM Terrain Relief</a>
+                    <a href="#sec-hydro" class="px-3.5 py-2 rounded-xl bg-gray-100 dark:bg-gray-800 hover:bg-emerald-600 hover:text-white text-xs sm:text-sm font-semibold transition" data-i18n="toc5">5. Viewshed &amp; Watersheds</a>
+                    <a href="#sec-formats" class="px-3.5 py-2 rounded-xl bg-gray-100 dark:bg-gray-800 hover:bg-emerald-600 hover:text-white text-xs sm:text-sm font-semibold transition" data-i18n="toc6">6. Supported Formats</a>
                 </div>
             </nav>
         </section>
@@ -151,7 +151,7 @@
         <!-- ================= Main Guide Sections ================= -->
         <main class="space-y-8">
 
-            <!-- Section 1: Overview & Pro Trial -->
+            <!-- Section 1: Overview & Pro Trial (Slides 01 & 12) -->
             <section id="sec-overview" class="print-card rounded-3xl bg-white dark:bg-gray-900 border border-gray-200/80 dark:border-gray-800 p-6 sm:p-8 shadow-sm">
                 <div class="grid lg:grid-cols-12 gap-8 items-start">
                     <div class="lg:col-span-7 space-y-4">
@@ -159,136 +159,136 @@
                             <span class="w-7 h-7 rounded-lg bg-emerald-100 dark:bg-emerald-900/50 flex items-center justify-center">1</span>
                             <span data-i18n="s1Tag">GETTING STARTED</span>
                         </div>
-                        <h3 class="text-xl sm:text-2xl font-extrabold text-gray-900 dark:text-white" data-i18n="s1Title">Interface Overview, Privacy &amp; 5-Day Pro Trial</h3>
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-gray-900 dark:text-white" data-i18n="s1Title">Offline Architecture, Privacy &amp; 5-Day Free Pro Trial</h3>
                         <p class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed" data-i18n="s1Desc">
-                            MapSuite works immediately upon installation without requiring account registration, internet login, or cloud uploads. All maps, GPS tracks, ground control points, and elevation models remain stored locally on your device.
+                            MapSuite works immediately upon installation without requiring account registration, internet login, or cloud uploads. All your maps, GPS tracks, ground control points, and elevation models stay locally on your phone.
                         </p>
                         <ul class="space-y-2.5 text-sm text-gray-700 dark:text-gray-300" id="s1List"></ul>
                     </div>
 
                     <div class="lg:col-span-5 grid grid-cols-2 gap-3">
                         <button type="button" onclick="openGallery(0)" class="group rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-700 bg-gray-900 shadow-sm hover:shadow-lg transition">
-                            <img data-slide="1" src="slide_01.jpg" alt="MapSuite Overview 1" class="print-img w-full h-56 sm:h-64 object-contain group-hover:scale-[1.02] transition">
+                            <img data-slide="1" src="slide_01.jpg" alt="MapSuite Intro" class="print-img w-full h-56 sm:h-64 object-contain group-hover:scale-[1.02] transition">
                         </button>
-                        <button type="button" onclick="openGallery(1)" class="group rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-700 bg-gray-900 shadow-sm hover:shadow-lg transition">
-                            <img data-slide="2" src="slide_02.jpg" alt="MapSuite Overview 2" class="print-img w-full h-56 sm:h-64 object-contain group-hover:scale-[1.02] transition">
+                        <button type="button" onclick="openGallery(11)" class="group rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-700 bg-gray-900 shadow-sm hover:shadow-lg transition">
+                            <img data-slide="12" src="slide_12.jpg" alt="MapSuite Pro Trial & Privacy" class="print-img w-full h-56 sm:h-64 object-contain group-hover:scale-[1.02] transition">
                         </button>
                     </div>
                 </div>
             </section>
 
-            <!-- Section 2: Offline Maps & Tile Downloader -->
-            <section id="sec-offline" class="print-card rounded-3xl bg-white dark:bg-gray-900 border border-gray-200/80 dark:border-gray-800 p-6 sm:p-8 shadow-sm">
+            <!-- Section 2: Georeferencer & Swipe Comparison (Slides 02 & 03) -->
+            <section id="sec-georef" class="print-card rounded-3xl bg-white dark:bg-gray-900 border border-gray-200/80 dark:border-gray-800 p-6 sm:p-8 shadow-sm">
                 <div class="grid lg:grid-cols-12 gap-8 items-start">
                     <div class="lg:col-span-7 space-y-4">
-                        <div class="inline-flex items-center gap-2 text-teal-600 dark:text-teal-400 font-extrabold text-sm">
-                            <span class="w-7 h-7 rounded-lg bg-teal-100 dark:bg-teal-900/50 flex items-center justify-center">2</span>
-                            <span data-i18n="s2Tag">OFFLINE CARTOGRAPHY</span>
+                        <div class="inline-flex items-center gap-2 text-indigo-600 dark:text-indigo-400 font-extrabold text-sm">
+                            <span class="w-7 h-7 rounded-lg bg-indigo-100 dark:bg-indigo-900/50 flex items-center justify-center">2</span>
+                            <span data-i18n="s2Tag">GEOREFERENCING (GEOTIFF)</span>
                         </div>
-                        <h3 class="text-xl sm:text-2xl font-extrabold text-gray-900 dark:text-white" data-i18n="s2Title">Downloading Offline Maps &amp; Exporting MBTiles / GeoTIFF</h3>
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-gray-900 dark:text-white" data-i18n="s2Title">Georeferencing Scanned Maps &amp; Swipe Comparison over OpenStreetMap</h3>
                         <p class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed" data-i18n="s2Desc">
-                            Before heading into areas with no cellular coverage, cache base maps and satellite imagery directly onto your phone and export them for desktop GIS software such as QGIS or ArcGIS.
+                            Calibrate scanned paper maps, topographic sheets, or aerial images to real-world WGS 84 or UTM coordinates using Ground Control Points (GCPs), verify accuracy via RMSE, and export standard GeoTIFF files.
                         </p>
                         <ol class="space-y-2.5 text-sm text-gray-700 dark:text-gray-300 list-decimal list-inside" id="s2List"></ol>
                     </div>
 
                     <div class="lg:col-span-5 grid grid-cols-2 gap-3">
-                        <button type="button" onclick="openGallery(2)" class="group rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-700 bg-gray-900 shadow-sm hover:shadow-lg transition">
-                            <img data-slide="3" src="slide_03.jpg" alt="Offline Maps 1" class="print-img w-full h-56 sm:h-64 object-contain group-hover:scale-[1.02] transition">
+                        <button type="button" onclick="openGallery(1)" class="group rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-700 bg-gray-900 shadow-sm hover:shadow-lg transition">
+                            <img data-slide="2" src="slide_02.jpg" alt="Georeferencing GCPs" class="print-img w-full h-56 sm:h-64 object-contain group-hover:scale-[1.02] transition">
                         </button>
-                        <button type="button" onclick="openGallery(3)" class="group rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-700 bg-gray-900 shadow-sm hover:shadow-lg transition">
-                            <img data-slide="4" src="slide_04.jpg" alt="Offline Maps 2" class="print-img w-full h-56 sm:h-64 object-contain group-hover:scale-[1.02] transition">
+                        <button type="button" onclick="openGallery(2)" class="group rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-700 bg-gray-900 shadow-sm hover:shadow-lg transition">
+                            <img data-slide="3" src="slide_03.jpg" alt="Swipe Comparison over OSM" class="print-img w-full h-56 sm:h-64 object-contain group-hover:scale-[1.02] transition">
                         </button>
                     </div>
                 </div>
             </section>
 
-            <!-- Section 3: GPS Navigation & Track Analysis -->
+            <!-- Section 3: Voice Navigation & GPS Track Analysis (Slides 04 & 05) -->
             <section id="sec-gps" class="print-card rounded-3xl bg-white dark:bg-gray-900 border border-gray-200/80 dark:border-gray-800 p-6 sm:p-8 shadow-sm">
                 <div class="grid lg:grid-cols-12 gap-8 items-start">
                     <div class="lg:col-span-7 space-y-4">
                         <div class="inline-flex items-center gap-2 text-sky-600 dark:text-sky-400 font-extrabold text-sm">
                             <span class="w-7 h-7 rounded-lg bg-sky-100 dark:bg-sky-900/50 flex items-center justify-center">3</span>
-                            <span data-i18n="s3Tag">FIELD NAVIGATION</span>
+                            <span data-i18n="s3Tag">NAVIGATION &amp; GPS TRACKS</span>
                         </div>
                         <h3 class="text-xl sm:text-2xl font-extrabold text-gray-900 dark:text-white" data-i18n="s3Title">Voice Navigation (9 Languages) &amp; GPS Track Profiling</h3>
                         <p class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed" data-i18n="s3Desc">
-                            Navigate routes hands-free with multi-language voice guidance and record high-precision field trajectories complete with interactive elevation, speed, and slope charts.
+                            Navigate routes hands-free with turn-by-turn voice guidance in nine languages and record field GPS trajectories with interactive elevation, speed, and slope charts.
                         </p>
                         <ul class="space-y-2.5 text-sm text-gray-700 dark:text-gray-300" id="s3List"></ul>
                     </div>
 
                     <div class="lg:col-span-5 grid grid-cols-2 gap-3">
+                        <button type="button" onclick="openGallery(3)" class="group rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-700 bg-gray-900 shadow-sm hover:shadow-lg transition">
+                            <img data-slide="4" src="slide_04.jpg" alt="Voice Navigation 9 Languages" class="print-img w-full h-56 sm:h-64 object-contain group-hover:scale-[1.02] transition">
+                        </button>
                         <button type="button" onclick="openGallery(4)" class="group rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-700 bg-gray-900 shadow-sm hover:shadow-lg transition">
-                            <img data-slide="5" src="slide_05.jpg" alt="GPS Navigation 1" class="print-img w-full h-56 sm:h-64 object-contain group-hover:scale-[1.02] transition">
-                        </button>
-                        <button type="button" onclick="openGallery(5)" class="group rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-700 bg-gray-900 shadow-sm hover:shadow-lg transition">
-                            <img data-slide="6" src="slide_06.jpg" alt="GPS Navigation 2" class="print-img w-full h-56 sm:h-64 object-contain group-hover:scale-[1.02] transition">
+                            <img data-slide="5" src="slide_05.jpg" alt="GPS Track Elevation Speed Slope" class="print-img w-full h-56 sm:h-64 object-contain group-hover:scale-[1.02] transition">
                         </button>
                     </div>
                 </div>
             </section>
 
-            <!-- Section 4: Georeferencer -->
-            <section id="sec-georef" class="print-card rounded-3xl bg-white dark:bg-gray-900 border border-gray-200/80 dark:border-gray-800 p-6 sm:p-8 shadow-sm">
-                <div class="grid lg:grid-cols-12 gap-8 items-start">
-                    <div class="lg:col-span-7 space-y-4">
-                        <div class="inline-flex items-center gap-2 text-indigo-600 dark:text-indigo-400 font-extrabold text-sm">
-                            <span class="w-7 h-7 rounded-lg bg-indigo-100 dark:bg-indigo-900/50 flex items-center justify-center">4</span>
-                            <span data-i18n="s4Tag">SPATIAL CALIBRATION</span>
-                        </div>
-                        <h3 class="text-xl sm:text-2xl font-extrabold text-gray-900 dark:text-white" data-i18n="s4Title">Paper Map Georeferencing &amp; OpenStreetMap Swipe</h3>
-                        <p class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed" data-i18n="s4Desc">
-                            Align scanned paper maps, topographic sheets, or aerial imagery to real-world WGS 84 or UTM coordinates using Ground Control Points (GCPs), verify accuracy via RMSE, and export georeferenced GeoTIFF rasters.
-                        </p>
-                        <ol class="space-y-2.5 text-sm text-gray-700 dark:text-gray-300 list-decimal list-inside" id="s4List"></ol>
-                    </div>
-
-                    <div class="lg:col-span-5 grid grid-cols-2 gap-3">
-                        <button type="button" onclick="openGallery(6)" class="group rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-700 bg-gray-900 shadow-sm hover:shadow-lg transition">
-                            <img data-slide="7" src="slide_07.jpg" alt="Georeferencer 1" class="print-img w-full h-56 sm:h-64 object-contain group-hover:scale-[1.02] transition">
-                        </button>
-                        <button type="button" onclick="openGallery(7)" class="group rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-700 bg-gray-900 shadow-sm hover:shadow-lg transition">
-                            <img data-slide="8" src="slide_08.jpg" alt="Georeferencer 2" class="print-img w-full h-56 sm:h-64 object-contain group-hover:scale-[1.02] transition">
-                        </button>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Section 5: Pro DEM Terrain & Hydrology -->
+            <!-- Section 4: Pro DEM Terrain Relief (Slides 06, 07, 08, 09) -->
             <section id="sec-terrain" class="print-card rounded-3xl bg-white dark:bg-gray-900 border border-gray-200/80 dark:border-gray-800 p-6 sm:p-8 shadow-sm">
                 <div class="space-y-6">
                     <div class="max-w-3xl space-y-3">
                         <div class="inline-flex items-center gap-2 text-amber-600 dark:text-amber-400 font-extrabold text-sm">
-                            <span class="w-7 h-7 rounded-lg bg-amber-100 dark:bg-amber-900/50 flex items-center justify-center">5</span>
-                            <span data-i18n="s5Tag">PRO TERRAIN &amp; HYDROLOGY</span>
+                            <span class="w-7 h-7 rounded-lg bg-amber-100 dark:bg-amber-900/50 flex items-center justify-center">4</span>
+                            <span data-i18n="s4Tag">PRO DEM TERRAIN RELIEF</span>
                         </div>
-                        <h3 class="text-xl sm:text-2xl font-extrabold text-gray-900 dark:text-white" data-i18n="s5Title">DEM Elevation Analysis: Contours, Slope, Aspect, Hillshade, Viewshed &amp; Watersheds</h3>
-                        <p class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed" data-i18n="s5Desc">
-                            Import Digital Elevation Models (.hgt or .zip) to run professional geomorphological and hydrological computations offline on your device and export vector results to KML and GeoJSON.
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-gray-900 dark:text-white" data-i18n="s4Title">Contours, Slope Maps, Aspect Orientation &amp; 3D Hillshade</h3>
+                        <p class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed" data-i18n="s4Desc">
+                            Import Digital Elevation Models (.hgt or .zip) to generate geomorphological terrain layers directly on your device without an internet connection.
                         </p>
                     </div>
 
-                    <div class="grid md:grid-cols-2 gap-4 text-sm text-gray-700 dark:text-gray-300" id="s5Grid"></div>
+                    <div class="grid md:grid-cols-2 gap-4 text-sm text-gray-700 dark:text-gray-300" id="s4Grid"></div>
 
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+                        <button type="button" onclick="openGallery(5)" class="group rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-700 bg-gray-900 shadow-sm hover:shadow-lg transition">
+                            <img data-slide="6" src="slide_06.jpg" alt="Contour Lines" class="print-img w-full h-52 sm:h-60 object-contain group-hover:scale-[1.02] transition">
+                        </button>
+                        <button type="button" onclick="openGallery(6)" class="group rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-700 bg-gray-900 shadow-sm hover:shadow-lg transition">
+                            <img data-slide="7" src="slide_07.jpg" alt="Slope Analysis" class="print-img w-full h-52 sm:h-60 object-contain group-hover:scale-[1.02] transition">
+                        </button>
+                        <button type="button" onclick="openGallery(7)" class="group rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-700 bg-gray-900 shadow-sm hover:shadow-lg transition">
+                            <img data-slide="8" src="slide_08.jpg" alt="Aspect Orientation" class="print-img w-full h-52 sm:h-60 object-contain group-hover:scale-[1.02] transition">
+                        </button>
                         <button type="button" onclick="openGallery(8)" class="group rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-700 bg-gray-900 shadow-sm hover:shadow-lg transition">
-                            <img data-slide="9" src="slide_09.jpg" alt="Terrain Analysis 1" class="print-img w-full h-52 sm:h-60 object-contain group-hover:scale-[1.02] transition">
-                        </button>
-                        <button type="button" onclick="openGallery(9)" class="group rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-700 bg-gray-900 shadow-sm hover:shadow-lg transition">
-                            <img data-slide="10" src="slide_10.jpg" alt="Terrain Analysis 2" class="print-img w-full h-52 sm:h-60 object-contain group-hover:scale-[1.02] transition">
-                        </button>
-                        <button type="button" onclick="openGallery(10)" class="group rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-700 bg-gray-900 shadow-sm hover:shadow-lg transition">
-                            <img data-slide="11" src="slide_11.jpg" alt="Terrain Analysis 3" class="print-img w-full h-52 sm:h-60 object-contain group-hover:scale-[1.02] transition">
-                        </button>
-                        <button type="button" onclick="openGallery(11)" class="group rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-700 bg-gray-900 shadow-sm hover:shadow-lg transition">
-                            <img data-slide="12" src="slide_12.jpg" alt="Terrain Analysis 4" class="print-img w-full h-52 sm:h-60 object-contain group-hover:scale-[1.02] transition">
+                            <img data-slide="9" src="slide_09.jpg" alt="3D Hillshade Relief" class="print-img w-full h-52 sm:h-60 object-contain group-hover:scale-[1.02] transition">
                         </button>
                     </div>
                 </div>
             </section>
 
-            <!-- Section 6: Supported Formats & Field Tips -->
+            <!-- Section 5: Viewshed & Watersheds (Slides 10 & 11) -->
+            <section id="sec-hydro" class="print-card rounded-3xl bg-white dark:bg-gray-900 border border-gray-200/80 dark:border-gray-800 p-6 sm:p-8 shadow-sm">
+                <div class="grid lg:grid-cols-12 gap-8 items-start">
+                    <div class="lg:col-span-7 space-y-4">
+                        <div class="inline-flex items-center gap-2 text-teal-600 dark:text-teal-400 font-extrabold text-sm">
+                            <span class="w-7 h-7 rounded-lg bg-teal-100 dark:bg-teal-900/50 flex items-center justify-center">5</span>
+                            <span data-i18n="s5Tag">VISIBILITY &amp; HYDROLOGY</span>
+                        </div>
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-gray-900 dark:text-white" data-i18n="s5Title">Viewshed Line-of-Sight &amp; Watershed Extraction (KML / GeoJSON)</h3>
+                        <p class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed" data-i18n="s5Desc">
+                            Compute visible vs. obstructed zones from any observer location and delineate drainage basins and stream networks for export into standard GIS vector formats.
+                        </p>
+                        <ul class="space-y-2.5 text-sm text-gray-700 dark:text-gray-300" id="s5List"></ul>
+                    </div>
+
+                    <div class="lg:col-span-5 grid grid-cols-2 gap-3">
+                        <button type="button" onclick="openGallery(9)" class="group rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-700 bg-gray-900 shadow-sm hover:shadow-lg transition">
+                            <img data-slide="10" src="slide_10.jpg" alt="Viewshed Analysis" class="print-img w-full h-56 sm:h-64 object-contain group-hover:scale-[1.02] transition">
+                        </button>
+                        <button type="button" onclick="openGallery(10)" class="group rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-700 bg-gray-900 shadow-sm hover:shadow-lg transition">
+                            <img data-slide="11" src="slide_11.jpg" alt="Watersheds KML & GeoJSON" class="print-img w-full h-56 sm:h-64 object-contain group-hover:scale-[1.02] transition">
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 6: Supported Formats & Coordinate Systems -->
             <section id="sec-formats" class="print-card rounded-3xl bg-white dark:bg-gray-900 border border-gray-200/80 dark:border-gray-800 p-6 sm:p-8 shadow-sm">
                 <div class="inline-flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-extrabold text-sm mb-3">
                     <span class="w-7 h-7 rounded-lg bg-emerald-100 dark:bg-emerald-900/50 flex items-center justify-center">6</span>
@@ -346,7 +346,6 @@
     </div>
 
     <script>
-        // Language-specific screenshot paths with automatic fallback to root slide_01.jpg..slide_12.jpg
         const DEFAULT_SLIDES = Array.from({ length: 12 }, (_, i) => `slide_${String(i + 1).padStart(2, "0")}.jpg`);
         const SCREENSHOTS_BY_LANG = {
             en: DEFAULT_SLIDES,
@@ -360,69 +359,66 @@
                 docTitle: "MapSuite User Guide",
                 docSub: "Official Field Manual — Offline GIS, Georeferencing & Terrain",
                 savePdf: "Save as PDF",
-                versionBadge: "Updated for MapSuite (Google Play Edition)",
+                versionBadge: "Official Google Play Edition Guide",
                 heroHeading: "Complete Field Guide to ",
                 heroHighlight: "MapSuite",
-                heroIntro: "Learn how to download offline maps, record and analyze GPS tracks, georeference scanned paper maps to GeoTIFF, and run advanced DEM terrain & hydrological analyses directly on your Android phone without internet access.",
+                heroIntro: "Learn how to georeference scanned paper maps to GeoTIFF, compare layers over OpenStreetMap, navigate with voice guidance in 9 languages, analyze GPS track profiles, and run advanced DEM terrain & hydrological analyses offline on Android.",
                 printDownloadBtn: "Print / Save Guide as PDF",
                 getAppBtn: "Get MapSuite on Google Play",
                 tocTitle: "Quick Navigation",
                 toc1: "1. Interface & Pro Trial",
-                toc2: "2. Offline Maps & Export",
+                toc2: "2. Georeferencing & OSM Swipe",
                 toc3: "3. Voice Navigation & GPS",
-                toc4: "4. Georeferencer (GeoTIFF)",
-                toc5: "5. Pro DEM Terrain & Hydrology",
-                toc6: "6. Formats & Tips",
+                toc4: "4. DEM Terrain Relief",
+                toc5: "5. Viewshed & Watersheds",
+                toc6: "6. Supported Formats",
 
                 s1Tag: "GETTING STARTED",
-                s1Title: "Interface Overview, Privacy & 5-Day Pro Trial",
-                s1Desc: "MapSuite works immediately upon installation without requiring account registration, internet login, or cloud uploads. All maps, GPS tracks, ground control points, and elevation models remain stored locally on your device.",
+                s1Title: "Offline Architecture, Privacy & 5-Day Free Pro Trial",
+                s1Desc: "MapSuite works immediately upon installation without requiring account registration, internet login, or cloud uploads. All your maps, GPS tracks, ground control points, and elevation models stay locally on your phone.",
                 s1Items: [
                     "No Account & Zero Ads: Open the app and start working immediately with full local privacy.",
-                    "5-Day Free Pro Trial: Test all Pro terrain analysis tools (contours, viewshed, hillshade, watersheds) free for 5 days before reverting to the core free tier.",
-                    "Unified Workspace: Switch smoothly between Offline Map Viewer, GPS Navigation, Georeferencer, and Terrain Analysis."
+                    "5-Day Free Pro Trial: Test all Pro terrain analysis tools (contours, slope, aspect, hillshade, viewshed, watersheds) free for 5 days before reverting to the core free tier.",
+                    "Local File Control: All imported images, DEM files, and exported GeoTIFF, KML, and GeoJSON datasets remain stored directly on your device."
                 ],
 
-                s2Tag: "OFFLINE CARTOGRAPHY",
-                s2Title: "Downloading Offline Maps & Exporting MBTiles / GeoTIFF",
-                s2Desc: "Before heading into areas with no cellular coverage, cache base maps and satellite imagery directly onto your phone and export them for desktop GIS software such as QGIS or ArcGIS.",
+                s2Tag: "GEOREFERENCING (GEOTIFF)",
+                s2Title: "Georeferencing Scanned Maps & Swipe Comparison over OpenStreetMap",
+                s2Desc: "Calibrate scanned paper maps, topographic sheets, or aerial images to real-world WGS 84 or UTM coordinates using Ground Control Points (GCPs), verify accuracy via RMSE, and export standard GeoTIFF files.",
                 s2Steps: [
-                    "Pan and zoom to your target area of interest on the map canvas.",
-                    "Select your preferred map source (Standard, Satellite, or Hybrid/Topographic layers).",
-                    "Define the bounding box region and choose the minimum and maximum zoom levels.",
-                    "Start downloading tiles for offline viewing, then open Saved Regions to export as MBTiles or GeoTIFF."
-                ],
-
-                s3Tag: "FIELD NAVIGATION",
-                s3Title: "Voice Navigation (9 Languages) & GPS Track Profiling",
-                s3Desc: "Navigate routes hands-free with multi-language voice guidance and record high-precision field trajectories complete with interactive elevation, speed, and slope charts.",
-                s3Items: [
-                    "Turn-by-Turn Voice Guidance: Supports 9 spoken languages for clear audio instructions in the field.",
-                    "GPS Track Recording: Log movement paths, distance, duration, and field waypoints offline.",
-                    "Detailed Track Analytics: Inspect interactive elevation, speed, and slope profiles for any recorded route."
-                ],
-
-                s4Tag: "SPATIAL CALIBRATION",
-                s4Title: "Paper Map Georeferencing & OpenStreetMap Swipe",
-                s4Desc: "Align scanned paper maps, topographic sheets, or aerial imagery to real-world WGS 84 or UTM coordinates using Ground Control Points (GCPs), verify accuracy via RMSE, and export georeferenced GeoTIFF rasters.",
-                s4Steps: [
-                    "Import a scanned map or image file from your device storage.",
+                    "Import a scanned paper map or image file from your device storage.",
                     "Select the target coordinate system: WGS 84 (Latitude/Longitude) or UTM zone.",
                     "Place Ground Control Points (GCPs) by matching map features to known coordinates or picking points directly on the reference map.",
-                    "Check the calculated RMSE (Root Mean Square Error) to ensure geometric accuracy, crop borders if needed, and export to GeoTIFF.",
-                    "Use the interactive Swipe slider to compare your georeferenced map directly over OpenStreetMap."
+                    "Inspect the calculated RMSE (Root Mean Square Error) to verify alignment precision, crop borders if needed, and export as GeoTIFF.",
+                    "Use the interactive Swipe tool to compare your georeferenced map directly over OpenStreetMap."
                 ],
 
-                s5Tag: "PRO TERRAIN & HYDROLOGY",
-                s5Title: "DEM Elevation Analysis: Contours, Slope, Aspect, Hillshade, Viewshed & Watersheds",
-                s5Desc: "Import Digital Elevation Models (.hgt or .zip) to run professional geomorphological and hydrological computations offline on your device and export vector results to KML and GeoJSON.",
-                s5Cards: [
-                    { title: "DEM Import (.hgt / .zip)", desc: "Load SRTM .hgt tiles or zipped DEM archives directly from local storage." },
-                    { title: "Contour Lines", desc: "Automatically generate elevation contour isolines at custom vertical intervals." },
-                    { title: "Slope & Aspect Maps", desc: "Visualize terrain steepness (degrees/percent) and compass slope orientation." },
-                    { title: "3D Hillshade Relief", desc: "Render shaded topographic relief with adjustable sun azimuth and altitude." },
-                    { title: "Viewshed Analysis", desc: "Calculate visible and obstructed line-of-sight zones from any observer point and height." },
-                    { title: "Watersheds & Streams", desc: "Extract drainage basins and stream networks, then export directly to KML & GeoJSON." }
+                s3Tag: "NAVIGATION & GPS TRACKS",
+                s3Title: "Voice Navigation (9 Languages) & GPS Track Profiling",
+                s3Desc: "Navigate routes hands-free with turn-by-turn voice guidance in nine languages and record field GPS trajectories with interactive elevation, speed, and slope charts.",
+                s3Items: [
+                    "Turn-by-Turn Voice Guidance: Supports 9 spoken languages for clear audio instructions during field navigation.",
+                    "Precision GPS Track Recording: Record routes, distance, elapsed time, and waypoints in the field.",
+                    "Interactive Track Profiles: Analyze detailed elevation, speed, and terrain slope charts for any recorded trajectory."
+                ],
+
+                s4Tag: "PRO DEM TERRAIN RELIEF",
+                s4Title: "Contours, Slope Maps, Aspect Orientation & 3D Hillshade",
+                s4Desc: "Import Digital Elevation Models (.hgt or .zip) to generate geomorphological terrain layers directly on your device without an internet connection.",
+                s4Cards: [
+                    { title: "Contour Lines", desc: "Automatically generate elevation contour isolines at custom vertical intervals for any DEM region." },
+                    { title: "Slope Maps", desc: "Visualize terrain steepness and gradient angles across hills, valleys, and engineering sites." },
+                    { title: "Aspect Orientation", desc: "Explore compass slope direction (North, South, East, West) across mountain faces." },
+                    { title: "3D-Style Hillshade", desc: "Render shaded topographic relief for clear visual interpretation of landforms." }
+                ],
+
+                s5Tag: "VISIBILITY & HYDROLOGY",
+                s5Title: "Viewshed Line-of-Sight & Watershed Extraction (KML / GeoJSON)",
+                s5Desc: "Compute visible vs. obstructed zones from any observer location and delineate drainage basins and stream networks for export into standard GIS vector formats.",
+                s5Items: [
+                    "Viewshed Line-of-Sight Analysis: Select an observer point and height to calculate visible and hidden terrain zones accurately.",
+                    "Watershed & Stream Delineation: Automatically extract drainage basins and hydrological stream networks from DEM data.",
+                    "KML & GeoJSON Export: Export extracted watersheds and streams directly to KML and GeoJSON for QGIS, ArcGIS, or Google Earth."
                 ],
 
                 s6Tag: "REFERENCE",
@@ -431,10 +427,10 @@
                 thDirection: "Direction",
                 thUsage: "Usage in MapSuite",
                 formats: [
-                    ["GeoTIFF (.tif)", "Import / Export", "Georeferenced raster maps & exported offline map regions for QGIS/ArcGIS"],
-                    ["MBTiles (.mbtiles)", "Import / Export", "Portable offline tile packages for fast mobile rendering"],
+                    ["GeoTIFF (.tif)", "Import / Export", "Georeferenced raster maps & calibrated output compatible with QGIS and ArcGIS"],
                     ["DEM (.hgt / .zip)", "Import", "Digital Elevation Models for contours, slope, aspect, hillshade, viewshed & watersheds"],
                     ["KML & GeoJSON", "Export", "Vector export of extracted drainage basins, stream networks & spatial features"],
+                    ["GPS Tracks", "Record & Analyze", "Field route logging with elevation, speed, and slope profile analytics"],
                     ["WGS 84 & UTM", "Coordinate Systems", "Full datum & projection support for GCP georeferencing and field coordinates"]
                 ],
                 footerLanding: "Official Landing Page"
@@ -444,69 +440,66 @@
                 docTitle: "دليل استخدام MapSuite",
                 docSub: "الدليل الميداني الرسمي — نظم المعلومات الجغرافية، الإرجاع الجغرافي وتحليل التضاريس",
                 savePdf: "حفظ كـ PDF",
-                versionBadge: "محدّث لنسخة MapSuite على Google Play",
+                versionBadge: "الدليل الرسمي لنسخة Google Play",
                 heroHeading: "الدليل الشامل لاستخدام ",
                 heroHighlight: "MapSuite",
-                heroIntro: "تعرّف على كيفية تحميل الخرائط للعمل دون إنترنت، وتسجيل مسارات GPS وتحليلها، وربط الخرائط الورقية جغرافياً بصيغة GeoTIFF، وتشغيل أدوات تحليل التضاريس والهيدرولوجيا من ملفات الارتفاعات DEM مباشرة على هاتفك.",
+                heroIntro: "تعرّف على كيفية ربط الخرائط الورقية جغرافياً بصيغة GeoTIFF، ومقارنتها بالسحب فوق OpenStreetMap، والملاحة الصوتية بـ 9 لغات، وتحليل مخططات مسارات GPS، وتشغيل أدوات تحليل التضاريس والهيدرولوجيا من ملفات DEM دون إنترنت.",
                 printDownloadBtn: "طباعة / حفظ الدليل بصيغة PDF",
                 getAppBtn: "تحميل MapSuite من Google Play",
                 tocTitle: "فهرس الأقسام",
                 toc1: "1. الواجهة والتجربة المجانية",
-                toc2: "2. الخرائط دون إنترنت والتصدير",
+                toc2: "2. الإرجاع الجغرافي والمقارنة",
                 toc3: "3. الملاحة الصوتية ومسارات GPS",
-                toc4: "4. الإرجاع الجغرافي (GeoTIFF)",
-                toc5: "5. تحليل التضاريس (Pro DEM)",
+                toc4: "4. تحليل التضاريس (DEM)",
+                toc5: "5. مجال الرؤية وأحواض التصريف",
                 toc6: "6. الصيغ المدعومة",
 
                 s1Tag: "البداية والخصوصية",
-                s1Title: "نظرة عامة على الواجهة، الخصوصية، وتجربة Pro لمدة 5 أيام",
+                s1Title: "العمل دون إنترنت، الخصوصية، وتجربة Pro المجانية لمدة 5 أيام",
                 s1Desc: "يعمل تطبيق MapSuite فور تثبيته دون الحاجة إلى إنشاء حساب أو تسجيل دخول أو رفع أي بيانات إلى السحابة؛ تبقى جميع خرائطك ومساراتك ونقاط التحكم وملفات الارتفاعات محفوظة محلياً على هاتفك فقط.",
                 s1Items: [
                     "بدون حساب وبدون إعلانات: افتح التطبيق وابدأ العمل الميداني فوراً بخصوصية تامة.",
-                    "تجربة Pro مجانية لمدة 5 أيام: اختبر جميع أدوات تحليل التضاريس المتقدمة (الكنتور، مجال الرؤية، التظليل، أحواض التصريف) مجاناً لمدة 5 أيام.",
-                    "واجهة موحدة: تنقّل بسلاسة بين عارض الخرائط دون إنترنت، الملاحة الصوتية، أداة الإرجاع الجغرافي، وتحليل التضاريس."
+                    "تجربة Pro مجانية لمدة 5 أيام: اختبر جميع أدوات تحليل التضاريس المتقدمة (الكنتور، الميل، الاتجاه، التظليل، مجال الرؤية، وأحواض التصريف) مجاناً لمدة 5 أيام.",
+                    "ملفاتك على هاتفك: تبقى جميع الصور المستوردة وملفات DEM والمخرجات بصيغ GeoTIFF وKML وGeoJSON محفوظة محلياً على جهازك."
                 ],
 
-                s2Tag: "الخرائط دون إنترنت",
-                s2Title: "تنزيل الخرائط للعمل دون إنترنت وتصدير MBTiles وGeoTIFF",
-                s2Desc: "قبل التوجه إلى مناطق لا تتوفر فيها تغطية شبكة، حمّل خرائط الأساس وصور الأقمار الصناعية واحفظها على هاتفك مع إمكانية تصديرها لبرامج نظم المعلومات الجغرافية مثل QGIS وArcGIS.",
+                s2Tag: "الإرجاع الجغرافي (GEOTIFF)",
+                s2Title: "ربط الخرائط الورقية جغرافياً والمقارنة بالسحب فوق OpenStreetMap",
+                s2Desc: "طابق الخرائط الورقية والممسوحة ضوئياً أو الصور الجوية مع إحداثيات WGS 84 أو UTM عبر نقاط التحكم الأرضية (GCPs)، وتحقق من الدقة عبر مؤشر RMSE قبل التصدير بصيغة GeoTIFF.",
                 s2Steps: [
-                    "حرّك الخريطة وحدّد المنطقة المطلوبة بالتكبير أو التصغير.",
-                    "اختر نوع طبقة الخريطة المناسبة (خريطة قياسية، أقمار صناعية، أو مدمجة).",
-                    "حدّد إطار المنطقة الجغرافية واختر مستويات التكبير (Zoom Levels) المطلوبة.",
-                    "ابدأ التنزيل للعمل دون إنترنت، ثم افتح المناطق المحفوظة لتصديرها بصيغة MBTiles أو GeoTIFF."
-                ],
-
-                s3Tag: "الملاحة الميدانية",
-                s3Title: "الملاحة الصوتية (9 لغات) وتحليل مخططات مسارات GPS",
-                s3Desc: "تنقّل في مساراتك بإرشاد صوتي متعدد اللغات دون إنترنت، وسجّل مسارات GPS دقيقة مع رسوم بيانية تفصيلية للارتفاع والسرعة والانحدار.",
-                s3Items: [
-                    "توجيه صوتي خطوة بخطوة: يدعم 9 لغات منطوقة لتسهيل التنقل الميداني.",
-                    "تسجيل مسارات GPS: حفظ المسار، المسافة المقطوعة، الزمن، والنقاط المرجعية دون إنترنت.",
-                    "مخططات تحليل المسار: استعراض منحنيات الارتفاع، السرعة، ونسبة الانحدار لكل مسار مسجّل."
-                ],
-
-                s4Tag: "الإرجاع الجغرافي",
-                s4Title: "ربط الخرائط الورقية جغرافياً والمقارنة بالسحب فوق OpenStreetMap",
-                s4Desc: "طابق الخرائط الورقية والممسوحة ضوئياً أو الصور الجوية مع إحداثيات WGS 84 أو UTM عبر نقاط التحكم الأرضية (GCPs)، وتحقق من الدقة عبر مؤشر RMSE قبل التصدير بصيغة GeoTIFF.",
-                s4Steps: [
-                    "استورد صورة الخريطة الممسوحة ضوئياً من ذاكرة الهاتف.",
+                    "استورد صورة الخريطة الورقية الممسوحة ضوئياً من ذاكرة الهاتف.",
                     "اختر نظام الإحداثيات المطلوب: WGS 84 (خطوط الطول والعرض) أو نظام UTM.",
                     "أضف نقاط التحكم الأرضية (GCPs) بإدخال الإحداثيات أو التقاط النقاط المطابقة مباشرة من الخريطة المرجعية.",
                     "راقب قيمة خطأ الدقة (RMSE) للتأكد من جودة التطابق، وقصّ الحواف الزائدة عند الحاجة ثم صدّر الملف بصيغة GeoTIFF.",
                     "استخدم أداة السحب التفاعلي (Swipe) لمقارنة خريطتك المرجعة مباشرة فوق خرائط OpenStreetMap."
                 ],
 
-                s5Tag: "تحليل التضاريس والهيدرولوجيا",
-                s5Title: "تحليل نماذج الارتفاعات DEM: الكنتور، الميل، الاتجاه، التظليل، مجال الرؤية وأحواض التصريف",
-                s5Desc: "استورد ملفات الارتفاعات الرقمية (.hgt أو .zip) لإجراء التحليلات الطوبوغرافية والهيدرولوجية دون إنترنت وتصدير النتائج الشعاعية بصيغتي KML وGeoJSON.",
-                s5Cards: [
-                    { title: "استيراد ملفات DEM (.hgt / .zip)", desc: "تحميل ملفات الارتفاعات الرقمية SRTM بصيغة .hgt أو الأرشيف المضغوط .zip مباشرة." },
-                    { title: "خطوط الكنتور (Contours)", desc: "توليد خطوط تساوي الارتفاع تلقائياً مع إمكانية تحديد الفاصل الكنتوري." },
-                    { title: "خرائط الميل والاتجاه (Slope & Aspect)", desc: "تحليل درجة انحدار التضاريس واتجاه المنحدرات الجغرافي بالألوان." },
-                    { title: "التظليل الطوبوغرافي (Hillshade)", desc: "عرض التضاريس بتظليل ثلاثي الأبعاد واضح لتسهيل قراءة البنية الجيومورفولوجية." },
-                    { title: "تحليل مجال الرؤية (Viewshed)", desc: "حساب المناطق المرئية والمحجوبة بدقة انطلاقاً من أي نقطة رصد تحددها." },
-                    { title: "أحواض التصريف والمجاري المائية", desc: "استخراج أحواض التصريف والشبكات المائية وتصديرها بصيغتي KML وGeoJSON." }
+                s3Tag: "الملاحة ومسارات GPS",
+                s3Title: "الملاحة الصوتية (9 لغات) وتحليل مخططات مسارات GPS",
+                s3Desc: "تنقّل في مساراتك بإرشاد صوتي متعدد اللغات، وسجّل مسارات GPS دقيقة مع رسوم بيانية تفصيلية للارتفاع والسرعة والانحدار.",
+                s3Items: [
+                    "توجيه صوتي بـ 9 لغات: إرشاد صوتي واضح خطوة بخطوة لتسهيل التنقل الميداني.",
+                    "تسجيل مسارات GPS بدقة: حفظ المسار، المسافة المقطوعة، الزمن، والنقاط المرجعية في الميدان.",
+                    "مخططات تحليل المسار: استعراض منحنيات الارتفاع، السرعة، ونسبة الانحدار لكل مسار مسجّل."
+                ],
+
+                s4Tag: "تحليل التضاريس (PRO DEM)",
+                s4Title: "خطوط الكنتور، خرائط الميل والاتجاه، والتظليل الطوبوغرافي ثلاثي الأبعاد",
+                s4Desc: "استورد ملفات الارتفاعات الرقمية (.hgt أو .zip) لتوليد طبقات تحليل التضاريس الجيومورفولوجية مباشرة على هاتفك دون اتصال بالإنترنت.",
+                s4Cards: [
+                    { title: "خطوط الكنتور (Contours)", desc: "توليد خطوط تساوي الارتفاع تلقائياً لأي منطقة مع إمكانية تحديد الفاصل الكنتوري." },
+                    { title: "خرائط الميل (Slope)", desc: "استعراض درجة انحدار التضاريس وميل السفوح والمنحدرات بالألوان." },
+                    { title: "خرائط الاتجاه (Aspect)", desc: "اكتشاف اتجاهات المنحدرات الجغرافية (شمال، جنوب، شرق، غرب) بدقة." },
+                    { title: "التظليل الطوبوغرافي (Hillshade)", desc: "مشاهدة التضاريس بتظليل واضح وشبيه بثلاثي الأبعاد لتسهيل قراءة البنية الطبوغرافية." }
+                ],
+
+                s5Tag: "الرؤية والهيدرولوجيا",
+                s5Title: "تحليل مجال الرؤية (Viewshed) واستخراج أحواض التصريف (KML / GeoJSON)",
+                s5Desc: "احسب المناطق المرئية والمحجوبة انطلاقاً من أي نقطة رصد، واستخرج أحواض التصريف والمجاري المائية لتصديرها بصيغ نظم المعلومات الجغرافية القياسية.",
+                s5Items: [
+                    "تحليل مجال الرؤية (Viewshed): تحديد نقطة الرصد وارتفاعها لحساب المناطق المرئية والمحجوبة بدقة.",
+                    "استخراج أحواض التصريف والمجاري المائية: تحديد حدود الأحواض المائية وشبكات الجريان السطحي من بيانات DEM.",
+                    "التصدير بصيغتي KML وGeoJSON: تصدير الأحواض والمجاري المائية المستخرجة لفتحها مباشرة في QGIS أو ArcGIS أو Google Earth."
                 ],
 
                 s6Tag: "مرجع الصيغ",
@@ -515,10 +508,10 @@
                 thDirection: "العملية",
                 thUsage: "الاستخدام داخل MapSuite",
                 formats: [
-                    ["GeoTIFF (.tif)", "استيراد / تصدير", "الخرائط المرجعة جغرافياً وتصدير مناطق الخرائط للعمل في QGIS وArcGIS"],
-                    ["MBTiles (.mbtiles)", "استيراد / تصدير", "حزم الخرائط المحفوظة للعمل السريع دون إنترنت"],
+                    ["GeoTIFF (.tif)", "استيراد / تصدير", "الخرائط المرجعة جغرافياً والمخرجات المتوافقة مع QGIS وArcGIS"],
                     ["DEM (.hgt / .zip)", "استيراد", "نماذج الارتفاعات الرقمية لتوليد الكنتور، الميل، الاتجاه، التظليل، مجال الرؤية والأحواض"],
                     ["KML & GeoJSON", "تصدير", "تصدير أحواض التصريف والمجاري المائية المستخرجة بصيغ شعاعية قياسية"],
+                    ["مسارات GPS", "تسجيل وتحليل", "حفظ المسارات الميدانية وعرض مخططات الارتفاع والسرعة والانحدار"],
                     ["WGS 84 & UTM", "أنظمة إحداثيات", "دعم كامل للإحداثيات الجغرافية والإسقاط المتري في الإرجاع الجغرافي والملاحة"]
                 ],
                 footerLanding: "صفحة التطبيق الرئيسية"
@@ -528,69 +521,66 @@
                 docTitle: "Guide d'utilisation MapSuite",
                 docSub: "Manuel de terrain officiel — SIG Hors Ligne, Géoréférencement & Relief",
                 savePdf: "Enregistrer en PDF",
-                versionBadge: "Mis à jour pour MapSuite (Édition Google Play)",
+                versionBadge: "Guide officiel — Édition Google Play",
                 heroHeading: "Guide complet de ",
                 heroHighlight: "MapSuite",
-                heroIntro: "Découvrez comment télécharger des cartes hors ligne, enregistrer et analyser vos traces GPS, géoréférencer vos cartes scannées en GeoTIFF et exécuter des analyses de terrain MNT directement sur Android sans connexion Internet.",
+                heroIntro: "Découvrez comment géoréférencer vos cartes scannées en GeoTIFF, comparer vos couches par balayage sur OpenStreetMap, naviguer avec guidage vocal en 9 langues, analyser vos traces GPS et exécuter des analyses de relief MNT hors ligne sur Android.",
                 printDownloadBtn: "Imprimer / Enregistrer en PDF",
                 getAppBtn: "Télécharger MapSuite sur Google Play",
                 tocTitle: "Navigation rapide",
                 toc1: "1. Interface & Essai Pro",
-                toc2: "2. Cartes Hors Ligne & Export",
+                toc2: "2. Géoréférencement & Balayage OSM",
                 toc3: "3. Guidage Vocal & GPS",
-                toc4: "4. Géoréférencement (GeoTIFF)",
-                toc5: "5. Analyse MNT & Hydrologie",
-                toc6: "6. Formats & Références",
+                toc4: "4. Relief & Analyse MNT",
+                toc5: "5. Champ de vision & Bassins versants",
+                toc6: "6. Formats supportés",
 
                 s1Tag: "PRISE EN MAIN",
-                s1Title: "Présentation, Confidentialité & Essai Pro gratuit de 5 jours",
-                s1Desc: "MapSuite fonctionne immédiatement après l'installation sans création de compte ni transfert vers le cloud. Toutes vos cartes, traces GPS, points de contrôle et fichiers MNT restent stockés localement sur votre appareil.",
+                s1Title: "Architecture Hors Ligne, Confidentialité & Essai Pro gratuit de 5 jours",
+                s1Desc: "MapSuite fonctionne immédiatement après l'installation sans création de compte ni transfert vers le cloud. Toutes vos cartes, traces GPS, points de contrôle et fichiers MNT restent stockés localement sur votre téléphone.",
                 s1Items: [
                     "Sans compte et sans publicité : ouvrez l'application et travaillez sur le terrain en toute confidentialité.",
-                    "Essai Pro gratuit de 5 jours : testez gratuitement tous les outils avancés d'analyse de terrain (courbes de niveau, champ de vision, ombrage, bassins versants) pendant 5 jours.",
-                    "Espace unifié : passez facilement des cartes hors ligne au guidage GPS, au géoréférencement et à l'analyse de relief."
+                    "Essai Pro gratuit de 5 jours : testez gratuitement tous les outils avancés d'analyse de terrain (courbes de niveau, pente, exposition, ombrage, champ de vision, bassins versants) pendant 5 jours.",
+                    "Fichiers stockés localement : toutes vos images, modèles MNT et exports GeoTIFF, KML et GeoJSON restent sur votre appareil."
                 ],
 
-                s2Tag: "CARTOGRAPHIE HORS LIGNE",
-                s2Title: "Téléchargement de cartes hors ligne & Export MBTiles / GeoTIFF",
-                s2Desc: "Avant de partir en zone sans réseau mobile, téléchargez les fonds de carte et images satellites sur votre téléphone et exportez-les vers QGIS ou ArcGIS.",
+                s2Tag: "GÉORÉFÉRENCEMENT (GEOTIFF)",
+                s2Title: "Géoréférencement de cartes scannées & Balayage sur OpenStreetMap",
+                s2Desc: "Calez vos cartes papier scannées ou images aériennes sur les systèmes WGS 84 ou UTM à l'aide de points de contrôle (GCPs), contrôlez l'erreur RMSE et exportez en GeoTIFF.",
                 s2Steps: [
-                    "Déplacez et zoomez sur votre zone d'intérêt.",
-                    "Choisissez la source cartographique (Standard, Satellite ou Hybride/Topographique).",
-                    "Définissez l'emprise géographique ainsi que les niveaux de zoom souhaités.",
-                    "Lancez le téléchargement hors ligne, puis exportez la zone enregistrée en MBTiles ou GeoTIFF."
-                ],
-
-                s3Tag: "NAVIGATION TERRAIN",
-                s3Title: "Guidage vocal (9 langues) & Profils de traces GPS",
-                s3Desc: "Suivez vos itinéraires avec guidage vocal multilingue hors ligne et enregistrez vos traces GPS avec graphiques détaillés d'altitude, de vitesse et de pente.",
-                s3Items: [
-                    "Guidage vocal étape par étape : prise en charge de 9 langues parlées sur le terrain.",
-                    "Enregistrement GPS : sauvegarde des parcours, distances, durées et points de repère hors ligne.",
-                    "Profils détaillés : analyse interactive de l'altitude, de la vitesse et de l'inclinaison."
-                ],
-
-                s4Tag: "CALIBRAGE SPATIAL",
-                s4Title: "Géoréférencement de cartes scannées & Balayage sur OpenStreetMap",
-                s4Desc: "Calez vos cartes papier scannées ou images aériennes sur les systèmes WGS 84 ou UTM à l'aide de points de contrôle (GCPs), contrôlez l'erreur RMSE et exportez en GeoTIFF.",
-                s4Steps: [
                     "Importez une carte scannée ou une image depuis la mémoire de votre téléphone.",
                     "Sélectionnez le système de coordonnées cible : WGS 84 ou zone UTM.",
                     "Placez des points de contrôle (GCPs) en associant des repères de l'image à leurs coordonnées ou directement sur la carte de référence.",
                     "Vérifiez l'erreur quadratique moyenne (RMSE), recadrez si nécessaire et exportez en GeoTIFF.",
-                    "Utilisez le curseur de balayage (Swipe) pour comparer votre carte calée directement sur OpenStreetMap."
+                    "Utilisez l'outil de balayage (Swipe) pour comparer votre carte calée directement sur OpenStreetMap."
                 ],
 
-                s5Tag: "TERRAIN & HYDROLOGIE PRO",
-                s5Title: "Analyse MNT : Courbes de niveau, Pente, Exposition, Ombrage, Champ de vision & Bassins versants",
-                s5Desc: "Importez des modèles numériques de terrain (.hgt ou .zip) pour réaliser des analyses géomorphologiques et hydrologiques hors ligne et exporter les vecteurs en KML et GeoJSON.",
-                s5Cards: [
-                    { title: "Import MNT (.hgt / .zip)", desc: "Chargement direct des dalles d'élévation SRTM .hgt ou archives .zip locales." },
+                s3Tag: "NAVIGATION & TRACES GPS",
+                s3Title: "Guidage vocal (9 langues) & Profils de traces GPS",
+                s3Desc: "Suivez vos itinéraires avec guidage vocal en 9 langues et enregistrez vos traces GPS avec graphiques détaillés d'altitude, de vitesse et de pente.",
+                s3Items: [
+                    "Guidage vocal en 9 langues : instructions vocales claires étape par étape sur le terrain.",
+                    "Enregistrement GPS précis : sauvegarde des parcours, distances, durées et points de repère.",
+                    "Profils détaillés : analyse interactive de l'altitude, de la vitesse et de l'inclinaison."
+                ],
+
+                s4Tag: "ANALYSE DU RELIEF (PRO MNT)",
+                s4Title: "Courbes de niveau, Pente, Exposition & Relief ombré 3D",
+                s4Desc: "Importez des modèles numériques de terrain (.hgt ou .zip) pour générer des couches géomorphologiques directement sur votre appareil sans connexion Internet.",
+                s4Cards: [
                     { title: "Courbes de niveau", desc: "Génération automatique d'isolignes d'altitude selon l'équidistance choisie." },
-                    { title: "Cartes de pente & d'exposition", desc: "Visualisation de l'inclinaison du relief et de l'orientation des versants." },
-                    { title: "Relief ombré (Hillshade)", desc: "Rendu ombré de type 3D pour une lecture claire de la topographie." },
-                    { title: "Champ de vision (Viewshed)", desc: "Calcul des zones visibles et masquées depuis un point d'observation." },
-                    { title: "Bassins versants & Cours d'eau", desc: "Extraction du réseau hydrographique et export direct en KML et GeoJSON." }
+                    { title: "Cartes des pentes", desc: "Visualisation de l'inclinaison du terrain et de la déclivité des versants." },
+                    { title: "Cartes d'exposition", desc: "Exploration de l'orientation géographique des versants (Nord, Sud, Est, Ouest)." },
+                    { title: "Relief ombré (Hillshade)", desc: "Rendu ombré de type 3D pour une lecture claire de la topographie." }
+                ],
+
+                s5Tag: "VISIBILITÉ & HYDROLOGIE",
+                s5Title: "Analyse du champ de vision (Viewshed) & Bassins versants (KML / GeoJSON)",
+                s5Desc: "Calculez les zones visibles et masquées depuis un point d'observation et extrayez les bassins versants et cours d'eau vers des formats vectoriels SIG standard.",
+                s5Items: [
+                    "Champ de vision (Viewshed) : calcul précis des zones visibles et masquées depuis une position et hauteur d'observateur.",
+                    "Bassins versants & Cours d'eau : extraction automatique des bassins de drainage et du réseau hydrographique.",
+                    "Export KML & GeoJSON : exportation directe des bassins et cours d'eau pour QGIS, ArcGIS ou Google Earth."
                 ],
 
                 s6Tag: "RÉFÉRENCE",
@@ -599,10 +589,10 @@
                 thDirection: "Action",
                 thUsage: "Utilisation dans MapSuite",
                 formats: [
-                    ["GeoTIFF (.tif)", "Import / Export", "Rasters géoréférencés et zones hors ligne exportées pour QGIS/ArcGIS"],
-                    ["MBTiles (.mbtiles)", "Import / Export", "Paquets de tuiles portables pour affichage hors ligne rapide"],
+                    ["GeoTIFF (.tif)", "Import / Export", "Rasters géoréférencés compatibles avec QGIS et ArcGIS"],
                     ["MNT (.hgt / .zip)", "Import", "Modèles numériques de terrain pour courbes, pente, ombrage, visibilité et hydrologie"],
                     ["KML & GeoJSON", "Export", "Exportation vectorielle des bassins versants et cours d'eau extraits"],
+                    ["Traces GPS", "Enregistrement & Analyse", "Suivi d'itinéraires avec profils d'altitude, vitesse et pente"],
                     ["WGS 84 & UTM", "Systèmes géodésiques", "Prise en charge complète pour le géoréférencement GCP et le GPS"]
                 ],
                 footerLanding: "Page d'accueil officielle"
@@ -660,34 +650,38 @@
                 if (dict[key]) el.textContent = dict[key];
             });
 
-            // Render Section 1 bullets
+            // Section 1 bullets
             document.getElementById("s1List").innerHTML = dict.s1Items.map(item => `
                 <li class="flex items-start gap-2.5">
                     <i class="fa-solid fa-circle-check text-emerald-500 mt-1 flex-shrink-0"></i>
                     <span>${item}</span>
                 </li>`).join("");
 
-            // Render Section 2 steps
+            // Section 2 steps
             document.getElementById("s2List").innerHTML = dict.s2Steps.map(step => `<li class="leading-relaxed">${step}</li>`).join("");
 
-            // Render Section 3 bullets
+            // Section 3 bullets
             document.getElementById("s3List").innerHTML = dict.s3Items.map(item => `
                 <li class="flex items-start gap-2.5">
                     <i class="fa-solid fa-circle-check text-sky-500 mt-1 flex-shrink-0"></i>
                     <span>${item}</span>
                 </li>`).join("");
 
-            // Render Section 4 steps
-            document.getElementById("s4List").innerHTML = dict.s4Steps.map(step => `<li class="leading-relaxed">${step}</li>`).join("");
-
-            // Render Section 5 cards
-            document.getElementById("s5Grid").innerHTML = dict.s5Cards.map(c => `
+            // Section 4 cards
+            document.getElementById("s4Grid").innerHTML = dict.s4Cards.map(c => `
                 <div class="rounded-2xl bg-gray-50 dark:bg-gray-800/70 border border-gray-100 dark:border-gray-700/70 p-4">
                     <h4 class="font-bold text-gray-900 dark:text-white mb-1">${c.title}</h4>
                     <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-300 leading-relaxed">${c.desc}</p>
                 </div>`).join("");
 
-            // Render Section 6 formats table
+            // Section 5 bullets
+            document.getElementById("s5List").innerHTML = dict.s5Items.map(item => `
+                <li class="flex items-start gap-2.5">
+                    <i class="fa-solid fa-circle-check text-teal-500 mt-1 flex-shrink-0"></i>
+                    <span>${item}</span>
+                </li>`).join("");
+
+            // Section 6 formats table
             document.getElementById("formatsTableBody").innerHTML = dict.formats.map(row => `
                 <tr>
                     <td class="py-3 px-3 font-mono font-bold text-emerald-700 dark:text-emerald-400 whitespace-nowrap">${row[0]}</td>
@@ -753,3 +747,4 @@
     </script>
 </body>
 </html>
+
