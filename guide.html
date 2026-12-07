@@ -240,7 +240,7 @@ const FEATURES = [
     en: ["RMSE, crop box & swipe", "Check each point's error in the Points tab, set a crop box, then drag one finger to compare your map with OpenStreetMap."],
     ar: ["خطأ الدقة RMSE، مربع القص والمقارنة", "راجع خطأ كل نقطة في تبويب Points، حدّد مربع القص، ثم اسحب بإصبع واحد لمقارنة خريطتك مع OpenStreetMap."],
     fr: ["RMSE, zone de recadrage et comparaison", "Vérifiez l'erreur de chaque point dans l'onglet Points, définissez la zone de recadrage, puis glissez un doigt pour comparer avec OpenStreetMap."],
-    s: [3, 4],
+    s: [3],
     x: {
       en: ["<strong>RMSE, Crop Box & Swipe:</strong> Inspect per-point RMSE error, draw or type a Crop Box, and compare via one-finger Swipe over OpenStreetMap before exporting GeoTIFF."],
       ar: ["<strong>فحص RMSE، القص والسحب:</strong> راقب خطأ كل نقطة، حدد مربع القص (رسم أو كتابة الإحداثيات)، وقارن الخريطة بالسحب فوق OpenStreetMap قبل تصدير GeoTIFF."],
@@ -284,7 +284,7 @@ const FEATURES = [
     en: ["GPS track recording & replay (Pro)", "Record a track, save it as GPX, or open a GPX and play it back up to x60 with the elevation/speed chart animated."],
     ar: ["تسجيل مسار GPS وإعادة تشغيله (Pro)", "سجّل مساراً واحفظه بصيغة GPX، أو افتح ملف GPX وشغّله بسرعة تصل إلى x60 مع تحريك مخطط الارتفاع والسرعة."],
     fr: ["Enregistrement et lecture de trace GPS (Pro)", "Enregistrez une trace, sauvegardez-la en GPX, ou ouvrez un GPX et lisez-le jusqu'à x60 avec le graphique altitude/vitesse animé."],
-    s: [6],
+    s: [5, 6],
     x: { en: [], ar: [], fr: [] }
   },
   {
@@ -292,7 +292,7 @@ const FEATURES = [
     en: ["Voice navigation (Pro)", "Mark a target, choose Car/Bike/Foot, and follow spoken directions in 9 languages. Roads use OSRM online; offline it guides in a straight line."],
     ar: ["الملاحة الصوتية (Pro)", "حدّد هدفاً، اختر سيارة/دراجة/مشي، واتبع التعليمات الصوتية بـ 9 لغات. التوجيه عبر الطرق يستخدم OSRM عند الاتصال، ودون إنترنت يرشدك بخط مستقيم نحو الهدف."],
     fr: ["Navigation vocale (Pro)", "Marquez une cible, choisissez Voiture/Vélo/Piéton et suivez les instructions vocales en 9 langues. Routes via OSRM en ligne, guidage en ligne droite hors ligne."],
-    s: [5],
+    s: [4],
     x: {
       en: ["<strong>Voice Navigation & GPX Replay (Pro):</strong> Car/Bike/Foot modes with OSRM road routing or offline straight-line guidance in 9 voice languages, Follow Auto zoom, and GPX playback up to x60 speed with elevation/speed animation."],
       ar: ["<strong>الملاحة الصوتية وتشغيل GPX (Pro):</strong> أوضاع سيارة/دراجة/مشي مع توجيه طرق OSRM أو خط مستقيم دون إنترنت بـ 9 لغات صوتية، تتبع وتقريب تلقائي (Follow Auto)، وتشغيل مسارات GPX حتى سرعة x60 مع تحريك المؤشر على مخطط الارتفاع."],
@@ -304,7 +304,7 @@ const FEATURES = [
     en: ["Contours, profile & slope (Pro)", "Import SRTM .hgt or Copernicus GeoTIFF tiles, draw contours for the view or a box, plot a profile along a path, and color the slope."],
     ar: ["خطوط الكنتور، المقطع والانحدار (Pro)", "استورد ملفات SRTM .hgt أو Copernicus GeoTIFF، ارسم خطوط الكنتور للمنطقة الظاهرة أو لمربع، ارسم مقطع الارتفاع على أي مسار، ولوّن خريطة الانحدار."],
     fr: ["Courbes de niveau, profil et pente (Pro)", "Importez des dalles SRTM .hgt ou GeoTIFF Copernicus, tracez les courbes de niveau, générez un profil le long d'un chemin et colorez la pente."],
-    s: [7],
+    s: [7, 8, 9],
     x: {
       en: [
         "<strong>Contours & Elevation Profiles:</strong> Draw contour lines for the visible or boxed area and plot elevation profiles along any picked path.",
@@ -325,7 +325,7 @@ const FEATURES = [
     en: ["3D terrain & LiDAR (Pro)", "Rotate and zoom the terrain in 3D, or open a .las point cloud to inspect buildings and trees."],
     ar: ["المجسّم ثلاثي الأبعاد وLiDAR (Pro)", "دوّر وكبّر التضاريس بثلاثة أبعاد، أو افتح سحابة نقاط .las لفحص المباني والأشجار."],
     fr: ["Terrain 3D et LiDAR (Pro)", "Pivotez et zoomez le terrain en 3D, ou ouvrez un nuage de points .las pour inspecter bâtiments et arbres."],
-    s: [8],
+    s: [],
     x: {
       en: ["<strong>3D View & LiDAR (.las):</strong> Rotate and zoom an interactive 3D terrain model, and open LiDAR (.las) point clouds to inspect buildings and trees."],
       ar: ["<strong>العرض ثلاثي الأبعاد وLiDAR (.las):</strong> تدوير وتكبير نموذج التضاريس ثلاثي الأبعاد، وفتح ملفات السحب النقطية LiDAR (.las) لرؤية المباني والأشجار."],
@@ -337,7 +337,7 @@ const FEATURES = [
     en: ["Viewshed, cut/fill & watersheds (Pro)", "Map what is visible from a point (height, radius), estimate cut/fill volumes, and extract streams and basins to KML or GeoJSON."],
     ar: ["مجال الرؤية، الحفر والردم وأحواض التصريف (Pro)", "ارسم المناطق المرئية من نقطة (مع الارتفاع ونصف القطر)، قدّر حجوم الحفر والردم، واستخرج المجاري والأحواض إلى KML أو GeoJSON."],
     fr: ["Visibilité, déblai/remblai et bassins (Pro)", "Cartographiez les zones visibles depuis un point (hauteur, rayon), estimez les volumes de déblai/remblai et extrayez cours d'eau et bassins vers KML ou GeoJSON."],
-    s: [9, 10, 11],
+    s: [10, 11],
     x: {
       en: [
         "<strong>Cut / Fill Earthwork:</strong> Estimate excavation and fill volumes relative to a reference elevation.",
@@ -367,9 +367,48 @@ const FEATURES = [
 ];
 
 const CAPS = {
-  en: { cap1: "Main workspace and offline layer manager", cap2: "Placing GCPs and coordinate entry", cap3: "RMSE error check & polynomial fit", cap4: "Swipe comparison over OpenStreetMap", cap5: "Voice navigation & routing", cap6: "GPX track playback & elevation chart", cap7: "Contour lines & hillshade relief", cap8: "Slope map & 3D terrain / LiDAR view", cap9: "Viewshed visibility analysis", cap10: "Watershed & stream extraction", cap11: "Cut/Fill volumes & SHP/DXF import", cap12: "5-day Pro trial & local storage settings" },
-  ar: { cap1: "الواجهة الرئيسية ومدير الطبقات", cap2: "تحديد نقاط التحكم الأرضية", cap3: "فحص خطأ الدقة RMSE والتحويل", cap4: "المقارنة بالسحب فوق OpenStreetMap", cap5: "الملاحة الصوتية وتحديد المسار", cap6: "تشغيل مسار GPX ومخطط الارتفاع", cap7: "خطوط الكنتور والتظليل ثلاثي الأبعاد", cap8: "خريطة الميل والعرض ثلاثي الأبعاد / LiDAR", cap9: "تحليل مجال الرؤية (Viewshed)", cap10: "استخراج أحواض التصريف والمجاري", cap11: "حساب الحفر والردم واستيراد SHP/DXF", cap12: "تجربة Pro لمدة 5 أيام والخصوصية المحلية" },
-  fr: { cap1: "Interface principale et gestionnaire de couches", cap2: "Saisie des points de contrôle (GCPs)", cap3: "Contrôle RMSE et transformation", cap4: "Comparaison par balayage sur OpenStreetMap", cap5: "Navigation vocale et itinéraires", cap6: "Lecture GPX et profil d'altitude", cap7: "Courbes de niveau et ombrage 3D", cap8: "Carte de pente et vue 3D / LiDAR", cap9: "Analyse de visibilité (Viewshed)", cap10: "Extraction des bassins versants", cap11: "Cubatures Cut/Fill et import SHP/DXF", cap12: "Essai Pro 5 jours et stockage local" }
+  en: {
+    cap1: "MapSuite offline workspace",
+    cap2: "Georeferencing & placing GCPs",
+    cap3: "Swipe comparison over OpenStreetMap",
+    cap4: "Voice navigation & routing",
+    cap5: "GPS track recording bar",
+    cap6: "GPX track playback & elevation chart",
+    cap7: "Slope map (gentle to steep)",
+    cap8: "Aspect direction map",
+    cap9: "3D topographic hillshade relief",
+    cap10: "Viewshed visibility analysis",
+    cap11: "Watershed & drainage extraction",
+    cap12: "5-day Pro trial & offline privacy"
+  },
+  ar: {
+    cap1: "الواجهة الرئيسية لتطبيق MapSuite",
+    cap2: "المعالجة الجغرافية ونقاط التحكم (GCPs)",
+    cap3: "المقارنة بالسحب فوق OpenStreetMap",
+    cap4: "الملاحة الصوتية وتحديد المسار",
+    cap5: "شريط تسجيل مسار GPS",
+    cap6: "تشغيل مسار GPX ومخطط الارتفاع",
+    cap7: "خريطة الميل (Slope)",
+    cap8: "خرائط الاتجاه (Aspect)",
+    cap9: "التظليل الطوبوغرافي ثلاثي الأبعاد",
+    cap10: "تحليل مجال الرؤية (Viewshed)",
+    cap11: "استخراج أحواض التصريف والمجاري",
+    cap12: "تجربة Pro لمدة 5 أيام والخصوصية"
+  },
+  fr: {
+    cap1: "Interface principale MapSuite",
+    cap2: "Géoréférencement et points de contrôle (GCPs)",
+    cap3: "Comparaison par balayage sur OpenStreetMap",
+    cap4: "Navigation vocale et itinéraires",
+    cap5: "Barre d'enregistrement de trace GPS",
+    cap6: "Lecture GPX et profil d'altitude",
+    cap7: "Carte de pente (Slope)",
+    cap8: "Carte d'exposition (Aspect)",
+    cap9: "Relief ombré topographique 3D",
+    cap10: "Analyse de visibilité (Viewshed)",
+    cap11: "Extraction des bassins versants",
+    cap12: "Essai Pro 5 jours et confidentialité"
+  }
 };
 const LAB = { en: ["Screenshots", "Video", "Contents"], ar: ["لقطات الشاشة", "الفيديو", "المحتويات"], fr: ["Captures", "Vidéo", "Sommaire"] };
 const FEAT_VIDEO_IDS = {}; // optional YouTube override: { georef: { ar: "ID" } }
@@ -385,8 +424,8 @@ function renderFeatures(lang){
     const pts=f.x[lang].length?`<ul class="pts">${f.x[lang].map(h=>`<li>${h}</li>`).join("")}</ul>`:"";
     const imgs=f.s.map(n=>{const p=String(n).padStart(2,"0");return fig((lang==="en"?"":lang+"/")+`slide_${p}.jpg`,caps["cap"+n],`slide_${p}.jpg`)}).join("")+fig(`${lang}/${f.id}.jpg`,"",`en/${f.id}.jpg`);
     const yt=(FEAT_VIDEO_IDS[f.id]||{})[lang];
-    const vid=yt?`<iframe src="https://www.youtube-nocookie.com/embed/${yt}?rel=0" title="${t}" allowfullscreen></iframe>`:`<video controls preload="none" playsinline src="videos/${lang}/${f.id}.mp4" onerror="this.parentNode.replaceChildren()"></video>`;
-    return `<article class="feat" id="f-${f.id}"><div class="num">${i+1}</div><div class="body"><h3>${t}</h3>${pro?'<span class="pro">PRO</span>':""}<p>${f[lang][1]}</p>${pts}<div class="lbl">${L[0]}</div><div class="shots">${imgs}</div><div class="lbl">${L[1]}</div><div class="vid">${vid}</div></div></article>`}).join("");
+    const vidBlock=yt?`<div class="lbl">${L[1]}</div><div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${yt}?rel=0" title="${t}" allowfullscreen></iframe></div>`:`<div class="vid-wrap" style="display:none"><div class="lbl">${L[1]}</div><div class="vid"><video controls preload="metadata" playsinline src="videos/${lang}/${f.id}.mp4" onloadeddata="this.closest('.vid-wrap').style.display='block'"></video></div></div>`;
+    return `<article class="feat" id="f-${f.id}"><div class="num">${i+1}</div><div class="body"><h3>${t}</h3>${pro?'<span class="pro">PRO</span>':""}<p>${f[lang][1]}</p>${pts}<div class="lbl">${L[0]}</div><div class="shots">${imgs}</div>${vidBlock}</div></article>`}).join("");
   spy();
 }
 let io;function spy(){if(io)io.disconnect();io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.querySelectorAll("#toc a").forEach(a=>a.classList.toggle("on",a.dataset.id===e.target.id.slice(2)))}),{rootMargin:"-30% 0px -60% 0px"});document.querySelectorAll(".feat").forEach(el=>io.observe(el))}
