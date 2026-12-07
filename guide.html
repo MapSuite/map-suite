@@ -1,750 +1,468 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr" id="htmlRoot">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MapSuite User Guide — Offline GIS, Georeferencing &amp; Terrain Analysis</title>
-    <meta name="description" content="Complete multilingual user guide for MapSuite (Android): paper map georeferencing to GeoTIFF with GCPs, swipe comparison over OpenStreetMap, voice navigation in 9 languages, GPS track profiling, and Pro DEM terrain & hydrology analysis.">
-    <meta name="robots" content="index, follow">
-    <meta name="theme-color" content="#059669">
-    <link rel="canonical" href="https://mapsuite.github.io/map-suite/guide.html">
-    <link rel="icon" href="https://techvault-dz.github.io/TechVault-DZ/map.png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MapSuite Official User Guide — Offline GIS, Georeferencing, 3D LiDAR &amp; DEM Terrain Analysis</title>
+  <meta name="description" content="Complete user guide for MapSuite Android app: offline georeferencing to GeoTIFF, scenarios & shapes, voice GPS navigation, 3D terrain & LiDAR (.las), DEM contours, viewshed, and watershed extraction.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://mapsuite.github.io/map-suite/guide.html">
+  <link rel="icon" href="https://techvault-dz.github.io/TechVault-DZ/map.png">
 
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>tailwind.config = { darkMode: 'class' };</script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <!-- Open Graph -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="MapSuite by TechVault DZ">
+  <meta property="og:title" content="MapSuite Official User Guide — Offline GIS, 3D LiDAR &amp; Terrain Analysis">
+  <meta property="og:description" content="Step-by-step user guide for offline georeferencing (GeoTIFF), GPS voice navigation, 3D LiDAR (.las), and DEM terrain &amp; hydrology analysis on Android.">
+  <meta property="og:url" content="https://mapsuite.github.io/map-suite/guide.html">
+  <meta property="og:image" content="https://techvault-dz.github.io/TechVault-DZ/map.png">
 
-    <style>
-        body { font-family: 'Inter', 'Cairo', sans-serif; scroll-behavior: smooth; }
-        html[lang="ar"] body { font-family: 'Cairo', 'Inter', sans-serif; }
-        .gradient-text {
-            background: linear-gradient(135deg, #059669 0%, #0d9488 50%, #0284c7 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-        }
-        ::-webkit-scrollbar { height: 6px; width: 8px; }
-        ::-webkit-scrollbar-thumb { background: #10b98166; border-radius: 9999px; }
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 
-        /* Print / Save as PDF Optimization */
-        @media print {
-            @page { margin: 14mm; size: A4; }
-            body { background: #ffffff !important; color: #111827 !important; font-size: 11pt; }
-            .no-print { display: none !important; }
-            .print-only { display: block !important; }
-            .print-card {
-                background: #ffffff !important;
-                border: 1px solid #d1d5db !important;
-                box-shadow: none !important;
-                break-inside: avoid;
-                page-break-inside: avoid;
-                margin-bottom: 14px !important;
-            }
-            .print-img {
-                max-height: 220px !important;
-                border: 1px solid #e5e7eb !important;
-            }
-            a { text-decoration: none !important; color: #065f46 !important; }
-        }
-    </style>
+  <!-- Google AdSense: uncomment with your publisher ID after approval -->
+  <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
+
+  <style>
+:root{--bg:#0a1020;--s1:#111a2f;--s2:#16223c;--bd:#233252;--tx:#e8eefc;--mu:#9aa9c9;--ac:#22d3ee;--ac2:#34d399;--pro:#f5b942;--sh:0 10px 30px rgba(0,0,0,.35)}
+@media(prefers-color-scheme:light){:root{--bg:#f4f7fc;--s1:#fff;--s2:#eef3fb;--bd:#d9e2f1;--tx:#0e1a33;--mu:#566683;--ac:#0e8fb0;--ac2:#0f9d6e;--pro:#b7791f;--sh:0 8px 24px rgba(20,40,80,.1)}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.75 Inter,Cairo,system-ui,sans-serif}
+html[lang=ar] body{font-family:Cairo,Inter,system-ui,sans-serif}
+a{color:var(--ac)}
+header{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 24px;background:color-mix(in srgb,var(--s1) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--bd)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--tx);text-decoration:none;font-weight:800}
+.brand img{border-radius:8px}.nav-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.lang-group{display:inline-flex;background:var(--s2);border:1px solid var(--bd);border-radius:10px;padding:3px}
+.lang-btn{border:0;background:none;color:var(--mu);font:700 .78rem inherit;padding:6px 12px;border-radius:7px;cursor:pointer}
+.lang-btn.active{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#06121f}
+.btn-outline{background:none;border:1px solid var(--bd);color:var(--tx);padding:7px 13px;border-radius:9px;cursor:pointer;font:600 .85rem inherit}
+.btn-outline:hover{border-color:var(--ac);color:var(--ac)}
+.hero{padding:56px 24px 34px;text-align:center;background:radial-gradient(900px 300px at 50% -80px,color-mix(in srgb,var(--ac) 22%,transparent),transparent)}
+.hero h1{margin:0 0 8px;font-size:clamp(1.9rem,4vw,2.9rem);line-height:1.2;background:linear-gradient(135deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .meta{color:var(--mu);margin-bottom:14px}.hero p{max-width:760px;margin:0 auto 22px;color:var(--mu)}
+.cta-btn{display:inline-block;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#06121f;font-weight:800;text-decoration:none;padding:12px 26px;border-radius:12px;box-shadow:var(--sh)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px 40px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:32px}
+aside{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 100px);overflow:auto}
+aside h4{margin:0 0 10px;color:var(--mu);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase}
+aside a{display:block;padding:7px 12px;border-radius:9px;color:var(--mu);text-decoration:none;font-size:.9rem;border-inline-start:2px solid transparent}
+aside a:hover{color:var(--tx);background:var(--s2)}aside a.on{color:var(--ac);background:var(--s2);border-inline-start-color:var(--ac)}
+.feat{display:flex;gap:18px;background:var(--s1);border:1px solid var(--bd);border-radius:18px;padding:24px;margin-bottom:22px;box-shadow:var(--sh)}
+.num{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-weight:800;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#06121f}
+.body{min-width:0;flex:1}.feat h3{display:inline;margin:0;font-size:1.3rem}
+.pro{display:inline-block;margin-inline-start:10px;vertical-align:middle;font:800 .68rem inherit;padding:2px 9px;border-radius:99px;color:var(--pro);border:1px solid var(--pro)}
+.feat p{margin:.6em 0;color:var(--mu)}.pts{margin:.4em 0 0;padding-inline-start:1.2em;color:var(--mu)}.pts li{margin:.45em 0}.pts strong{color:var(--tx)}
+.lbl{margin:20px 0 8px;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ac);font-weight:700}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.shots:empty,.vid:empty{display:none}
+.shots:empty+.vid{display:none}
+figure{margin:0;background:var(--s2);border:1px solid var(--bd);border-radius:14px;padding:8px;cursor:zoom-in;transition:.2s}
+figure:hover{transform:translateY(-3px);border-color:var(--ac)}
+figure img{width:100%;max-height:380px;object-fit:contain;border-radius:9px;display:block}
+figcaption{font-size:.8rem;color:var(--mu);text-align:center;margin-top:6px;line-height:1.4}
+.vid video,.vid iframe,.video-wrapper iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:14px;background:#000}
+h2.sec{margin:38px 0 14px;font-size:1.5rem}
+table{width:100%;border-collapse:collapse;background:var(--s1);border:1px solid var(--bd);border-radius:14px;overflow:hidden;font-size:.9rem}
+th,td{padding:11px 14px;text-align:start;border-bottom:1px solid var(--bd)}th{background:var(--s2);color:var(--ac)}
+.tw{overflow-x:auto}.cta-box{margin:40px 0 0;padding:34px;border-radius:20px;text-align:center;background:linear-gradient(135deg,#0e7490,#047857);color:#fff}
+.cta-box h2{margin:0 0 6px}.cta-box .cta-btn{background:#fff;color:#065f46}
+footer{text-align:center;color:var(--mu);padding:30px 20px;border-top:1px solid var(--bd);font-size:.9rem}footer a{margin:0 10px}
+.stats-bar{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin-top:12px;font-size:.85rem;color:var(--mu)}
+.stats-bar strong{color:var(--ac)}
+.lightbox{display:none;position:fixed;inset:0;z-index:99;background:rgba(3,8,18,.92);align-items:center;justify-content:center}
+.lightbox.open{display:flex}.lightbox img{max-width:95%;max-height:90vh;border-radius:12px}
+.lightbox-close{position:fixed;top:16px;inset-inline-end:20px;width:40px;height:40px;border-radius:50%;border:1px solid var(--bd);background:var(--s1);color:var(--tx);font-size:1.3rem;cursor:pointer}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}aside{display:none}.feat{flex-direction:column;padding:18px}}
+@media print{header,aside,.vid,.cta-box,.lightbox,.hero .cta-btn,.stats-bar{display:none!important}body{background:#fff;color:#000}.feat{box-shadow:none;break-inside:avoid}}
+</style>
 </head>
-<body class="bg-gray-50 dark:bg-gray-950 text-gray-800 dark:text-gray-100 min-h-screen transition-colors duration-300 antialiased">
-
-    <!-- ================= Top Navigation Bar ================= -->
-    <header class="no-print sticky top-0 z-50 backdrop-blur-xl bg-white/85 dark:bg-gray-950/85 border-b border-gray-200/80 dark:border-gray-800">
-        <div class="max-w-6xl mx-auto px-3 sm:px-4 h-16 sm:h-20 flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2 sm:gap-3 min-w-0">
-                <a href="index.html" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold px-2.5 py-2 rounded-xl bg-gray-100 dark:bg-gray-800 hover:bg-emerald-50 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-200 transition flex-shrink-0" title="Back to Home">
-                    <i class="fa-solid fa-arrow-left rtl:fa-arrow-right text-emerald-600"></i>
-                    <span class="hidden sm:inline" data-i18n="backHome">Home</span>
-                </a>
-                <div class="flex items-center gap-2 min-w-0">
-                    <img src="https://techvault-dz.github.io/TechVault-DZ/map.png" alt="MapSuite" class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl object-cover shadow-sm flex-shrink-0">
-                    <div class="min-w-0">
-                        <span class="block font-extrabold text-sm sm:text-lg text-gray-900 dark:text-white whitespace-nowrap">MapSuite</span>
-                        <p class="hidden md:block text-[11px] text-gray-500 dark:text-gray-400 truncate" data-i18n="docTitle">MapSuite User Guide</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="flex items-center gap-1.5 sm:gap-2.5 flex-shrink-0">
-                <!-- Language Switcher -->
-                <div class="inline-flex rounded-xl bg-gray-100 dark:bg-gray-800 p-0.5 sm:p-1 border border-gray-200 dark:border-gray-700" role="group" aria-label="Language">
-                    <button type="button" id="btn-en" onclick="setLanguage('en')" class="px-2 sm:px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-bold transition bg-emerald-600 text-white">EN</button>
-                    <button type="button" id="btn-ar" onclick="setLanguage('ar')" class="px-2 sm:px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-bold transition text-gray-700 dark:text-gray-300">عربي</button>
-                    <button type="button" id="btn-fr" onclick="setLanguage('fr')" class="px-2 sm:px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-bold transition text-gray-700 dark:text-gray-300">FR</button>
-                </div>
-
-                <!-- Save as PDF / Print Button -->
-                <button type="button" onclick="saveAsPdf()" class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm px-2.5 sm:px-4 py-2 rounded-xl shadow-md shadow-emerald-600/20 transition flex-shrink-0">
-                    <i class="fa-solid fa-file-pdf"></i>
-                    <span data-i18n="savePdf">Save as PDF</span>
-                </button>
-
-                <!-- Theme Toggle -->
-                <button type="button" onclick="toggleTheme()" aria-label="Toggle theme" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 flex items-center justify-center hover:bg-gray-100 dark:hover:bg-gray-700 transition flex-shrink-0">
-                    <i id="themeIcon" class="fa-solid fa-moon text-xs sm:text-sm text-gray-600 dark:text-gray-300"></i>
-                </button>
-            </div>
-        </div>
-    </header>
-
-    <!-- Print-Only Header -->
-    <div class="hidden print-only max-w-5xl mx-auto px-4 pt-4 pb-6 border-b border-gray-300 mb-6">
-        <div class="flex items-center justify-between">
-            <div>
-                <h1 class="text-2xl font-extrabold text-gray-900" data-i18n="docTitle">MapSuite User Guide</h1>
-                <p class="text-xs text-gray-600 mt-1" data-i18n="docSub">Official Field Manual — Offline GIS, Georeferencing &amp; Terrain</p>
-            </div>
-            <div class="text-end text-xs text-gray-500">
-                <div>TechVault DZ</div>
-                <div>https://techvault-dz.github.io/map-suite/</div>
-            </div>
-        </div>
+<body>
+<header>
+  <a class="brand" href="index.html"><img src="https://techvault-dz.github.io/TechVault-DZ/map.png" alt="MapSuite" width="32" height="32"><span data-i18n="headerTitle">MapSuite User Guide</span></a>
+  <div class="nav-actions">
+    <div class="lang-group" role="group" aria-label="Language">
+      <button type="button" id="btn-en" class="lang-btn" onclick="setLanguage('en')">EN</button>
+      <button type="button" id="btn-ar" class="lang-btn" onclick="setLanguage('ar')">عربي</button>
+      <button type="button" id="btn-fr" class="lang-btn" onclick="setLanguage('fr')">FR</button>
     </div>
+    <button type="button" class="btn-outline" onclick="window.print()" data-i18n="savePdf">Save as PDF</button>
+    <a href="index.html" data-i18n="backHome">← Home</a>
+  </div>
+</header>
+<section class="hero">
+  <h1 data-i18n="docTitle"></h1><div class="meta" data-i18n="docMeta"></div><p data-i18n="docIntro"></p>
+  <a class="cta-btn" href="https://play.google.com/store/apps/details?id=org.elint&amp;utm_source=guide_page&amp;utm_medium=web&amp;utm_campaign=mapsuite_guide" onclick="trackPlayClick()" target="_blank" rel="noopener" data-i18n="ctaBtn"></a>
+</section>
+<div class="wrap">
+  <aside><h4 id="tocLbl"></h4><nav id="toc"></nav></aside>
+  <main>
+    <div id="featList"></div>
+    <h2 class="sec" data-i18n="s6Title"></h2>
+    <div class="tw"><table><thead><tr><th data-i18n="thCat"></th><th data-i18n="thFmt"></th><th data-i18n="thNote"></th></tr></thead><tbody id="formatsBody"></tbody></table></div>
+    <h2 class="sec" data-i18n="vidTitle"></h2>
+    <div class="video-wrapper"><iframe id="guideVideo" title="MapSuite" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+    <div class="cta-box"><h2 data-i18n="ctaTitle"></h2><p data-i18n="ctaSub"></p><a class="cta-btn" href="https://play.google.com/store/apps/details?id=org.elint&amp;utm_source=guide_page&amp;utm_medium=web&amp;utm_campaign=mapsuite_guide_bottom" onclick="trackPlayClick()" target="_blank" rel="noopener" data-i18n="ctaBtn"></a></div>
+  </main>
+</div>
+<footer>
+  <p>&copy; 2026 TechVault DZ • <span data-i18n="footerGuide"></span></p>
+  <p><a href="index.html" data-i18n="footerHome"></a><a href="mailto:k9.samir76@gmail.com" data-i18n="footerSupport"></a><a href="https://play.google.com/store/apps/details?id=org.elint" onclick="trackPlayClick()" target="_blank" rel="noopener">Google Play</a></p>
+  <div class="stats-bar">
+    <span><span data-i18n="visitors">Guide visitors</span>: <strong id="guideVisitorCount">0</strong></span>
+    <span><span data-i18n="playClicks">Play Store redirects</span>: <strong id="playClickCount">0</strong></span>
+  </div>
+</footer>
+<div id="lightbox" class="lightbox" onclick="closeLightbox(event)"><button type="button" class="lightbox-close" onclick="closeLightbox()">&times;</button><img id="lightboxImg" alt=""></div>
+<script>
+const VIDEO_IDS = { ar: "R1H1Ast3688", en: "Eqo1-qY0tVg", fr: "qXU98bFjtcs" };
+const I18N = {
+  en: {
+    headerTitle: "MapSuite User Guide",
+    savePdf: "Save as PDF",
+    backHome: "← Home",
+    docTitle: "MapSuite Official User Guide",
+    docMeta: "Developed by TechVault DZ • Offline GIS, Georeferencing (GeoTIFF), 3D LiDAR & Terrain Analysis",
+    docIntro: "Welcome to the official documentation for MapSuite. This guide covers the complete offline workflow for Android—from calibrating scanned paper maps into GeoTIFF files and building custom map scenarios to voice GPS navigation, 3D LiDAR (.las) viewing, and Digital Elevation Model (DEM) terrain and hydrological analyses without internet access.",
+    s6Title: "Supported Formats & Coordinate Systems",
+    thCat: "Category", thFmt: "Supported Formats", thNote: "Notes",
+    formatsRows: [
+      ["<strong>Raster & Basemaps</strong>", "GeoTIFF (.tif), MBTiles, PNG, JPG, BMP, MapInfo .tab", "Export georeferenced maps with projection file; custom HTTPS tile URLs"],
+      ["<strong>Elevation & 3D</strong>", "Copernicus GLO-30 / 1°×1° GeoTIFF, SRTM .hgt, .zip, LiDAR (.las)", "Contours, slope, aspect, hillshade, cut/fill, viewshed, watersheds, 3D buildings/trees"],
+      ["<strong>Vector & Survey</strong>", "GPX, KML, GeoJSON, SHP, DXF, CSV/TXT, Leica GSI, Sokkia/Topcon SDR", "Import CAD/GIS & survey points; export KML, GeoJSON & PDF reports"],
+      ["<strong>Coordinate Systems</strong>", "WGS 84 (DD/DMS/DDM), Global UTM (1–60 N/S), National Grids", "Includes Lambert Nord Algérie & North Sahara 1959"]
+    ],
+    vidTitle: "Video Walkthrough",
+    ctaTitle: "Download MapSuite for Android",
+    ctaSub: "Start your 5-day free Pro trial today — offline-first, no account, no ads.",
+    ctaBtn: "Get it on Google Play",
+    footerGuide: "MapSuite User Guide",
+    footerHome: "Home",
+    footerSupport: "Support",
+    visitors: "Guide visitors",
+    playClicks: "Play Store redirects"
+  },
+  ar: {
+    headerTitle: "دليل استخدام MapSuite",
+    savePdf: "حفظ كـ PDF",
+    backHome: "← الرئيسية",
+    docTitle: "الدليل الرسمي لتطبيق MapSuite",
+    docMeta: "تطوير TechVault DZ • نظم المعلومات الجغرافية دون إنترنت، الإرجاع الجغرافي (GeoTIFF)، العرض ثلاثي الأبعاد LiDAR وتحليل التضاريس",
+    docIntro: "مرحباً بك في الدليل الرسمي لتطبيق MapSuite. يشرح هذا الدليل خطوات العمل الكاملة على أندرويد دون إنترنت: من معايرة الخرائط الورقية إلى GeoTIFF وبناء السيناريوهات، إلى الملاحة الصوتية والعرض ثلاثي الأبعاد مع ملفات LiDAR (.las)، وتحليلات التضاريس والهيدرولوجيا من نماذج الارتفاعات الرقمية (DEM).",
+    s6Title: "الصيغ وأنظمة الإحداثيات المدعومة",
+    thCat: "الفئة", thFmt: "الصيغ المدعومة", thNote: "ملاحظات",
+    formatsRows: [
+      ["<strong>الخرائط والصور</strong>", "GeoTIFF (.tif), MBTiles, PNG, JPG, BMP, MapInfo .tab", "تصدير خرائط مرجعة مع ملف الإسقاط؛ دعم روابط خرائط HTTPS مخصصة"],
+      ["<strong>الارتفاعات و3D</strong>", "Copernicus GLO-30 / 1°×1° GeoTIFF, SRTM .hgt, .zip, LiDAR (.las)", "الكنتور، الميل، التظليل، الحفر والردم، مجال الرؤية، الأحواض، والمباني والأشجار ثلاثية الأبعاد"],
+      ["<strong>البيانات المتجهة والمساحية</strong>", "GPX, KML, GeoJSON, SHP, DXF, CSV/TXT, Leica GSI, Sokkia/Topcon SDR", "استيراد CAD/GIS ونقاط المساحة، وتصدير KML وGeoJSON وتقارير PDF"],
+      ["<strong>أنظمة الإحداثيات</strong>", "WGS 84 (DD/DMS/DDM), UTM (1–60 N/S), الشبكات الوطنية", "يشمل Lambert Nord Algérie وNorth Sahara 1959"]
+    ],
+    vidTitle: "فيديو توضيحي",
+    ctaTitle: "حمّل تطبيق MapSuite لأندرويد",
+    ctaSub: "ابدأ تجربتك المجانية الكاملة لمدة 5 أيام — دون إنترنت ودون إعلانات.",
+    ctaBtn: "التحميل من Google Play",
+    footerGuide: "دليل استخدام MapSuite",
+    footerHome: "الرئيسية",
+    footerSupport: "الدعم الفني",
+    visitors: "زوار الدليل",
+    playClicks: "التحويلات إلى Google Play"
+  },
+  fr: {
+    headerTitle: "Guide MapSuite",
+    savePdf: "Enregistrer en PDF",
+    backHome: "← Accueil",
+    docTitle: "Guide Officiel de MapSuite",
+    docMeta: "Développé par TechVault DZ • SIG Hors Ligne, Géoréférencement (GeoTIFF), 3D LiDAR & Analyse de Terrain",
+    docIntro: "Bienvenue dans la documentation officielle de MapSuite. Ce guide couvre le flux de travail hors ligne complet sur Android : calage de cartes papier en GeoTIFF, création de scénarios cartographiques, navigation vocale, vue 3D avec fichiers LiDAR (.las) et analyses MNT (courbes de niveau, cubatures, visibilité et bassins versants).",
+    s6Title: "Formats & Systèmes de Coordonnées Supportés",
+    thCat: "Catégorie", thFmt: "Formats Supportés", thNote: "Remarques",
+    formatsRows: [
+      ["<strong>Rasters & Fonds</strong>", "GeoTIFF (.tif), MBTiles, PNG, JPG, BMP, MapInfo .tab", "Export géoréférencé avec fichier de projection ; URL de tuiles HTTPS personnalisées"],
+      ["<strong>Élévation & 3D</strong>", "Copernicus GLO-30 / GeoTIFF 1°×1°, SRTM .hgt, .zip, LiDAR (.las)", "Courbes, pente, ombrage, cubatures, viewshed, bassins, bâtiments et arbres 3D"],
+      ["<strong>Vecteurs & Topographie</strong>", "GPX, KML, GeoJSON, SHP, DXF, CSV/TXT, Leica GSI, Sokkia/Topcon SDR", "Import CAO/SIG & levés ; export KML, GeoJSON et rapports PDF"],
+      ["<strong>Systèmes de Coordonnées</strong>", "WGS 84 (DD/DMS/DDM), UTM Global (1–60 N/S), Grilles Nationales", "Inclut Lambert Nord Algérie & Nord Sahara 1959"]
+    ],
+    vidTitle: "Démonstration Vidéo",
+    ctaTitle: "Télécharger MapSuite pour Android",
+    ctaSub: "Essayez gratuitement tous les outils Pro pendant 5 jours — sans compte ni publicité.",
+    ctaBtn: "Télécharger sur Google Play",
+    footerGuide: "Guide MapSuite",
+    footerHome: "Accueil",
+    footerSupport: "Support",
+    visitors: "Visiteurs du guide",
+    playClicks: "Redirections Google Play"
+  }
+};
 
-    <div class="max-w-6xl mx-auto px-4 py-8 sm:py-12">
-        <!-- ================= Guide Intro Banner ================= -->
-        <section class="print-card rounded-3xl bg-white dark:bg-gray-900 border border-gray-200/80 dark:border-gray-800 p-6 sm:p-10 shadow-sm mb-8">
-            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-                <div class="space-y-3 max-w-3xl">
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/70 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-xs font-bold">
-                        <i class="fa-solid fa-compass-drafting"></i>
-                        <span data-i18n="versionBadge">Official Google Play Edition Guide</span>
-                    </div>
-                    <h2 class="text-2xl sm:text-4xl font-extrabold text-gray-900 dark:text-white leading-tight">
-                        <span data-i18n="heroHeading">Complete Field Guide to </span>
-                        <span class="gradient-text" data-i18n="heroHighlight">MapSuite</span>
-                    </h2>
-                    <p class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed" data-i18n="heroIntro">
-                        Learn how to georeference scanned paper maps to GeoTIFF, compare layers over OpenStreetMap, navigate with voice guidance in 9 languages, analyze GPS track profiles, and run advanced DEM terrain &amp; hydrological analyses offline on Android.
-                    </p>
-                </div>
+const FEATURES = [
+  {
+    id: "start",
+    en: ["Offline start, Help & Pro trial", "No account needed. Tap Help, then any button, to read what it does without running it. The 5-day Pro trial unlocks everything."],
+    ar: ["البداية دون إنترنت، وضع المساعدة والتجربة", "دون حساب. فعّل زر Help ثم اضغط أي زر لقراءة وظيفته دون تنفيذه، وتفتح تجربة Pro لمدة 5 أيام جميع الميزات."],
+    fr: ["Démarrage hors ligne, Aide et essai Pro", "Sans compte. Activez Aide puis touchez un bouton pour lire sa fonction sans l'exécuter. L'essai Pro de 5 jours débloque tout."],
+    s: [1, 12],
+    x: {
+      en: [
+        "MapSuite is engineered with an offline-first, privacy-by-design architecture. Load maps, import survey coordinates, and run terrain tools without an account. Tap the built-in Help toggle anytime to inspect what any button does without triggering it, or use the Hide/Show Buttons toggle for a full-screen map view.",
+        "New users receive a 5-day free full-feature Pro trial. Afterward, the free version includes 4 control points and 2 GeoTIFF exports per day, or you can unlock Pro via monthly, yearly, or one-time purchase on Google Play."
+      ],
+      ar: [
+        "صُمم MapSuite ليعمل دون إنترنت وبخصوصية تامة دون حساب. يمكنك تفعيل زر المساعدة (Help) في أي وقت للضغط على أي زر ومعرفة وظيفته دون تنفيذه، كما يمكنك إخفاء أعمدة الأزرار لعرض الخريطة بملء الشاشة.",
+        "يحصل المستخدمون الجدد على تجربة مجانية كاملة لميزات Pro لمدة 5 أيام، وبعدها تتيح النسخة المجانية 4 نقاط تحكم وتصدير ملفَي GeoTIFF يومياً، مع إمكانية الترقية باشتراك شهري أو سنوي أو شراء لمرة واحدة."
+      ],
+      fr: [
+        "MapSuite repose sur une architecture strictement hors ligne sans création de compte. Activez le bouton Aide (Help) à tout moment pour toucher un bouton et lire son rôle sans le déclencher, ou masquez les colonnes d'outils pour afficher la carte en plein écran.",
+        "Un essai Pro gratuit de 5 jours est inclus dès le premier lancement. Ensuite, la version gratuite offre 4 points de contrôle et 2 exports GeoTIFF par jour, avec option d'abonnement ou achat unique sur Google Play."
+      ]
+    }
+  },
+  {
+    id: "georef",
+    en: ["Georeferencing a paper map", "Open an image, add 3+ control points (tap the spot, type its coordinates), pick the transformation, then export a GeoTIFF."],
+    ar: ["الإرجاع الجغرافي لخريطة ورقية (Georeferencer)", "افتح صورة الخريطة، أضف 3 نقاط تحكم أو أكثر (المس الموضع واكتب إحداثياته)، اختر نوع التحويل ثم صدّر GeoTIFF."],
+    fr: ["Géoréférencer une carte papier", "Ouvrez l'image, ajoutez 3 points de contrôle ou plus (touchez le point, saisissez ses coordonnées), choisissez la transformation, puis exportez en GeoTIFF."],
+    s: [2],
+    x: {
+      en: [
+        "<strong>Ground Control Points (GCPs) & Guide Lines:</strong> Tap intersections using perpendicular Guide Lines to align with map border ticks, enter coordinates (DD, DMS, or DDM), or import from CSV, TXT, Leica GSI, and Sokkia/Topcon SDR files.",
+        "<strong>Transformations & CRS:</strong> Affine (3+ points), Polynomial 2 (6+ points), and Polynomial 3 (10+ points) supporting WGS 84, UTM, and national grids."
+      ],
+      ar: [
+        "<strong>نقاط التحكم (GCPs) وخطوط التوجيه:</strong> استخدم خطوط التوجيه المتعامدة (Guide lines) لمحاذاة علامات حافة الخريطة، وأدخل الإحداثيات (DD أو DMS أو DDM)، أو استوردها من ملفات CSV وTXT وLeica GSI وSokkia/Topcon SDR.",
+        "<strong>التحويلات والإسقاطات:</strong> تحويل Affine (3+ نقاط)، ومتعدد الحدود من الدرجة 2 (6+ نقاط) والدرجة 3 (10+ نقاط) مع دعم WGS 84 وUTM والشبكات الوطنية."
+      ],
+      fr: [
+        "<strong>Points de contrôle (GCPs) & Lignes guides :</strong> Alignez les repères grâce aux lignes guides perpendiculaires, saisissez les coordonnées (DD, DMS ou DDM) ou importez depuis CSV, TXT, Leica GSI et Sokkia/Topcon SDR.",
+        "<strong>Transformations & Projections :</strong> Affine (3+ points), Polynomiale 2 (6+ points) et Polynomiale 3 (10+ points) avec support WGS 84, UTM et grilles nationales."
+      ]
+    }
+  },
+  {
+    id: "rmse",
+    en: ["RMSE, crop box & swipe", "Check each point's error in the Points tab, set a crop box, then drag one finger to compare your map with OpenStreetMap."],
+    ar: ["خطأ الدقة RMSE، مربع القص والمقارنة", "راجع خطأ كل نقطة في تبويب Points، حدّد مربع القص، ثم اسحب بإصبع واحد لمقارنة خريطتك مع OpenStreetMap."],
+    fr: ["RMSE, zone de recadrage et comparaison", "Vérifiez l'erreur de chaque point dans l'onglet Points, définissez la zone de recadrage, puis glissez un doigt pour comparer avec OpenStreetMap."],
+    s: [3, 4],
+    x: {
+      en: ["<strong>RMSE, Crop Box & Swipe:</strong> Inspect per-point RMSE error, draw or type a Crop Box, and compare via one-finger Swipe over OpenStreetMap before exporting GeoTIFF."],
+      ar: ["<strong>فحص RMSE، القص والسحب:</strong> راقب خطأ كل نقطة، حدد مربع القص (رسم أو كتابة الإحداثيات)، وقارن الخريطة بالسحب فوق OpenStreetMap قبل تصدير GeoTIFF."],
+      fr: ["<strong>RMSE, Recadrage & Balayage :</strong> Vérifiez l'erreur RMSE par point, définissez une zone de recadrage et comparez par balayage sur OpenStreetMap avant l'export GeoTIFF."]
+    }
+  },
+  {
+    id: "maps",
+    en: ["Base maps, saved areas & grid", "Switch layers, use a custom tile URL, save an area for offline use and export it to MBTiles or GeoTIFF. The Grid button cycles coordinate grids."],
+    ar: ["الخرائط الأساسية والمناطق المحفوظة والشبكة", "بدّل الطبقات، استخدم رابط خرائط مخصصاً، احفظ منطقة للاستعمال دون إنترنت وصدّرها بصيغتي MBTiles أو GeoTIFF. زر Grid يبدّل شبكات الإحداثيات."],
+    fr: ["Fonds de carte, zones enregistrées et grille", "Changez de couche, utilisez une URL de tuiles personnalisée, enregistrez une zone hors ligne et exportez-la en MBTiles ou GeoTIFF. Le bouton Grille fait défiler les grilles."],
+    s: [],
+    x: {
+      en: ["<strong>Base Maps, Custom URL & Grid:</strong> Switch between OSM/satellite or custom HTTPS {z}/{x}/{y} tile URLs, export to MBTiles or GeoTIFF, measure with Ruler, and cycle coordinate grids."],
+      ar: ["<strong>خرائط الأساس، الروابط المخصصة والشبكة:</strong> بدّل بين OSM والأقمار الصناعية أو رابط خرائط HTTPS مخصص ({z}/{x}/{y})، صدّر إلى MBTiles أو GeoTIFF، قِس بالمسطرة، وبدّل شبكة الإحداثيات."],
+      fr: ["<strong>Fonds de carte, URL personnalisée & Grille :</strong> Basculez entre OSM/satellite ou serveur HTTPS {z}/{x}/{y}, exportez en MBTiles ou GeoTIFF, mesurez à la règle et changez de grille."]
+    }
+  },
+  {
+    id: "ruler",
+    en: ["Ruler & coordinate tools", "Tap points to measure distance, search by place name or coordinates, and convert between DD, DMS, UTM and national grids."],
+    ar: ["المسطرة وأدوات الإحداثيات", "المس نقاطاً لقياس المسافة، ابحث باسم المكان أو بالإحداثيات، وحوّل بين DD وDMS وUTM والشبكات الوطنية."],
+    fr: ["Règle et outils de coordonnées", "Touchez des points pour mesurer, cherchez par nom ou coordonnées, et convertissez entre DD, DMS, UTM et grilles nationales."],
+    s: [],
+    x: { en: [], ar: [], fr: [] }
+  },
+  {
+    id: "scenario",
+    en: ["Scenarios, shapes & waypoints (Pro)", "Add points, lines, curves, polygons, circles, symbols or images; set name, color and width; save the scenario and manage waypoints."],
+    ar: ["السيناريوهات والأشكال ونقاط الاهتمام (Pro)", "أضف نقاطاً وخطوطاً ومنحنيات ومضلعات ودوائر ورموزاً وصوراً؛ وحدّد الاسم واللون والسماكة، ثم احفظ السيناريو وأدر نقاط الاهتمام (Waypoints)."],
+    fr: ["Scénarios, formes et waypoints (Pro)", "Ajoutez points, lignes, courbes, polygones, cercles, symboles ou images ; réglez nom, couleur et épaisseur ; enregistrez le scénario et gérez les waypoints."],
+    s: [],
+    x: {
+      en: ["<strong>Scenarios, Shapes & Waypoints (Pro):</strong> Add points, lines, curves, polygons, circles, symbols, or image overlays to the map, and manage waypoints."],
+      ar: ["<strong>السيناريوهات والأشكال ونقاط الاهتمام (Pro):</strong> أضف نقاطاً وخطوطاً ومنحنيات ومضلعات ودوائر ورموزاً وصوراً فوق الخريطة واحفظها كسيناريو، وأدر نقاط Waypoints."],
+      fr: ["<strong>Scénarios, Formes & Waypoints (Pro) :</strong> Ajoutez points, lignes, courbes, polygones, cercles, symboles ou images sur la carte et gérez vos waypoints."]
+    }
+  },
+  {
+    id: "track",
+    en: ["GPS track recording & replay (Pro)", "Record a track, save it as GPX, or open a GPX and play it back up to x60 with the elevation/speed chart animated."],
+    ar: ["تسجيل مسار GPS وإعادة تشغيله (Pro)", "سجّل مساراً واحفظه بصيغة GPX، أو افتح ملف GPX وشغّله بسرعة تصل إلى x60 مع تحريك مخطط الارتفاع والسرعة."],
+    fr: ["Enregistrement et lecture de trace GPS (Pro)", "Enregistrez une trace, sauvegardez-la en GPX, ou ouvrez un GPX et lisez-le jusqu'à x60 avec le graphique altitude/vitesse animé."],
+    s: [6],
+    x: { en: [], ar: [], fr: [] }
+  },
+  {
+    id: "nav",
+    en: ["Voice navigation (Pro)", "Mark a target, choose Car/Bike/Foot, and follow spoken directions in 9 languages. Roads use OSRM online; offline it guides in a straight line."],
+    ar: ["الملاحة الصوتية (Pro)", "حدّد هدفاً، اختر سيارة/دراجة/مشي، واتبع التعليمات الصوتية بـ 9 لغات. التوجيه عبر الطرق يستخدم OSRM عند الاتصال، ودون إنترنت يرشدك بخط مستقيم نحو الهدف."],
+    fr: ["Navigation vocale (Pro)", "Marquez une cible, choisissez Voiture/Vélo/Piéton et suivez les instructions vocales en 9 langues. Routes via OSRM en ligne, guidage en ligne droite hors ligne."],
+    s: [5],
+    x: {
+      en: ["<strong>Voice Navigation & GPX Replay (Pro):</strong> Car/Bike/Foot modes with OSRM road routing or offline straight-line guidance in 9 voice languages, Follow Auto zoom, and GPX playback up to x60 speed with elevation/speed animation."],
+      ar: ["<strong>الملاحة الصوتية وتشغيل GPX (Pro):</strong> أوضاع سيارة/دراجة/مشي مع توجيه طرق OSRM أو خط مستقيم دون إنترنت بـ 9 لغات صوتية، تتبع وتقريب تلقائي (Follow Auto)، وتشغيل مسارات GPX حتى سرعة x60 مع تحريك المؤشر على مخطط الارتفاع."],
+      fr: ["<strong>Guidage Vocal & Lecture GPX (Pro) :</strong> Modes Voiture/Vélo/Piéton avec routage OSRM ou ligne droite en 9 langues vocales, zoom Follow Auto et lecture GPX jusqu'à x60 avec animation sur graphique."]
+    }
+  },
+  {
+    id: "dem",
+    en: ["Contours, profile & slope (Pro)", "Import SRTM .hgt or Copernicus GeoTIFF tiles, draw contours for the view or a box, plot a profile along a path, and color the slope."],
+    ar: ["خطوط الكنتور، المقطع والانحدار (Pro)", "استورد ملفات SRTM .hgt أو Copernicus GeoTIFF، ارسم خطوط الكنتور للمنطقة الظاهرة أو لمربع، ارسم مقطع الارتفاع على أي مسار، ولوّن خريطة الانحدار."],
+    fr: ["Courbes de niveau, profil et pente (Pro)", "Importez des dalles SRTM .hgt ou GeoTIFF Copernicus, tracez les courbes de niveau, générez un profil le long d'un chemin et colorez la pente."],
+    s: [7],
+    x: {
+      en: [
+        "<strong>Contours & Elevation Profiles:</strong> Draw contour lines for the visible or boxed area and plot elevation profiles along any picked path.",
+        "<strong>Slope Map:</strong> Color-code terrain steepness (green = gentle, yellow = medium, red = steep)."
+      ],
+      ar: [
+        "<strong>الكنتور والمقاطع الطولية:</strong> استخراج خطوط الكنتور للمنطقة الظاهرة أو المحددة ورسم مقطع الارتفاع على أي مسار.",
+        "<strong>خريطة الميل (Slope):</strong> تلوين التضاريس حسب درجة الانحدار (أخضر = خفيف، أصفر = متوسط، أحمر = شديد)."
+      ],
+      fr: [
+        "<strong>Courbes de niveau & Profils :</strong> Générez des courbes personnalisées et des profils altimétriques le long d'un tracé.",
+        "<strong>Carte de pente :</strong> Code couleur selon l'inclinaison (vert = faible, jaune = moyen, rouge = fort)."
+      ]
+    }
+  },
+  {
+    id: "3d",
+    en: ["3D terrain & LiDAR (Pro)", "Rotate and zoom the terrain in 3D, or open a .las point cloud to inspect buildings and trees."],
+    ar: ["المجسّم ثلاثي الأبعاد وLiDAR (Pro)", "دوّر وكبّر التضاريس بثلاثة أبعاد، أو افتح سحابة نقاط .las لفحص المباني والأشجار."],
+    fr: ["Terrain 3D et LiDAR (Pro)", "Pivotez et zoomez le terrain en 3D, ou ouvrez un nuage de points .las pour inspecter bâtiments et arbres."],
+    s: [8],
+    x: {
+      en: ["<strong>3D View & LiDAR (.las):</strong> Rotate and zoom an interactive 3D terrain model, and open LiDAR (.las) point clouds to inspect buildings and trees."],
+      ar: ["<strong>العرض ثلاثي الأبعاد وLiDAR (.las):</strong> تدوير وتكبير نموذج التضاريس ثلاثي الأبعاد، وفتح ملفات السحب النقطية LiDAR (.las) لرؤية المباني والأشجار."],
+      fr: ["<strong>Vue 3D & LiDAR (.las) :</strong> Pivotez le modèle 3D du terrain et ouvrez des nuages de points LiDAR (.las) pour visualiser bâtiments et arbres."]
+    }
+  },
+  {
+    id: "analysis",
+    en: ["Viewshed, cut/fill & watersheds (Pro)", "Map what is visible from a point (height, radius), estimate cut/fill volumes, and extract streams and basins to KML or GeoJSON."],
+    ar: ["مجال الرؤية، الحفر والردم وأحواض التصريف (Pro)", "ارسم المناطق المرئية من نقطة (مع الارتفاع ونصف القطر)، قدّر حجوم الحفر والردم، واستخرج المجاري والأحواض إلى KML أو GeoJSON."],
+    fr: ["Visibilité, déblai/remblai et bassins (Pro)", "Cartographiez les zones visibles depuis un point (hauteur, rayon), estimez les volumes de déblai/remblai et extrayez cours d'eau et bassins vers KML ou GeoJSON."],
+    s: [9, 10, 11],
+    x: {
+      en: [
+        "<strong>Cut / Fill Earthwork:</strong> Estimate excavation and fill volumes relative to a reference elevation.",
+        "<strong>Viewshed (Line-of-Sight):</strong> Map visible and obstructed terrain from an observer point with custom height and radius.",
+        "<strong>Hydrology & Watersheds:</strong> Extract watercourses and drainage basins from DEM data and export to KML or GeoJSON."
+      ],
+      ar: [
+        "<strong>الحفر والردم (Cut / Fill):</strong> حساب حجوم الحفر والردم مقارنة بمنسوب مرجعي.",
+        "<strong>تحليل مجال الرؤية (Viewshed):</strong> تحديد المناطق المرئية والمحجوبة من نقطة رصد بارتفاع ونصف قطر مخصصين.",
+        "<strong>الهيدرولوجيا والأحواض:</strong> استخراج المجاري المائية وأحواض التصريف وتصديرها بصيغتي KML وGeoJSON."
+      ],
+      fr: [
+        "<strong>Cubatures (Cut / Fill) :</strong> Estimez les volumes de déblai et remblai par rapport à une cote de référence.",
+        "<strong>Champ de vision (Viewshed) :</strong> Cartographiez les zones visibles et masquées depuis un point d'observation.",
+        "<strong>Hydrologie & Bassins :</strong> Extrayez cours d'eau et bassins versants vers KML ou GeoJSON."
+      ]
+    }
+  },
+  {
+    id: "settings",
+    en: ["Settings, language & license", "Set the save folder, app language, voice, units and decimals; Manage License lets you buy or restore Pro."],
+    ar: ["الإعدادات واللغة والترخيص", "حدّد مجلد الحفظ ولغة التطبيق والصوت والوحدات والفواصل العشرية؛ واستخدم Manage License لشراء Pro أو استعادته."],
+    fr: ["Réglages, langue et licence", "Réglez le dossier, la langue, la voix, les unités et les décimales ; Gérer la licence permet d'acheter ou de restaurer Pro."],
+    s: [],
+    x: { en: [], ar: [], fr: [] }
+  }
+];
 
-                <div class="no-print flex flex-col sm:flex-row lg:flex-col gap-2.5 flex-shrink-0">
-                    <button type="button" onclick="saveAsPdf()" class="inline-flex items-center justify-center gap-2.5 bg-gray-900 hover:bg-black dark:bg-emerald-600 dark:hover:bg-emerald-500 text-white font-bold px-5 py-3.5 rounded-2xl shadow-md transition text-sm">
-                        <i class="fa-solid fa-print"></i>
-                        <span data-i18n="printDownloadBtn">Print / Save Guide as PDF</span>
-                    </button>
-                    <a href="https://play.google.com/store/apps/details?id=org.elint&utm_source=user_guide&utm_medium=web&utm_campaign=mapsuite_guide" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 bg-emerald-50 dark:bg-emerald-950/50 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 font-bold px-5 py-3 rounded-2xl transition text-xs sm:text-sm">
-                        <i class="fa-brands fa-google-play"></i>
-                        <span data-i18n="getAppBtn">Get MapSuite on Google Play</span>
-                    </a>
-                </div>
-            </div>
+const CAPS = {
+  en: { cap1: "Main workspace and offline layer manager", cap2: "Placing GCPs and coordinate entry", cap3: "RMSE error check & polynomial fit", cap4: "Swipe comparison over OpenStreetMap", cap5: "Voice navigation & routing", cap6: "GPX track playback & elevation chart", cap7: "Contour lines & hillshade relief", cap8: "Slope map & 3D terrain / LiDAR view", cap9: "Viewshed visibility analysis", cap10: "Watershed & stream extraction", cap11: "Cut/Fill volumes & SHP/DXF import", cap12: "5-day Pro trial & local storage settings" },
+  ar: { cap1: "الواجهة الرئيسية ومدير الطبقات", cap2: "تحديد نقاط التحكم الأرضية", cap3: "فحص خطأ الدقة RMSE والتحويل", cap4: "المقارنة بالسحب فوق OpenStreetMap", cap5: "الملاحة الصوتية وتحديد المسار", cap6: "تشغيل مسار GPX ومخطط الارتفاع", cap7: "خطوط الكنتور والتظليل ثلاثي الأبعاد", cap8: "خريطة الميل والعرض ثلاثي الأبعاد / LiDAR", cap9: "تحليل مجال الرؤية (Viewshed)", cap10: "استخراج أحواض التصريف والمجاري", cap11: "حساب الحفر والردم واستيراد SHP/DXF", cap12: "تجربة Pro لمدة 5 أيام والخصوصية المحلية" },
+  fr: { cap1: "Interface principale et gestionnaire de couches", cap2: "Saisie des points de contrôle (GCPs)", cap3: "Contrôle RMSE et transformation", cap4: "Comparaison par balayage sur OpenStreetMap", cap5: "Navigation vocale et itinéraires", cap6: "Lecture GPX et profil d'altitude", cap7: "Courbes de niveau et ombrage 3D", cap8: "Carte de pente et vue 3D / LiDAR", cap9: "Analyse de visibilité (Viewshed)", cap10: "Extraction des bassins versants", cap11: "Cubatures Cut/Fill et import SHP/DXF", cap12: "Essai Pro 5 jours et stockage local" }
+};
+const LAB = { en: ["Screenshots", "Video", "Contents"], ar: ["لقطات الشاشة", "الفيديو", "المحتويات"], fr: ["Captures", "Vidéo", "Sommaire"] };
+const FEAT_VIDEO_IDS = {}; // optional YouTube override: { georef: { ar: "ID" } }
+let currentLang = "en";
+function detectLang(){try{const v=localStorage.getItem("mapsuite_lang");if(v&&I18N[v])return v}catch(e){}const n=String(navigator.language||"en").slice(0,2).toLowerCase();return I18N[n]?n:"en"}
+function fig(src,cap,fb){return `<figure onclick="openLightbox(this.querySelector('img').src)"><img loading="lazy" src="${src}" ${fb?`data-fb="${fb}"`:""} alt="${cap||""}" onerror="if(this.dataset.fb&&!this.dataset.d){this.dataset.d=1;this.src=this.dataset.fb}else this.closest('figure').remove()">${cap?`<figcaption>${cap}</figcaption>`:""}</figure>`}
+function renderFeatures(lang){
+  const L=LAB[lang],caps=CAPS[lang],strip=t=>t.replace(/\s*\(Pro\)/,"");
+  document.getElementById("tocLbl").textContent=L[2];
+  document.getElementById("toc").innerHTML=FEATURES.map((f,i)=>`<a href="#f-${f.id}" data-id="${f.id}">${i+1}. ${strip(f[lang][0])}</a>`).join("");
+  document.getElementById("featList").innerHTML=FEATURES.map((f,i)=>{
+    const pro=/\(Pro\)/.test(f[lang][0]),t=strip(f[lang][0]);
+    const pts=f.x[lang].length?`<ul class="pts">${f.x[lang].map(h=>`<li>${h}</li>`).join("")}</ul>`:"";
+    const imgs=f.s.map(n=>{const p=String(n).padStart(2,"0");return fig((lang==="en"?"":lang+"/")+`slide_${p}.jpg`,caps["cap"+n],`slide_${p}.jpg`)}).join("")+fig(`${lang}/${f.id}.jpg`,"",`en/${f.id}.jpg`);
+    const yt=(FEAT_VIDEO_IDS[f.id]||{})[lang];
+    const vid=yt?`<iframe src="https://www.youtube-nocookie.com/embed/${yt}?rel=0" title="${t}" allowfullscreen></iframe>`:`<video controls preload="none" playsinline src="videos/${lang}/${f.id}.mp4" onerror="this.parentNode.replaceChildren()"></video>`;
+    return `<article class="feat" id="f-${f.id}"><div class="num">${i+1}</div><div class="body"><h3>${t}</h3>${pro?'<span class="pro">PRO</span>':""}<p>${f[lang][1]}</p>${pts}<div class="lbl">${L[0]}</div><div class="shots">${imgs}</div><div class="lbl">${L[1]}</div><div class="vid">${vid}</div></div></article>`}).join("");
+  spy();
+}
+let io;function spy(){if(io)io.disconnect();io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.querySelectorAll("#toc a").forEach(a=>a.classList.toggle("on",a.dataset.id===e.target.id.slice(2)))}),{rootMargin:"-30% 0px -60% 0px"});document.querySelectorAll(".feat").forEach(el=>io.observe(el))}
+function setLanguage(lang){
+  if(!I18N[lang])lang="en";currentLang=lang;try{localStorage.setItem("mapsuite_lang",lang)}catch(e){}
+  const h=document.documentElement;h.lang=lang;h.dir=lang==="ar"?"rtl":"ltr";
+  ["en","ar","fr"].forEach(c=>document.getElementById("btn-"+c).className=c===lang?"lang-btn active":"lang-btn");
+  const d=I18N[lang];document.querySelectorAll("[data-i18n]").forEach(el=>{const v=d[el.dataset.i18n];if(v)el.textContent=v});
+  if(d.formatsRows)document.getElementById("formatsBody").innerHTML=d.formatsRows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("");
+  document.getElementById("guideVideo").src=`https://www.youtube-nocookie.com/embed/${VIDEO_IDS[lang]||VIDEO_IDS.en}?rel=0`;
+  renderFeatures(lang);
+}
+function openLightbox(src){document.getElementById("lightboxImg").src=src;document.getElementById("lightbox").classList.add("open")}
+function closeLightbox(e){if(!e||e.target.id==="lightbox"||e.target.classList.contains("lightbox-close"))document.getElementById("lightbox").classList.remove("open")}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeLightbox()});
 
-            <!-- Table of Contents -->
-            <nav class="no-print mt-8 pt-6 border-t border-gray-100 dark:border-gray-800" aria-label="Table of contents">
-                <p class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-3" data-i18n="tocTitle">Quick Navigation</p>
-                <div class="flex flex-wrap gap-2">
-                    <a href="#sec-overview" class="px-3.5 py-2 rounded-xl bg-gray-100 dark:bg-gray-800 hover:bg-emerald-600 hover:text-white text-xs sm:text-sm font-semibold transition" data-i18n="toc1">1. Interface &amp; Pro Trial</a>
-                    <a href="#sec-georef" class="px-3.5 py-2 rounded-xl bg-gray-100 dark:bg-gray-800 hover:bg-emerald-600 hover:text-white text-xs sm:text-sm font-semibold transition" data-i18n="toc2">2. Georeferencing &amp; OSM Swipe</a>
-                    <a href="#sec-gps" class="px-3.5 py-2 rounded-xl bg-gray-100 dark:bg-gray-800 hover:bg-emerald-600 hover:text-white text-xs sm:text-sm font-semibold transition" data-i18n="toc3">3. Voice Navigation &amp; GPS</a>
-                    <a href="#sec-terrain" class="px-3.5 py-2 rounded-xl bg-gray-100 dark:bg-gray-800 hover:bg-emerald-600 hover:text-white text-xs sm:text-sm font-semibold transition" data-i18n="toc4">4. DEM Terrain Relief</a>
-                    <a href="#sec-hydro" class="px-3.5 py-2 rounded-xl bg-gray-100 dark:bg-gray-800 hover:bg-emerald-600 hover:text-white text-xs sm:text-sm font-semibold transition" data-i18n="toc5">5. Viewshed &amp; Watersheds</a>
-                    <a href="#sec-formats" class="px-3.5 py-2 rounded-xl bg-gray-100 dark:bg-gray-800 hover:bg-emerald-600 hover:text-white text-xs sm:text-sm font-semibold transition" data-i18n="toc6">6. Supported Formats</a>
-                </div>
-            </nav>
-        </section>
+// ============ Analytics (GoatCounter + Abacus) ============
+const GC_CODE = "techvault";
+const GC_BASE = `https://${GC_CODE}.goatcounter.com`;
+const AB_BASE = "https://abacus.jasoncameron.dev";
+const AB_NS = "techvault-dz-github-io";
 
-        <!-- ================= Main Guide Sections ================= -->
-        <main class="space-y-8">
+(function initGoatCounter() {
+  const gc = document.createElement("script");
+  gc.async = true;
+  gc.src = "//gc.zgo.at/count.js";
+  gc.setAttribute("data-goatcounter", GC_BASE + "/count");
+  document.head.appendChild(gc);
+})();
 
-            <!-- Section 1: Overview & Pro Trial (Slides 01 & 12) -->
-            <section id="sec-overview" class="print-card rounded-3xl bg-white dark:bg-gray-900 border border-gray-200/80 dark:border-gray-800 p-6 sm:p-8 shadow-sm">
-                <div class="grid lg:grid-cols-12 gap-8 items-start">
-                    <div class="lg:col-span-7 space-y-4">
-                        <div class="inline-flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-extrabold text-sm">
-                            <span class="w-7 h-7 rounded-lg bg-emerald-100 dark:bg-emerald-900/50 flex items-center justify-center">1</span>
-                            <span data-i18n="s1Tag">GETTING STARTED</span>
-                        </div>
-                        <h3 class="text-xl sm:text-2xl font-extrabold text-gray-900 dark:text-white" data-i18n="s1Title">Offline Architecture, Privacy &amp; 5-Day Free Pro Trial</h3>
-                        <p class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed" data-i18n="s1Desc">
-                            MapSuite works immediately upon installation without requiring account registration, internet login, or cloud uploads. All your maps, GPS tracks, ground control points, and elevation models stay locally on your phone.
-                        </p>
-                        <ul class="space-y-2.5 text-sm text-gray-700 dark:text-gray-300" id="s1List"></ul>
-                    </div>
+function loadAnalyticsCounts() {
+  let seen = false;
+  try { seen = !!localStorage.getItem("ms-guide-visited"); } catch (e) { seen = true; }
 
-                    <div class="lg:col-span-5 grid grid-cols-2 gap-3">
-                        <button type="button" onclick="openGallery(0)" class="group rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-700 bg-gray-900 shadow-sm hover:shadow-lg transition">
-                            <img data-slide="1" src="slide_01.jpg" alt="MapSuite Intro" class="print-img w-full h-56 sm:h-64 object-contain group-hover:scale-[1.02] transition">
-                        </button>
-                        <button type="button" onclick="openGallery(11)" class="group rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-700 bg-gray-900 shadow-sm hover:shadow-lg transition">
-                            <img data-slide="12" src="slide_12.jpg" alt="MapSuite Pro Trial & Privacy" class="print-img w-full h-56 sm:h-64 object-contain group-hover:scale-[1.02] transition">
-                        </button>
-                    </div>
-                </div>
-            </section>
+  fetch(`${AB_BASE}/${seen ? "get" : "hit"}/${AB_NS}/mapsuite-guide-visitors`)
+    .then(r => r.ok ? r.json() : { value: 0 })
+    .then(d => {
+      const el = document.getElementById("guideVisitorCount");
+      if (el) el.textContent = d.value;
+      if (!seen) { try { localStorage.setItem("ms-guide-visited", "1"); } catch (e) {} }
+    })
+    .catch(() => {});
 
-            <!-- Section 2: Georeferencer & Swipe Comparison (Slides 02 & 03) -->
-            <section id="sec-georef" class="print-card rounded-3xl bg-white dark:bg-gray-900 border border-gray-200/80 dark:border-gray-800 p-6 sm:p-8 shadow-sm">
-                <div class="grid lg:grid-cols-12 gap-8 items-start">
-                    <div class="lg:col-span-7 space-y-4">
-                        <div class="inline-flex items-center gap-2 text-indigo-600 dark:text-indigo-400 font-extrabold text-sm">
-                            <span class="w-7 h-7 rounded-lg bg-indigo-100 dark:bg-indigo-900/50 flex items-center justify-center">2</span>
-                            <span data-i18n="s2Tag">GEOREFERENCING (GEOTIFF)</span>
-                        </div>
-                        <h3 class="text-xl sm:text-2xl font-extrabold text-gray-900 dark:text-white" data-i18n="s2Title">Georeferencing Scanned Maps &amp; Swipe Comparison over OpenStreetMap</h3>
-                        <p class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed" data-i18n="s2Desc">
-                            Calibrate scanned paper maps, topographic sheets, or aerial images to real-world WGS 84 or UTM coordinates using Ground Control Points (GCPs), verify accuracy via RMSE, and export standard GeoTIFF files.
-                        </p>
-                        <ol class="space-y-2.5 text-sm text-gray-700 dark:text-gray-300 list-decimal list-inside" id="s2List"></ol>
-                    </div>
+  fetch(`${AB_BASE}/get/${AB_NS}/mapsuite-playstore`)
+    .then(r => r.ok ? r.json() : { value: 0 })
+    .then(d => {
+      const el = document.getElementById("playClickCount");
+      if (el) el.textContent = d.value;
+    })
+    .catch(() => {});
+}
 
-                    <div class="lg:col-span-5 grid grid-cols-2 gap-3">
-                        <button type="button" onclick="openGallery(1)" class="group rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-700 bg-gray-900 shadow-sm hover:shadow-lg transition">
-                            <img data-slide="2" src="slide_02.jpg" alt="Georeferencing GCPs" class="print-img w-full h-56 sm:h-64 object-contain group-hover:scale-[1.02] transition">
-                        </button>
-                        <button type="button" onclick="openGallery(2)" class="group rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-700 bg-gray-900 shadow-sm hover:shadow-lg transition">
-                            <img data-slide="3" src="slide_03.jpg" alt="Swipe Comparison over OSM" class="print-img w-full h-56 sm:h-64 object-contain group-hover:scale-[1.02] transition">
-                        </button>
-                    </div>
-                </div>
-            </section>
+function trackPlayClick() {
+  if (window.goatcounter && window.goatcounter.count) {
+    window.goatcounter.count({
+      path: "mapsuite-playstore",
+      title: "MapSuite Play Store Click",
+      event: true
+    });
+  }
 
-            <!-- Section 3: Voice Navigation & GPS Track Analysis (Slides 04 & 05) -->
-            <section id="sec-gps" class="print-card rounded-3xl bg-white dark:bg-gray-900 border border-gray-200/80 dark:border-gray-800 p-6 sm:p-8 shadow-sm">
-                <div class="grid lg:grid-cols-12 gap-8 items-start">
-                    <div class="lg:col-span-7 space-y-4">
-                        <div class="inline-flex items-center gap-2 text-sky-600 dark:text-sky-400 font-extrabold text-sm">
-                            <span class="w-7 h-7 rounded-lg bg-sky-100 dark:bg-sky-900/50 flex items-center justify-center">3</span>
-                            <span data-i18n="s3Tag">NAVIGATION &amp; GPS TRACKS</span>
-                        </div>
-                        <h3 class="text-xl sm:text-2xl font-extrabold text-gray-900 dark:text-white" data-i18n="s3Title">Voice Navigation (9 Languages) &amp; GPS Track Profiling</h3>
-                        <p class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed" data-i18n="s3Desc">
-                            Navigate routes hands-free with turn-by-turn voice guidance in nine languages and record field GPS trajectories with interactive elevation, speed, and slope charts.
-                        </p>
-                        <ul class="space-y-2.5 text-sm text-gray-700 dark:text-gray-300" id="s3List"></ul>
-                    </div>
+  const key = "ms-play-counted";
+  try { if (localStorage.getItem(key)) return; } catch (e) {}
 
-                    <div class="lg:col-span-5 grid grid-cols-2 gap-3">
-                        <button type="button" onclick="openGallery(3)" class="group rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-700 bg-gray-900 shadow-sm hover:shadow-lg transition">
-                            <img data-slide="4" src="slide_04.jpg" alt="Voice Navigation 9 Languages" class="print-img w-full h-56 sm:h-64 object-contain group-hover:scale-[1.02] transition">
-                        </button>
-                        <button type="button" onclick="openGallery(4)" class="group rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-700 bg-gray-900 shadow-sm hover:shadow-lg transition">
-                            <img data-slide="5" src="slide_05.jpg" alt="GPS Track Elevation Speed Slope" class="print-img w-full h-56 sm:h-64 object-contain group-hover:scale-[1.02] transition">
-                        </button>
-                    </div>
-                </div>
-            </section>
+  fetch(`${AB_BASE}/hit/${AB_NS}/mapsuite-playstore`)
+    .then(r => r.json())
+    .then(d => {
+      const el = document.getElementById("playClickCount");
+      if (el) el.textContent = d.value;
+      try { localStorage.setItem(key, "1"); } catch (e) {}
+    })
+    .catch(() => {});
+}
 
-            <!-- Section 4: Pro DEM Terrain Relief (Slides 06, 07, 08, 09) -->
-            <section id="sec-terrain" class="print-card rounded-3xl bg-white dark:bg-gray-900 border border-gray-200/80 dark:border-gray-800 p-6 sm:p-8 shadow-sm">
-                <div class="space-y-6">
-                    <div class="max-w-3xl space-y-3">
-                        <div class="inline-flex items-center gap-2 text-amber-600 dark:text-amber-400 font-extrabold text-sm">
-                            <span class="w-7 h-7 rounded-lg bg-amber-100 dark:bg-amber-900/50 flex items-center justify-center">4</span>
-                            <span data-i18n="s4Tag">PRO DEM TERRAIN RELIEF</span>
-                        </div>
-                        <h3 class="text-xl sm:text-2xl font-extrabold text-gray-900 dark:text-white" data-i18n="s4Title">Contours, Slope Maps, Aspect Orientation &amp; 3D Hillshade</h3>
-                        <p class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed" data-i18n="s4Desc">
-                            Import Digital Elevation Models (.hgt or .zip) to generate geomorphological terrain layers directly on your device without an internet connection.
-                        </p>
-                    </div>
-
-                    <div class="grid md:grid-cols-2 gap-4 text-sm text-gray-700 dark:text-gray-300" id="s4Grid"></div>
-
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
-                        <button type="button" onclick="openGallery(5)" class="group rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-700 bg-gray-900 shadow-sm hover:shadow-lg transition">
-                            <img data-slide="6" src="slide_06.jpg" alt="Contour Lines" class="print-img w-full h-52 sm:h-60 object-contain group-hover:scale-[1.02] transition">
-                        </button>
-                        <button type="button" onclick="openGallery(6)" class="group rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-700 bg-gray-900 shadow-sm hover:shadow-lg transition">
-                            <img data-slide="7" src="slide_07.jpg" alt="Slope Analysis" class="print-img w-full h-52 sm:h-60 object-contain group-hover:scale-[1.02] transition">
-                        </button>
-                        <button type="button" onclick="openGallery(7)" class="group rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-700 bg-gray-900 shadow-sm hover:shadow-lg transition">
-                            <img data-slide="8" src="slide_08.jpg" alt="Aspect Orientation" class="print-img w-full h-52 sm:h-60 object-contain group-hover:scale-[1.02] transition">
-                        </button>
-                        <button type="button" onclick="openGallery(8)" class="group rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-700 bg-gray-900 shadow-sm hover:shadow-lg transition">
-                            <img data-slide="9" src="slide_09.jpg" alt="3D Hillshade Relief" class="print-img w-full h-52 sm:h-60 object-contain group-hover:scale-[1.02] transition">
-                        </button>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Section 5: Viewshed & Watersheds (Slides 10 & 11) -->
-            <section id="sec-hydro" class="print-card rounded-3xl bg-white dark:bg-gray-900 border border-gray-200/80 dark:border-gray-800 p-6 sm:p-8 shadow-sm">
-                <div class="grid lg:grid-cols-12 gap-8 items-start">
-                    <div class="lg:col-span-7 space-y-4">
-                        <div class="inline-flex items-center gap-2 text-teal-600 dark:text-teal-400 font-extrabold text-sm">
-                            <span class="w-7 h-7 rounded-lg bg-teal-100 dark:bg-teal-900/50 flex items-center justify-center">5</span>
-                            <span data-i18n="s5Tag">VISIBILITY &amp; HYDROLOGY</span>
-                        </div>
-                        <h3 class="text-xl sm:text-2xl font-extrabold text-gray-900 dark:text-white" data-i18n="s5Title">Viewshed Line-of-Sight &amp; Watershed Extraction (KML / GeoJSON)</h3>
-                        <p class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed" data-i18n="s5Desc">
-                            Compute visible vs. obstructed zones from any observer location and delineate drainage basins and stream networks for export into standard GIS vector formats.
-                        </p>
-                        <ul class="space-y-2.5 text-sm text-gray-700 dark:text-gray-300" id="s5List"></ul>
-                    </div>
-
-                    <div class="lg:col-span-5 grid grid-cols-2 gap-3">
-                        <button type="button" onclick="openGallery(9)" class="group rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-700 bg-gray-900 shadow-sm hover:shadow-lg transition">
-                            <img data-slide="10" src="slide_10.jpg" alt="Viewshed Analysis" class="print-img w-full h-56 sm:h-64 object-contain group-hover:scale-[1.02] transition">
-                        </button>
-                        <button type="button" onclick="openGallery(10)" class="group rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-700 bg-gray-900 shadow-sm hover:shadow-lg transition">
-                            <img data-slide="11" src="slide_11.jpg" alt="Watersheds KML & GeoJSON" class="print-img w-full h-56 sm:h-64 object-contain group-hover:scale-[1.02] transition">
-                        </button>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Section 6: Supported Formats & Coordinate Systems -->
-            <section id="sec-formats" class="print-card rounded-3xl bg-white dark:bg-gray-900 border border-gray-200/80 dark:border-gray-800 p-6 sm:p-8 shadow-sm">
-                <div class="inline-flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-extrabold text-sm mb-3">
-                    <span class="w-7 h-7 rounded-lg bg-emerald-100 dark:bg-emerald-900/50 flex items-center justify-center">6</span>
-                    <span data-i18n="s6Tag">REFERENCE</span>
-                </div>
-                <h3 class="text-xl sm:text-2xl font-extrabold text-gray-900 dark:text-white mb-5" data-i18n="s6Title">Supported Formats &amp; Coordinate Systems</h3>
-
-                <div class="overflow-x-auto">
-                    <table class="w-full text-start border-collapse text-sm">
-                        <thead>
-                            <tr class="border-b border-gray-200 dark:border-gray-700 text-xs uppercase text-gray-500 dark:text-gray-400">
-                                <th class="py-3 px-3 text-start" data-i18n="thFormat">Format / Standard</th>
-                                <th class="py-3 px-3 text-start" data-i18n="thDirection">Direction</th>
-                                <th class="py-3 px-3 text-start" data-i18n="thUsage">Usage in MapSuite</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-gray-100 dark:divide-gray-800" id="formatsTableBody"></tbody>
-                    </table>
-                </div>
-            </section>
-
-        </main>
-
-        <!-- ================= Footer ================= -->
-        <footer class="mt-12 pt-6 border-t border-gray-200 dark:border-gray-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-gray-500 dark:text-gray-400">
-            <div>
-                <span class="font-bold text-gray-700 dark:text-gray-200">MapSuite</span> —
-                <a href="index.html" class="text-emerald-600 dark:text-emerald-400 hover:underline font-semibold" data-i18n="footerLanding">Official Landing Page</a>
-                &bull;
-                <a href="https://techvault-dz.github.io/TechVault-DZ/" target="_blank" rel="noopener" class="hover:underline">TechVault DZ</a>
-            </div>
-            <div class="flex items-center gap-4">
-                <a href="mailto:k9.samir76@gmail.com" dir="ltr" class="hover:text-emerald-600">k9.samir76@gmail.com</a>
-                <span>&copy; 2026 TechVault DZ</span>
-            </div>
-        </footer>
-    </div>
-
-    <!-- ================= Fullscreen Screenshot Lightbox ================= -->
-    <div id="galleryModal" class="no-print fixed inset-0 z-[100] hidden bg-black/90 backdrop-blur-sm items-center justify-center p-4" onclick="closeGallery(event)">
-        <div class="relative max-w-4xl w-full" onclick="event.stopPropagation()">
-            <button type="button" onclick="closeGallery()" aria-label="Close" class="absolute -top-12 end-0 w-10 h-10 rounded-full bg-white/15 hover:bg-red-500 text-white flex items-center justify-center transition">
-                <i class="fa-solid fa-times"></i>
-            </button>
-            <div class="relative flex items-center justify-center bg-black rounded-3xl overflow-hidden min-h-[320px]">
-                <button type="button" onclick="stepShot(-1)" aria-label="Previous" class="absolute start-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-black/60 hover:bg-emerald-600 text-white flex items-center justify-center transition">
-                    <i class="fa-solid fa-chevron-left rtl:fa-chevron-right"></i>
-                </button>
-                <img id="galleryImg" src="" alt="MapSuite Screenshot" class="max-h-[82vh] w-auto object-contain">
-                <button type="button" onclick="stepShot(1)" aria-label="Next" class="absolute end-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-black/60 hover:bg-emerald-600 text-white flex items-center justify-center transition">
-                    <i class="fa-solid fa-chevron-right rtl:fa-chevron-left"></i>
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <script>
-        const DEFAULT_SLIDES = Array.from({ length: 12 }, (_, i) => `slide_${String(i + 1).padStart(2, "0")}.jpg`);
-        const SCREENSHOTS_BY_LANG = {
-            en: DEFAULT_SLIDES,
-            ar: Array.from({ length: 12 }, (_, i) => `ar/slide_${String(i + 1).padStart(2, "0")}.jpg`),
-            fr: Array.from({ length: 12 }, (_, i) => `fr/slide_${String(i + 1).padStart(2, "0")}.jpg`)
-        };
-
-        const I18N = {
-            en: {
-                backHome: "Home",
-                docTitle: "MapSuite User Guide",
-                docSub: "Official Field Manual — Offline GIS, Georeferencing & Terrain",
-                savePdf: "Save as PDF",
-                versionBadge: "Official Google Play Edition Guide",
-                heroHeading: "Complete Field Guide to ",
-                heroHighlight: "MapSuite",
-                heroIntro: "Learn how to georeference scanned paper maps to GeoTIFF, compare layers over OpenStreetMap, navigate with voice guidance in 9 languages, analyze GPS track profiles, and run advanced DEM terrain & hydrological analyses offline on Android.",
-                printDownloadBtn: "Print / Save Guide as PDF",
-                getAppBtn: "Get MapSuite on Google Play",
-                tocTitle: "Quick Navigation",
-                toc1: "1. Interface & Pro Trial",
-                toc2: "2. Georeferencing & OSM Swipe",
-                toc3: "3. Voice Navigation & GPS",
-                toc4: "4. DEM Terrain Relief",
-                toc5: "5. Viewshed & Watersheds",
-                toc6: "6. Supported Formats",
-
-                s1Tag: "GETTING STARTED",
-                s1Title: "Offline Architecture, Privacy & 5-Day Free Pro Trial",
-                s1Desc: "MapSuite works immediately upon installation without requiring account registration, internet login, or cloud uploads. All your maps, GPS tracks, ground control points, and elevation models stay locally on your phone.",
-                s1Items: [
-                    "No Account & Zero Ads: Open the app and start working immediately with full local privacy.",
-                    "5-Day Free Pro Trial: Test all Pro terrain analysis tools (contours, slope, aspect, hillshade, viewshed, watersheds) free for 5 days before reverting to the core free tier.",
-                    "Local File Control: All imported images, DEM files, and exported GeoTIFF, KML, and GeoJSON datasets remain stored directly on your device."
-                ],
-
-                s2Tag: "GEOREFERENCING (GEOTIFF)",
-                s2Title: "Georeferencing Scanned Maps & Swipe Comparison over OpenStreetMap",
-                s2Desc: "Calibrate scanned paper maps, topographic sheets, or aerial images to real-world WGS 84 or UTM coordinates using Ground Control Points (GCPs), verify accuracy via RMSE, and export standard GeoTIFF files.",
-                s2Steps: [
-                    "Import a scanned paper map or image file from your device storage.",
-                    "Select the target coordinate system: WGS 84 (Latitude/Longitude) or UTM zone.",
-                    "Place Ground Control Points (GCPs) by matching map features to known coordinates or picking points directly on the reference map.",
-                    "Inspect the calculated RMSE (Root Mean Square Error) to verify alignment precision, crop borders if needed, and export as GeoTIFF.",
-                    "Use the interactive Swipe tool to compare your georeferenced map directly over OpenStreetMap."
-                ],
-
-                s3Tag: "NAVIGATION & GPS TRACKS",
-                s3Title: "Voice Navigation (9 Languages) & GPS Track Profiling",
-                s3Desc: "Navigate routes hands-free with turn-by-turn voice guidance in nine languages and record field GPS trajectories with interactive elevation, speed, and slope charts.",
-                s3Items: [
-                    "Turn-by-Turn Voice Guidance: Supports 9 spoken languages for clear audio instructions during field navigation.",
-                    "Precision GPS Track Recording: Record routes, distance, elapsed time, and waypoints in the field.",
-                    "Interactive Track Profiles: Analyze detailed elevation, speed, and terrain slope charts for any recorded trajectory."
-                ],
-
-                s4Tag: "PRO DEM TERRAIN RELIEF",
-                s4Title: "Contours, Slope Maps, Aspect Orientation & 3D Hillshade",
-                s4Desc: "Import Digital Elevation Models (.hgt or .zip) to generate geomorphological terrain layers directly on your device without an internet connection.",
-                s4Cards: [
-                    { title: "Contour Lines", desc: "Automatically generate elevation contour isolines at custom vertical intervals for any DEM region." },
-                    { title: "Slope Maps", desc: "Visualize terrain steepness and gradient angles across hills, valleys, and engineering sites." },
-                    { title: "Aspect Orientation", desc: "Explore compass slope direction (North, South, East, West) across mountain faces." },
-                    { title: "3D-Style Hillshade", desc: "Render shaded topographic relief for clear visual interpretation of landforms." }
-                ],
-
-                s5Tag: "VISIBILITY & HYDROLOGY",
-                s5Title: "Viewshed Line-of-Sight & Watershed Extraction (KML / GeoJSON)",
-                s5Desc: "Compute visible vs. obstructed zones from any observer location and delineate drainage basins and stream networks for export into standard GIS vector formats.",
-                s5Items: [
-                    "Viewshed Line-of-Sight Analysis: Select an observer point and height to calculate visible and hidden terrain zones accurately.",
-                    "Watershed & Stream Delineation: Automatically extract drainage basins and hydrological stream networks from DEM data.",
-                    "KML & GeoJSON Export: Export extracted watersheds and streams directly to KML and GeoJSON for QGIS, ArcGIS, or Google Earth."
-                ],
-
-                s6Tag: "REFERENCE",
-                s6Title: "Supported Formats & Coordinate Systems",
-                thFormat: "Format / Standard",
-                thDirection: "Direction",
-                thUsage: "Usage in MapSuite",
-                formats: [
-                    ["GeoTIFF (.tif)", "Import / Export", "Georeferenced raster maps & calibrated output compatible with QGIS and ArcGIS"],
-                    ["DEM (.hgt / .zip)", "Import", "Digital Elevation Models for contours, slope, aspect, hillshade, viewshed & watersheds"],
-                    ["KML & GeoJSON", "Export", "Vector export of extracted drainage basins, stream networks & spatial features"],
-                    ["GPS Tracks", "Record & Analyze", "Field route logging with elevation, speed, and slope profile analytics"],
-                    ["WGS 84 & UTM", "Coordinate Systems", "Full datum & projection support for GCP georeferencing and field coordinates"]
-                ],
-                footerLanding: "Official Landing Page"
-            },
-            ar: {
-                backHome: "الرئيسية",
-                docTitle: "دليل استخدام MapSuite",
-                docSub: "الدليل الميداني الرسمي — نظم المعلومات الجغرافية، الإرجاع الجغرافي وتحليل التضاريس",
-                savePdf: "حفظ كـ PDF",
-                versionBadge: "الدليل الرسمي لنسخة Google Play",
-                heroHeading: "الدليل الشامل لاستخدام ",
-                heroHighlight: "MapSuite",
-                heroIntro: "تعرّف على كيفية ربط الخرائط الورقية جغرافياً بصيغة GeoTIFF، ومقارنتها بالسحب فوق OpenStreetMap، والملاحة الصوتية بـ 9 لغات، وتحليل مخططات مسارات GPS، وتشغيل أدوات تحليل التضاريس والهيدرولوجيا من ملفات DEM دون إنترنت.",
-                printDownloadBtn: "طباعة / حفظ الدليل بصيغة PDF",
-                getAppBtn: "تحميل MapSuite من Google Play",
-                tocTitle: "فهرس الأقسام",
-                toc1: "1. الواجهة والتجربة المجانية",
-                toc2: "2. الإرجاع الجغرافي والمقارنة",
-                toc3: "3. الملاحة الصوتية ومسارات GPS",
-                toc4: "4. تحليل التضاريس (DEM)",
-                toc5: "5. مجال الرؤية وأحواض التصريف",
-                toc6: "6. الصيغ المدعومة",
-
-                s1Tag: "البداية والخصوصية",
-                s1Title: "العمل دون إنترنت، الخصوصية، وتجربة Pro المجانية لمدة 5 أيام",
-                s1Desc: "يعمل تطبيق MapSuite فور تثبيته دون الحاجة إلى إنشاء حساب أو تسجيل دخول أو رفع أي بيانات إلى السحابة؛ تبقى جميع خرائطك ومساراتك ونقاط التحكم وملفات الارتفاعات محفوظة محلياً على هاتفك فقط.",
-                s1Items: [
-                    "بدون حساب وبدون إعلانات: افتح التطبيق وابدأ العمل الميداني فوراً بخصوصية تامة.",
-                    "تجربة Pro مجانية لمدة 5 أيام: اختبر جميع أدوات تحليل التضاريس المتقدمة (الكنتور، الميل، الاتجاه، التظليل، مجال الرؤية، وأحواض التصريف) مجاناً لمدة 5 أيام.",
-                    "ملفاتك على هاتفك: تبقى جميع الصور المستوردة وملفات DEM والمخرجات بصيغ GeoTIFF وKML وGeoJSON محفوظة محلياً على جهازك."
-                ],
-
-                s2Tag: "الإرجاع الجغرافي (GEOTIFF)",
-                s2Title: "ربط الخرائط الورقية جغرافياً والمقارنة بالسحب فوق OpenStreetMap",
-                s2Desc: "طابق الخرائط الورقية والممسوحة ضوئياً أو الصور الجوية مع إحداثيات WGS 84 أو UTM عبر نقاط التحكم الأرضية (GCPs)، وتحقق من الدقة عبر مؤشر RMSE قبل التصدير بصيغة GeoTIFF.",
-                s2Steps: [
-                    "استورد صورة الخريطة الورقية الممسوحة ضوئياً من ذاكرة الهاتف.",
-                    "اختر نظام الإحداثيات المطلوب: WGS 84 (خطوط الطول والعرض) أو نظام UTM.",
-                    "أضف نقاط التحكم الأرضية (GCPs) بإدخال الإحداثيات أو التقاط النقاط المطابقة مباشرة من الخريطة المرجعية.",
-                    "راقب قيمة خطأ الدقة (RMSE) للتأكد من جودة التطابق، وقصّ الحواف الزائدة عند الحاجة ثم صدّر الملف بصيغة GeoTIFF.",
-                    "استخدم أداة السحب التفاعلي (Swipe) لمقارنة خريطتك المرجعة مباشرة فوق خرائط OpenStreetMap."
-                ],
-
-                s3Tag: "الملاحة ومسارات GPS",
-                s3Title: "الملاحة الصوتية (9 لغات) وتحليل مخططات مسارات GPS",
-                s3Desc: "تنقّل في مساراتك بإرشاد صوتي متعدد اللغات، وسجّل مسارات GPS دقيقة مع رسوم بيانية تفصيلية للارتفاع والسرعة والانحدار.",
-                s3Items: [
-                    "توجيه صوتي بـ 9 لغات: إرشاد صوتي واضح خطوة بخطوة لتسهيل التنقل الميداني.",
-                    "تسجيل مسارات GPS بدقة: حفظ المسار، المسافة المقطوعة، الزمن، والنقاط المرجعية في الميدان.",
-                    "مخططات تحليل المسار: استعراض منحنيات الارتفاع، السرعة، ونسبة الانحدار لكل مسار مسجّل."
-                ],
-
-                s4Tag: "تحليل التضاريس (PRO DEM)",
-                s4Title: "خطوط الكنتور، خرائط الميل والاتجاه، والتظليل الطوبوغرافي ثلاثي الأبعاد",
-                s4Desc: "استورد ملفات الارتفاعات الرقمية (.hgt أو .zip) لتوليد طبقات تحليل التضاريس الجيومورفولوجية مباشرة على هاتفك دون اتصال بالإنترنت.",
-                s4Cards: [
-                    { title: "خطوط الكنتور (Contours)", desc: "توليد خطوط تساوي الارتفاع تلقائياً لأي منطقة مع إمكانية تحديد الفاصل الكنتوري." },
-                    { title: "خرائط الميل (Slope)", desc: "استعراض درجة انحدار التضاريس وميل السفوح والمنحدرات بالألوان." },
-                    { title: "خرائط الاتجاه (Aspect)", desc: "اكتشاف اتجاهات المنحدرات الجغرافية (شمال، جنوب، شرق، غرب) بدقة." },
-                    { title: "التظليل الطوبوغرافي (Hillshade)", desc: "مشاهدة التضاريس بتظليل واضح وشبيه بثلاثي الأبعاد لتسهيل قراءة البنية الطبوغرافية." }
-                ],
-
-                s5Tag: "الرؤية والهيدرولوجيا",
-                s5Title: "تحليل مجال الرؤية (Viewshed) واستخراج أحواض التصريف (KML / GeoJSON)",
-                s5Desc: "احسب المناطق المرئية والمحجوبة انطلاقاً من أي نقطة رصد، واستخرج أحواض التصريف والمجاري المائية لتصديرها بصيغ نظم المعلومات الجغرافية القياسية.",
-                s5Items: [
-                    "تحليل مجال الرؤية (Viewshed): تحديد نقطة الرصد وارتفاعها لحساب المناطق المرئية والمحجوبة بدقة.",
-                    "استخراج أحواض التصريف والمجاري المائية: تحديد حدود الأحواض المائية وشبكات الجريان السطحي من بيانات DEM.",
-                    "التصدير بصيغتي KML وGeoJSON: تصدير الأحواض والمجاري المائية المستخرجة لفتحها مباشرة في QGIS أو ArcGIS أو Google Earth."
-                ],
-
-                s6Tag: "مرجع الصيغ",
-                s6Title: "الصيغ وأنظمة الإحداثيات المدعومة",
-                thFormat: "الصيغة / النظام",
-                thDirection: "العملية",
-                thUsage: "الاستخدام داخل MapSuite",
-                formats: [
-                    ["GeoTIFF (.tif)", "استيراد / تصدير", "الخرائط المرجعة جغرافياً والمخرجات المتوافقة مع QGIS وArcGIS"],
-                    ["DEM (.hgt / .zip)", "استيراد", "نماذج الارتفاعات الرقمية لتوليد الكنتور، الميل، الاتجاه، التظليل، مجال الرؤية والأحواض"],
-                    ["KML & GeoJSON", "تصدير", "تصدير أحواض التصريف والمجاري المائية المستخرجة بصيغ شعاعية قياسية"],
-                    ["مسارات GPS", "تسجيل وتحليل", "حفظ المسارات الميدانية وعرض مخططات الارتفاع والسرعة والانحدار"],
-                    ["WGS 84 & UTM", "أنظمة إحداثيات", "دعم كامل للإحداثيات الجغرافية والإسقاط المتري في الإرجاع الجغرافي والملاحة"]
-                ],
-                footerLanding: "صفحة التطبيق الرئيسية"
-            },
-            fr: {
-                backHome: "Accueil",
-                docTitle: "Guide d'utilisation MapSuite",
-                docSub: "Manuel de terrain officiel — SIG Hors Ligne, Géoréférencement & Relief",
-                savePdf: "Enregistrer en PDF",
-                versionBadge: "Guide officiel — Édition Google Play",
-                heroHeading: "Guide complet de ",
-                heroHighlight: "MapSuite",
-                heroIntro: "Découvrez comment géoréférencer vos cartes scannées en GeoTIFF, comparer vos couches par balayage sur OpenStreetMap, naviguer avec guidage vocal en 9 langues, analyser vos traces GPS et exécuter des analyses de relief MNT hors ligne sur Android.",
-                printDownloadBtn: "Imprimer / Enregistrer en PDF",
-                getAppBtn: "Télécharger MapSuite sur Google Play",
-                tocTitle: "Navigation rapide",
-                toc1: "1. Interface & Essai Pro",
-                toc2: "2. Géoréférencement & Balayage OSM",
-                toc3: "3. Guidage Vocal & GPS",
-                toc4: "4. Relief & Analyse MNT",
-                toc5: "5. Champ de vision & Bassins versants",
-                toc6: "6. Formats supportés",
-
-                s1Tag: "PRISE EN MAIN",
-                s1Title: "Architecture Hors Ligne, Confidentialité & Essai Pro gratuit de 5 jours",
-                s1Desc: "MapSuite fonctionne immédiatement après l'installation sans création de compte ni transfert vers le cloud. Toutes vos cartes, traces GPS, points de contrôle et fichiers MNT restent stockés localement sur votre téléphone.",
-                s1Items: [
-                    "Sans compte et sans publicité : ouvrez l'application et travaillez sur le terrain en toute confidentialité.",
-                    "Essai Pro gratuit de 5 jours : testez gratuitement tous les outils avancés d'analyse de terrain (courbes de niveau, pente, exposition, ombrage, champ de vision, bassins versants) pendant 5 jours.",
-                    "Fichiers stockés localement : toutes vos images, modèles MNT et exports GeoTIFF, KML et GeoJSON restent sur votre appareil."
-                ],
-
-                s2Tag: "GÉORÉFÉRENCEMENT (GEOTIFF)",
-                s2Title: "Géoréférencement de cartes scannées & Balayage sur OpenStreetMap",
-                s2Desc: "Calez vos cartes papier scannées ou images aériennes sur les systèmes WGS 84 ou UTM à l'aide de points de contrôle (GCPs), contrôlez l'erreur RMSE et exportez en GeoTIFF.",
-                s2Steps: [
-                    "Importez une carte scannée ou une image depuis la mémoire de votre téléphone.",
-                    "Sélectionnez le système de coordonnées cible : WGS 84 ou zone UTM.",
-                    "Placez des points de contrôle (GCPs) en associant des repères de l'image à leurs coordonnées ou directement sur la carte de référence.",
-                    "Vérifiez l'erreur quadratique moyenne (RMSE), recadrez si nécessaire et exportez en GeoTIFF.",
-                    "Utilisez l'outil de balayage (Swipe) pour comparer votre carte calée directement sur OpenStreetMap."
-                ],
-
-                s3Tag: "NAVIGATION & TRACES GPS",
-                s3Title: "Guidage vocal (9 langues) & Profils de traces GPS",
-                s3Desc: "Suivez vos itinéraires avec guidage vocal en 9 langues et enregistrez vos traces GPS avec graphiques détaillés d'altitude, de vitesse et de pente.",
-                s3Items: [
-                    "Guidage vocal en 9 langues : instructions vocales claires étape par étape sur le terrain.",
-                    "Enregistrement GPS précis : sauvegarde des parcours, distances, durées et points de repère.",
-                    "Profils détaillés : analyse interactive de l'altitude, de la vitesse et de l'inclinaison."
-                ],
-
-                s4Tag: "ANALYSE DU RELIEF (PRO MNT)",
-                s4Title: "Courbes de niveau, Pente, Exposition & Relief ombré 3D",
-                s4Desc: "Importez des modèles numériques de terrain (.hgt ou .zip) pour générer des couches géomorphologiques directement sur votre appareil sans connexion Internet.",
-                s4Cards: [
-                    { title: "Courbes de niveau", desc: "Génération automatique d'isolignes d'altitude selon l'équidistance choisie." },
-                    { title: "Cartes des pentes", desc: "Visualisation de l'inclinaison du terrain et de la déclivité des versants." },
-                    { title: "Cartes d'exposition", desc: "Exploration de l'orientation géographique des versants (Nord, Sud, Est, Ouest)." },
-                    { title: "Relief ombré (Hillshade)", desc: "Rendu ombré de type 3D pour une lecture claire de la topographie." }
-                ],
-
-                s5Tag: "VISIBILITÉ & HYDROLOGIE",
-                s5Title: "Analyse du champ de vision (Viewshed) & Bassins versants (KML / GeoJSON)",
-                s5Desc: "Calculez les zones visibles et masquées depuis un point d'observation et extrayez les bassins versants et cours d'eau vers des formats vectoriels SIG standard.",
-                s5Items: [
-                    "Champ de vision (Viewshed) : calcul précis des zones visibles et masquées depuis une position et hauteur d'observateur.",
-                    "Bassins versants & Cours d'eau : extraction automatique des bassins de drainage et du réseau hydrographique.",
-                    "Export KML & GeoJSON : exportation directe des bassins et cours d'eau pour QGIS, ArcGIS ou Google Earth."
-                ],
-
-                s6Tag: "RÉFÉRENCE",
-                s6Title: "Formats & Systèmes de Coordonnées Supportés",
-                thFormat: "Format / Norme",
-                thDirection: "Action",
-                thUsage: "Utilisation dans MapSuite",
-                formats: [
-                    ["GeoTIFF (.tif)", "Import / Export", "Rasters géoréférencés compatibles avec QGIS et ArcGIS"],
-                    ["MNT (.hgt / .zip)", "Import", "Modèles numériques de terrain pour courbes, pente, ombrage, visibilité et hydrologie"],
-                    ["KML & GeoJSON", "Export", "Exportation vectorielle des bassins versants et cours d'eau extraits"],
-                    ["Traces GPS", "Enregistrement & Analyse", "Suivi d'itinéraires avec profils d'altitude, vitesse et pente"],
-                    ["WGS 84 & UTM", "Systèmes géodésiques", "Prise en charge complète pour le géoréférencement GCP et le GPS"]
-                ],
-                footerLanding: "Page d'accueil officielle"
-            }
-        };
-
-        let currentLang = "en";
-        let currentShot = 0;
-
-        function detectLang() {
-            try {
-                const saved = localStorage.getItem("mapsuite_lang");
-                if (saved && I18N[saved]) return saved;
-            } catch (e) {}
-            const nav = String(navigator.language || "en").toLowerCase().slice(0, 2);
-            return I18N[nav] ? nav : "en";
-        }
-
-        function updateScreenshots(lang) {
-            const slides = SCREENSHOTS_BY_LANG[lang] || DEFAULT_SLIDES;
-            document.querySelectorAll("img[data-slide]").forEach(img => {
-                const idx = parseInt(img.getAttribute("data-slide"), 10) - 1;
-                if (idx >= 0 && idx < slides.length) {
-                    const fallback = DEFAULT_SLIDES[idx];
-                    img.onerror = function() {
-                        this.onerror = null;
-                        this.src = fallback;
-                    };
-                    img.src = slides[idx];
-                }
-            });
-        }
-
-        function setLanguage(lang) {
-            if (!I18N[lang]) lang = "en";
-            currentLang = lang;
-            try { localStorage.setItem("mapsuite_lang", lang); } catch (e) {}
-
-            const html = document.getElementById("htmlRoot");
-            html.lang = lang;
-            html.dir = lang === "ar" ? "rtl" : "ltr";
-
-            ["en", "ar", "fr"].forEach(code => {
-                const btn = document.getElementById("btn-" + code);
-                if (btn) {
-                    btn.className = code === lang
-                        ? "px-2 sm:px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-bold transition bg-emerald-600 text-white"
-                        : "px-2 sm:px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-bold transition text-gray-700 dark:text-gray-300";
-                }
-            });
-
-            const dict = I18N[lang];
-            document.querySelectorAll("[data-i18n]").forEach(el => {
-                const key = el.getAttribute("data-i18n");
-                if (dict[key]) el.textContent = dict[key];
-            });
-
-            // Section 1 bullets
-            document.getElementById("s1List").innerHTML = dict.s1Items.map(item => `
-                <li class="flex items-start gap-2.5">
-                    <i class="fa-solid fa-circle-check text-emerald-500 mt-1 flex-shrink-0"></i>
-                    <span>${item}</span>
-                </li>`).join("");
-
-            // Section 2 steps
-            document.getElementById("s2List").innerHTML = dict.s2Steps.map(step => `<li class="leading-relaxed">${step}</li>`).join("");
-
-            // Section 3 bullets
-            document.getElementById("s3List").innerHTML = dict.s3Items.map(item => `
-                <li class="flex items-start gap-2.5">
-                    <i class="fa-solid fa-circle-check text-sky-500 mt-1 flex-shrink-0"></i>
-                    <span>${item}</span>
-                </li>`).join("");
-
-            // Section 4 cards
-            document.getElementById("s4Grid").innerHTML = dict.s4Cards.map(c => `
-                <div class="rounded-2xl bg-gray-50 dark:bg-gray-800/70 border border-gray-100 dark:border-gray-700/70 p-4">
-                    <h4 class="font-bold text-gray-900 dark:text-white mb-1">${c.title}</h4>
-                    <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-300 leading-relaxed">${c.desc}</p>
-                </div>`).join("");
-
-            // Section 5 bullets
-            document.getElementById("s5List").innerHTML = dict.s5Items.map(item => `
-                <li class="flex items-start gap-2.5">
-                    <i class="fa-solid fa-circle-check text-teal-500 mt-1 flex-shrink-0"></i>
-                    <span>${item}</span>
-                </li>`).join("");
-
-            // Section 6 formats table
-            document.getElementById("formatsTableBody").innerHTML = dict.formats.map(row => `
-                <tr>
-                    <td class="py-3 px-3 font-mono font-bold text-emerald-700 dark:text-emerald-400 whitespace-nowrap">${row[0]}</td>
-                    <td class="py-3 px-3 font-semibold text-gray-700 dark:text-gray-200 whitespace-nowrap">${row[1]}</td>
-                    <td class="py-3 px-3 text-gray-600 dark:text-gray-300">${row[2]}</td>
-                </tr>`).join("");
-
-            updateScreenshots(lang);
-        }
-
-        function saveAsPdf() {
-            window.print();
-        }
-
-        function toggleTheme() {
-            const html = document.documentElement;
-            const icon = document.getElementById("themeIcon");
-            const isDark = html.classList.toggle("dark");
-            if (icon) icon.className = isDark ? "fa-solid fa-sun text-xs sm:text-sm text-yellow-400" : "fa-solid fa-moon text-xs sm:text-sm text-gray-600";
-            try { localStorage.setItem("mapsuite_theme", isDark ? "dark" : "light"); } catch (e) {}
-        }
-
-        (function initTheme() {
-            let saved = null;
-            try { saved = localStorage.getItem("mapsuite_theme"); } catch (e) {}
-            if (saved === "dark" || (!saved && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
-                document.documentElement.classList.add("dark");
-                const icon = document.getElementById("themeIcon");
-                if (icon) icon.className = "fa-solid fa-sun text-xs sm:text-sm text-yellow-400";
-            }
-        })();
-
-        function openGallery(idx) {
-            const slides = SCREENSHOTS_BY_LANG[currentLang] || DEFAULT_SLIDES;
-            currentShot = (idx + slides.length) % slides.length;
-            const img = document.getElementById("galleryImg");
-            img.onerror = function() {
-                this.onerror = null;
-                this.src = DEFAULT_SLIDES[currentShot];
-            };
-            img.src = slides[currentShot];
-            const modal = document.getElementById("galleryModal");
-            modal.classList.remove("hidden");
-            modal.classList.add("flex");
-        }
-
-        function stepShot(delta) { openGallery(currentShot + delta); }
-
-        function closeGallery(e) {
-            if (e && e.target.id !== "galleryModal") return;
-            const modal = document.getElementById("galleryModal");
-            modal.classList.add("hidden");
-            modal.classList.remove("flex");
-        }
-
-        document.addEventListener("keydown", e => {
-            if (e.key === "Escape") closeGallery();
-            if (e.key === "ArrowLeft") stepShot(document.documentElement.dir === "rtl" ? 1 : -1);
-            if (e.key === "ArrowRight") stepShot(document.documentElement.dir === "rtl" ? -1 : 1);
-        });
-
-        setLanguage(detectLang());
-    </script>
+setLanguage(detectLang());
+loadAnalyticsCounts();
+</script>
 </body>
 </html>
-
