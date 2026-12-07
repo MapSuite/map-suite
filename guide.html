@@ -284,7 +284,7 @@ const FEATURES = [
     en: ["GPS track recording & replay (Pro)", "Record a track, save it as GPX, or open a GPX and play it back up to x60 with the elevation/speed chart animated."],
     ar: ["تسجيل مسار GPS وإعادة تشغيله (Pro)", "سجّل مساراً واحفظه بصيغة GPX، أو افتح ملف GPX وشغّله بسرعة تصل إلى x60 مع تحريك مخطط الارتفاع والسرعة."],
     fr: ["Enregistrement et lecture de trace GPS (Pro)", "Enregistrez une trace, sauvegardez-la en GPX, ou ouvrez un GPX et lisez-le jusqu'à x60 avec le graphique altitude/vitesse animé."],
-    s: [5, 6],
+    s: [5],
     x: { en: [], ar: [], fr: [] }
   },
   {
@@ -304,7 +304,7 @@ const FEATURES = [
     en: ["Contours, profile & slope (Pro)", "Import SRTM .hgt or Copernicus GeoTIFF tiles, draw contours for the view or a box, plot a profile along a path, and color the slope."],
     ar: ["خطوط الكنتور، المقطع والانحدار (Pro)", "استورد ملفات SRTM .hgt أو Copernicus GeoTIFF، ارسم خطوط الكنتور للمنطقة الظاهرة أو لمربع، ارسم مقطع الارتفاع على أي مسار، ولوّن خريطة الانحدار."],
     fr: ["Courbes de niveau, profil et pente (Pro)", "Importez des dalles SRTM .hgt ou GeoTIFF Copernicus, tracez les courbes de niveau, générez un profil le long d'un chemin et colorez la pente."],
-    s: [7, 8, 9],
+    s: [6, 7, 8, 9],
     x: {
       en: [
         "<strong>Contours & Elevation Profiles:</strong> Draw contour lines for the visible or boxed area and plot elevation profiles along any picked path.",
@@ -373,7 +373,7 @@ const CAPS = {
     cap3: "Swipe comparison over OpenStreetMap",
     cap4: "Voice navigation & routing",
     cap5: "GPS track recording bar",
-    cap6: "GPX track playback & elevation chart",
+    cap6: "Contour lines (Contours)",
     cap7: "Slope map (gentle to steep)",
     cap8: "Aspect direction map",
     cap9: "3D topographic hillshade relief",
@@ -387,7 +387,7 @@ const CAPS = {
     cap3: "المقارنة بالسحب فوق OpenStreetMap",
     cap4: "الملاحة الصوتية وتحديد المسار",
     cap5: "شريط تسجيل مسار GPS",
-    cap6: "تشغيل مسار GPX ومخطط الارتفاع",
+    cap6: "خطوط الكنتور (Contours)",
     cap7: "خريطة الميل (Slope)",
     cap8: "خرائط الاتجاه (Aspect)",
     cap9: "التظليل الطوبوغرافي ثلاثي الأبعاد",
@@ -401,7 +401,7 @@ const CAPS = {
     cap3: "Comparaison par balayage sur OpenStreetMap",
     cap4: "Navigation vocale et itinéraires",
     cap5: "Barre d'enregistrement de trace GPS",
-    cap6: "Lecture GPX et profil d'altitude",
+    cap6: "Courbes de niveau (Contours)",
     cap7: "Carte de pente (Slope)",
     cap8: "Carte d'exposition (Aspect)",
     cap9: "Relief ombré topographique 3D",
@@ -422,7 +422,7 @@ function renderFeatures(lang){
   document.getElementById("featList").innerHTML=FEATURES.map((f,i)=>{
     const pro=/\(Pro\)/.test(f[lang][0]),t=strip(f[lang][0]);
     const pts=f.x[lang].length?`<ul class="pts">${f.x[lang].map(h=>`<li>${h}</li>`).join("")}</ul>`:"";
-    const imgs=f.s.map(n=>{const p=String(n).padStart(2,"0");return fig((lang==="en"?"":lang+"/")+`slide_${p}.jpg`,caps["cap"+n],`slide_${p}.jpg`)}).join("")+fig(`${lang}/${f.id}.jpg`,"",`en/${f.id}.jpg`);
+    const extras=f.id==="3d"?["3d","lidar"]:[f.id];const imgs=f.s.map(n=>{const p=String(n).padStart(2,"0");return fig((lang==="en"?"":lang+"/")+`slide_${p}.jpg`,caps["cap"+n],`slide_${p}.jpg`)}).join("")+extras.map(name=>fig(`${lang}/${name}.jpg`,"",`en/${name}.jpg`)).join("");
     const yt=(FEAT_VIDEO_IDS[f.id]||{})[lang];
     const vidBlock=yt?`<div class="lbl">${L[1]}</div><div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${yt}?rel=0" title="${t}" allowfullscreen></iframe></div>`:`<div class="vid-wrap" style="display:none"><div class="lbl">${L[1]}</div><div class="vid"><video controls preload="metadata" playsinline src="videos/${lang}/${f.id}.mp4" onloadeddata="this.closest('.vid-wrap').style.display='block'"></video></div></div>`;
     return `<article class="feat" id="f-${f.id}"><div class="num">${i+1}</div><div class="body"><h3>${t}</h3>${pro?'<span class="pro">PRO</span>':""}<p>${f[lang][1]}</p>${pts}<div class="lbl">${L[0]}</div><div class="shots">${imgs}</div>${vidBlock}</div></article>`}).join("");
