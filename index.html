@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MapSuite — Offline GIS, Georeferencing (GeoTIFF), Survey Import &amp; Terrain Analysis</title>
-    <meta name="description" content="MapSuite is an all-in-one offline Android GIS and GPS navigation app: georeference paper maps to GeoTIFF, import survey points (CSV, Leica GSI, Sokkia/Topcon SDR) with automatic projection detection, and run DEM terrain analysis (contours, slope, hillshade, viewshed, watersheds) with KML &amp; GeoJSON export.">
-    <meta name="keywords" content="MapSuite, Offline GIS Android, Georeferencing GeoTIFF, Leica GSI import, Topcon SDR import, UTM, total station, MBTiles, DEM Terrain Analysis, Contour Lines, Viewshed, Hillshade, Watershed KML GeoJSON, GPS Voice Navigation, نظم المعلومات الجغرافية, SIG hors ligne">
+    <title>MapSuite — Offline GIS, Georeferencing (GeoTIFF), 3D LiDAR &amp; Terrain Analysis</title>
+    <meta name="description" content="MapSuite is an all-in-one offline Android GIS and GPS navigation app: georeference paper maps to GeoTIFF, import survey points (CSV, Leica GSI, Sokkia/Topcon SDR), explore 3D terrain &amp; LiDAR (.las) point clouds, and run DEM analysis (contours, slope, hillshade, viewshed, watersheds) with KML &amp; GeoJSON export.">
+    <meta name="keywords" content="MapSuite, Offline GIS Android, Georeferencing GeoTIFF, 3D Terrain Android, LiDAR LAS viewer, Leica GSI import, Topcon SDR import, UTM, total station, MBTiles, DEM Terrain Analysis, Contour Lines, Viewshed, Hillshade, Watershed KML GeoJSON, GPS Voice Navigation, نظم المعلومات الجغرافية, SIG hors ligne">
     <meta name="robots" content="index, follow">
     <meta name="theme-color" content="#059669">
     <link rel="canonical" href="https://mapsuite.github.io/map-suite/">
@@ -14,8 +14,8 @@
     <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="MapSuite by TechVault DZ">
-    <meta property="og:title" content="MapSuite — Offline GIS, Georeferencing &amp; Terrain Analysis">
-    <meta property="og:description" content="No account • No ads • 100% offline-first. Georeference maps to GeoTIFF, import survey points (CSV, GSI, SDR), navigate with voice guidance and analyze DEM terrain on Android.">
+    <meta property="og:title" content="MapSuite — Offline GIS, Georeferencing, 3D LiDAR &amp; Terrain Analysis">
+    <meta property="og:description" content="No account • No ads • 100% offline-first. Georeference maps to GeoTIFF, import survey points (CSV, GSI, SDR), view 3D terrain &amp; LiDAR (.las), navigate with voice guidance and analyze DEM terrain on Android.">
     <meta property="og:url" content="https://mapsuite.github.io/map-suite/">
     <meta property="og:image" content="https://techvault-dz.github.io/TechVault-DZ/map.png">
     <meta name="twitter:card" content="summary_large_image">
@@ -41,7 +41,7 @@
         "url": "https://techvault-dz.github.io/TechVault-DZ/"
       },
       "inLanguage": ["en", "ar", "fr"],
-      "description": "Offline GIS for Android: georeferencing to GeoTIFF, survey points import (CSV, Leica GSI, Sokkia/Topcon SDR) with automatic projection detection, DEM terrain analysis and GPS navigation."
+      "description": "Offline GIS for Android: georeferencing to GeoTIFF, survey points import (CSV, Leica GSI, Sokkia/Topcon SDR), 3D terrain & LiDAR (.las) viewer, DEM terrain analysis and GPS navigation."
     }
     </script>
 
@@ -182,6 +182,7 @@
                     <span class="px-3.5 py-1.5 rounded-xl bg-gray-100 dark:bg-gray-800 font-mono text-xs sm:text-sm font-bold text-sky-700 dark:text-sky-400">KML</span>
                     <span class="px-3.5 py-1.5 rounded-xl bg-gray-100 dark:bg-gray-800 font-mono text-xs sm:text-sm font-bold text-indigo-700 dark:text-indigo-400">GeoJSON</span>
                     <span class="px-3.5 py-1.5 rounded-xl bg-gray-100 dark:bg-gray-800 font-mono text-xs sm:text-sm font-bold text-amber-700 dark:text-amber-400">DEM (.hgt / .zip / GeoTIFF)</span>
+                    <span class="px-3.5 py-1.5 rounded-xl bg-gray-100 dark:bg-gray-800 font-mono text-xs sm:text-sm font-bold text-purple-700 dark:text-purple-400">LiDAR (.las)</span>
                     <span class="px-3.5 py-1.5 rounded-xl bg-gray-100 dark:bg-gray-800 font-mono text-xs sm:text-sm font-bold text-rose-700 dark:text-rose-400">CSV</span>
                     <span class="px-3.5 py-1.5 rounded-xl bg-gray-100 dark:bg-gray-800 font-mono text-xs sm:text-sm font-bold text-rose-700 dark:text-rose-400">Leica GSI</span>
                     <span class="px-3.5 py-1.5 rounded-xl bg-gray-100 dark:bg-gray-800 font-mono text-xs sm:text-sm font-bold text-rose-700 dark:text-rose-400">Sokkia / Topcon SDR</span>
@@ -254,6 +255,7 @@
                         <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-emerald-500 mt-1 flex-shrink-0"></i><span>Auto-generate contour lines, slope, aspect &amp; 3D hillshade</span></li>
                         <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-emerald-500 mt-1 flex-shrink-0"></i><span>Calculate line-of-sight &amp; visibility zones (Viewshed)</span></li>
                         <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-emerald-500 mt-1 flex-shrink-0"></i><span>Extract drainage basins &amp; streams to KML &amp; GeoJSON</span></li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-emerald-500 mt-1 flex-shrink-0"></i><span>Interactive 3D terrain &amp; LiDAR (.las) viewer for buildings and trees</span></li>
                     </ul>
                 </div>
             </div>
@@ -436,7 +438,8 @@
                     "Import .hgt and .zip elevation models directly",
                     "Auto-generate contour lines, slope, aspect & 3D hillshade",
                     "Calculate line-of-sight & visibility zones (Viewshed)",
-                    "Extract drainage basins & streams to KML & GeoJSON"
+                    "Extract drainage basins & streams to KML & GeoJSON",
+                    "Interactive 3D terrain & LiDAR (.las) viewer for buildings and trees"
                 ],
                 newHeading: "What's new",
                 newItems: [
@@ -490,7 +493,8 @@
                     "استيراد ملفات الارتفاعات الرقمية بصيغتي .hgt و.zip",
                     "توليد خطوط الكنتور وخرائط الميل والاتجاه والتظليل ثلاثي الأبعاد",
                     "حساب المناطق المرئية والمحجوبة بدقة (Viewshed)",
-                    "استخراج أحواض التصريف والمجاري المائية وتصديرها بصيغتي KML وGeoJSON"
+                    "استخراج أحواض التصريف والمجاري المائية وتصديرها بصيغتي KML وGeoJSON",
+                    "عرض تضاريس ثلاثي الأبعاد وفتح ملفات LiDAR (.las) لرؤية المباني والأشجار"
                 ],
                 newHeading: "الجديد في التطبيق",
                 newItems: [
@@ -544,7 +548,8 @@
                     "Importation directe des modèles d'élévation .hgt et .zip",
                     "Génération automatique de courbes de niveau, pente, exposition et ombrage 3D",
                     "Calcul des zones visibles et masquées (Viewshed)",
-                    "Extraction des bassins versants et cours d'eau vers KML et GeoJSON"
+                    "Extraction des bassins versants et cours d'eau vers KML et GeoJSON",
+                    "Vue terrain 3D interactive et nuages de points LiDAR (.las) (bâtiments et arbres)"
                 ],
                 newHeading: "Nouveautés",
                 newItems: [
@@ -763,4 +768,3 @@
     </script>
 </body>
 </html>
-
