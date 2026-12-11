@@ -147,7 +147,12 @@
 
                         <a href="guide.html" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-white dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-700 text-gray-800 dark:text-gray-100 font-bold px-6 py-4 rounded-2xl shadow-sm transition text-sm">
                             <i class="fa-solid fa-book-open text-emerald-600"></i>
-                            <span data-i18n="userGuide">User Guide (PDF)</span>
+                            <span data-i18n="userGuideOnline">Online User Guide</span>
+                        </a>
+
+                        <a id="pdfGuideBtn" href="MapSuite_User_Manual_EN.pdf" download class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-emerald-50 dark:bg-emerald-950/70 hover:bg-emerald-100 dark:hover:bg-emerald-900/70 border border-emerald-300 dark:border-emerald-700 text-emerald-800 dark:text-emerald-200 font-bold px-6 py-4 rounded-2xl shadow-sm transition text-sm">
+                            <i class="fa-solid fa-file-pdf text-rose-600 dark:text-rose-400"></i>
+                            <span data-i18n="userGuidePdf">Download Guide (PDF)</span>
                         </a>
                     </div>
 
@@ -333,7 +338,8 @@
                 </div>
 
                 <div class="flex flex-wrap items-center justify-center gap-5">
-                    <a href="guide.html" class="hover:text-emerald-600 transition font-semibold" data-i18n="userGuideShort">User Guide</a>
+                    <a href="guide.html" class="hover:text-emerald-600 transition font-semibold" data-i18n="userGuideOnline">Online User Guide</a>
+                    <a id="footerPdfGuideBtn" href="MapSuite_User_Manual_EN.pdf" download class="hover:text-emerald-600 transition font-semibold" data-i18n="userGuidePdfShort">Guide (PDF)</a>
                     <button type="button" onclick="openPrivacy()" class="hover:text-emerald-600 transition font-semibold" data-i18n="privacyPolicy">Privacy Policy</button>
                     <a href="mailto:k9.samir76@gmail.com" class="hover:text-emerald-600 transition" dir="ltr">k9.samir76@gmail.com</a>
                     <a href="https://wa.me/213553762791" target="_blank" rel="noopener" aria-label="WhatsApp" class="text-lg hover:text-emerald-600 transition"><i class="fa-brands fa-whatsapp"></i></a>
@@ -413,7 +419,9 @@
                 heroTitle2: "Georeferencing & Terrain Analysis",
                 heroDesc: "Turn your Android device into a complete field surveying and cartography workstation. Georeference paper maps to GeoTIFF, navigate offline with voice guidance, and generate contours, viewsheds, and watersheds directly from DEM elevation data.",
                 getItOn: "GET IT ON",
-                userGuide: "User Guide (PDF)",
+                userGuideOnline: "Online User Guide",
+                userGuidePdf: "Download Guide (PDF)",
+                userGuidePdfShort: "Guide (PDF)",
                 userGuideShort: "User Guide",
                 trialNote: "Includes a 5-day free full-feature Pro trial — all files stay locally on your phone.",
                 videoCaption: "Video automatically switches to your selected language",
@@ -468,7 +476,9 @@
                 heroTitle2: "الإسناد الجغرافي وتحليل التضاريس",
                 heroDesc: "حوّل هاتفك الأندرويد إلى محطة متكاملة للمساحة والخرائط الميدانية. اربط الخرائط الورقية والممسوحة ضوئياً بصيغة GeoTIFF، وتنقل بإرشاد صوتي دون إنترنت، واستخرج خطوط الكنتور ومجال الرؤية وأحواض التصريف من نماذج الارتفاعات DEM.",
                 getItOn: "احصل عليه من",
-                userGuide: "دليل الاستخدام (PDF)",
+                userGuideOnline: "دليل الاستخدام أونلاين",
+                userGuidePdf: "تحميل الدليل (PDF)",
+                userGuidePdfShort: "الدليل (PDF)",
                 userGuideShort: "دليل الاستخدام",
                 trialNote: "يشمل تجربة Pro مجانية كاملة لمدة 5 أيام — جميع ملفاتك تبقى محفوظة على هاتفك.",
                 videoCaption: "يتبدّل الفيديو التوضيحي تلقائياً حسب اللغة المختارة",
@@ -523,7 +533,9 @@
                 heroTitle2: "Géoréférencement & Analyse de Terrain",
                 heroDesc: "Transformez votre smartphone Android en station complète de cartographie et topographie. Géoréférencez vos cartes scannées en GeoTIFF, naviguez hors ligne avec guidage vocal et générez courbes de niveau, champs de vision et bassins versants à partir des MNT.",
                 getItOn: "DISPONIBLE SUR",
-                userGuide: "Guide d'utilisation (PDF)",
+                userGuideOnline: "Guide en ligne",
+                userGuidePdf: "Télécharger le guide (PDF)",
+                userGuidePdfShort: "Guide (PDF)",
                 userGuideShort: "Guide d'utilisation",
                 trialNote: "Essai Pro complet gratuit pendant 5 jours — tous vos fichiers restent sur votre appareil.",
                 videoCaption: "La vidéo s'adapte automatiquement à la langue choisie",
@@ -643,6 +655,11 @@
             if (iframe) iframe.src = `https://www.youtube-nocookie.com/embed/${vid}?rel=0`;
 
             updateScreenshots(lang);
+            const pdfFile = `MapSuite_User_Manual_${lang.toUpperCase()}.pdf`;
+            const pBtn = document.getElementById("pdfGuideBtn");
+            const fpBtn = document.getElementById("footerPdfGuideBtn");
+            if (pBtn) pBtn.href = pdfFile;
+            if (fpBtn) fpBtn.href = pdfFile;
         }
 
         function toggleTheme() {
