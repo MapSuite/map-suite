@@ -150,7 +150,7 @@
                             <span data-i18n="userGuideOnline">Online User Guide</span>
                         </a>
 
-                        <a id="pdfGuideBtn" href="MapSuite_User_Manual_EN.pdf" download class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-emerald-50 dark:bg-emerald-950/70 hover:bg-emerald-100 dark:hover:bg-emerald-900/70 border border-emerald-300 dark:border-emerald-700 text-emerald-800 dark:text-emerald-200 font-bold px-6 py-4 rounded-2xl shadow-sm transition text-sm">
+                        <a id="pdfGuideBtn" href="https://drive.google.com/uc?export=download&id=1is4Fh2TIX1DJN-0LHM00wnExlVequJ8Z" target="_blank" rel="noopener" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-emerald-50 dark:bg-emerald-950/70 hover:bg-emerald-100 dark:hover:bg-emerald-900/70 border border-emerald-300 dark:border-emerald-700 text-emerald-800 dark:text-emerald-200 font-bold px-6 py-4 rounded-2xl shadow-sm transition text-sm">
                             <i class="fa-solid fa-file-pdf text-rose-600 dark:text-rose-400"></i>
                             <span data-i18n="userGuidePdf">Download Guide (PDF)</span>
                         </a>
@@ -339,7 +339,7 @@
 
                 <div class="flex flex-wrap items-center justify-center gap-5">
                     <a href="guide.html" class="hover:text-emerald-600 transition font-semibold" data-i18n="userGuideOnline">Online User Guide</a>
-                    <a id="footerPdfGuideBtn" href="MapSuite_User_Manual_EN.pdf" download class="hover:text-emerald-600 transition font-semibold" data-i18n="userGuidePdfShort">Guide (PDF)</a>
+                    <a id="footerPdfGuideBtn" href="https://drive.google.com/uc?export=download&id=1is4Fh2TIX1DJN-0LHM00wnExlVequJ8Z" target="_blank" rel="noopener" class="hover:text-emerald-600 transition font-semibold" data-i18n="userGuidePdfShort">Guide (PDF)</a>
                     <button type="button" onclick="openPrivacy()" class="hover:text-emerald-600 transition font-semibold" data-i18n="privacyPolicy">Privacy Policy</button>
                     <a href="mailto:k9.samir76@gmail.com" class="hover:text-emerald-600 transition" dir="ltr">k9.samir76@gmail.com</a>
                     <a href="https://wa.me/213553762791" target="_blank" rel="noopener" aria-label="WhatsApp" class="text-lg hover:text-emerald-600 transition"><i class="fa-brands fa-whatsapp"></i></a>
@@ -655,7 +655,12 @@
             if (iframe) iframe.src = `https://www.youtube-nocookie.com/embed/${vid}?rel=0`;
 
             updateScreenshots(lang);
-            const pdfFile = `MapSuite_User_Manual_${lang.toUpperCase()}.pdf`;
+            const PDF_LINKS = {
+  en: "https://drive.google.com/uc?export=download&id=1is4Fh2TIX1DJN-0LHM00wnExlVequJ8Z",
+  ar: "https://drive.google.com/uc?export=download&id=1OCq80PwRwyRgnlENDMq5mc2NzBlj9aou",
+  fr: "https://drive.google.com/uc?export=download&id=1YBPIBEL4WrCz450C-4-vJw28V897zBws"
+};
+            const pdfFile = PDF_LINKS[lang] || PDF_LINKS.en;
             const pBtn = document.getElementById("pdfGuideBtn");
             const fpBtn = document.getElementById("footerPdfGuideBtn");
             if (pBtn) pBtn.href = pdfFile;

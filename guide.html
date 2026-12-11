@@ -130,7 +130,7 @@ main{min-width:0;max-width:100%}
       <button type="button" id="btn-ar" class="lang-btn" onclick="setLanguage('ar')">عربي</button>
       <button type="button" id="btn-fr" class="lang-btn" onclick="setLanguage('fr')">FR</button>
     </div>
-    <a id="dlPdfBtn" href="MapSuite_User_Manual_EN.pdf" download class="pdf-dl-btn" data-i18n="dlPdf">Download PDF</a>
+    <a id="dlPdfBtn" href="https://drive.google.com/uc?export=download&id=1is4Fh2TIX1DJN-0LHM00wnExlVequJ8Z" target="_blank" rel="noopener" class="pdf-dl-btn" data-i18n="dlPdf">Download PDF</a>
     <button type="button" class="btn-outline" onclick="window.print()" data-i18n="savePdf">Print</button>
     <a href="index.html" data-i18n="backHome">← Home</a>
   </div>
@@ -263,7 +263,12 @@ function renderFeatures(lang){
     return `<article class="feat" id="f-${c.id}"><div class="num">${i+1}</div><div class="body"><h3>${c.title}</h3>${c.pro?'<span class="pro">PRO</span>':""}${c.html}${shotsBlock}</div></article>`;
   }).join("");
   const dlBtn=document.getElementById("dlPdfBtn");
-  if(dlBtn) dlBtn.href=`MapSuite_User_Manual_${lang.toUpperCase()}.pdf`;
+  const PDF_LINKS = {
+  en: "https://drive.google.com/uc?export=download&id=1is4Fh2TIX1DJN-0LHM00wnExlVequJ8Z",
+  ar: "https://drive.google.com/uc?export=download&id=1OCq80PwRwyRgnlENDMq5mc2NzBlj9aou",
+  fr: "https://drive.google.com/uc?export=download&id=1YBPIBEL4WrCz450C-4-vJw28V897zBws"
+};
+  if(dlBtn) dlBtn.href=PDF_LINKS[lang]||PDF_LINKS.en;
   spy();
 }
 let io;function spy(){if(io)io.disconnect();io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.querySelectorAll("#toc a").forEach(a=>a.classList.toggle("on",a.dataset.id===e.target.id.slice(2)))}),{rootMargin:"-30% 0px -60% 0px"});document.querySelectorAll(".feat").forEach(el=>io.observe(el))}
